@@ -1,0 +1,174 @@
+{
+  "id": "sc_exp",
+  "category": "sc_operators",
+  "name": "e의 거듭제곱(e^)",
+  "description": "0부터 8 정수 e 의 거듭제곱입니다. 소수 넷째 자리까지 반올림합니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 8
+      }
+    ],
+    "output": {
+      "kind": "real",
+      "min": 1,
+      "max": 2981
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "e의 거듭제곱(e^)",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_table",
+          "fields": {},
+          "inputs": {
+            "INDEX": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            },
+            "V0": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2.7183001041412354
+                },
+                "inputs": {}
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 7.389100074768066
+                },
+                "inputs": {}
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 20.085500717163086
+                },
+                "inputs": {}
+              }
+            },
+            "V4": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 54.598201751708984
+                },
+                "inputs": {}
+              }
+            },
+            "V5": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 148.41319274902344
+                },
+                "inputs": {}
+              }
+            },
+            "V6": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 403.4288024902344
+                },
+                "inputs": {}
+              }
+            },
+            "V7": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1096.6331787109375
+                },
+                "inputs": {}
+              }
+            },
+            "V8": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2980.9580078125
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "count": 9
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_exp",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 8
+          }
+        ],
+        "output": {
+          "kind": "real",
+          "min": 1,
+          "max": 2981
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 2,
+    "weights": 1,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 9,
+        "rows": 9,
+        "kinds": {
+          "affine": 9
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

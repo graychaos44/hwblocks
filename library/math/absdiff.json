@@ -1,0 +1,309 @@
+{
+  "id": "absdiff",
+  "category": "math",
+  "name": "두 값 차이 크기",
+  "description": "두 값의 차이의 절댓값입니다. 표 읽기 한 번이라 절댓값 부품보다 층이 훨씬 적습니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 8
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": 0,
+      "max": 8
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "두 값 차이 크기",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_table",
+          "fields": {},
+          "inputs": {
+            "INDEX": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x1"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 8
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            },
+            "V0": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 8
+                },
+                "inputs": {}
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 7
+                },
+                "inputs": {}
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 6
+                },
+                "inputs": {}
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 5
+                },
+                "inputs": {}
+              }
+            },
+            "V4": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 4
+                },
+                "inputs": {}
+              }
+            },
+            "V5": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 3
+                },
+                "inputs": {}
+              }
+            },
+            "V6": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2
+                },
+                "inputs": {}
+              }
+            },
+            "V7": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V8": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V9": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V10": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2
+                },
+                "inputs": {}
+              }
+            },
+            "V11": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 3
+                },
+                "inputs": {}
+              }
+            },
+            "V12": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 4
+                },
+                "inputs": {}
+              }
+            },
+            "V13": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 5
+                },
+                "inputs": {}
+              }
+            },
+            "V14": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 6
+                },
+                "inputs": {}
+              }
+            },
+            "V15": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 7
+                },
+                "inputs": {}
+              }
+            },
+            "V16": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 8
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "count": 17
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "absdiff",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 8
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": 0,
+          "max": 8
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 3,
+    "weights": 5,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 19,
+        "rows": 19,
+        "kinds": {
+          "affine": 19
+        },
+        "weights": 2
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "direction4",
+  "category": "입력 칸 묶음",
+  "name": "방향 4 원핫",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_direction",
+        "fields": {
+          "NAME": "방향",
+          "N": 4,
+          "INDEX": 0
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      }
+    ]
+  },
+  "inputs": []
+}

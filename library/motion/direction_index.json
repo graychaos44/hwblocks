@@ -1,0 +1,80 @@
+{
+  "id": "direction_index",
+  "category": "motion",
+  "name": "방향 원핫에서 번호",
+  "description": "네 방향 중 켜진 칸의 번호입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "onehot",
+        "n": 4
+      }
+    ],
+    "output": {
+      "kind": "index",
+      "n": 4
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "방향 원핫에서 번호",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_port",
+          "fields": {
+            "SPEC": "{\"kind\":\"index\",\"n\":4}",
+            "MANUAL": "TRUE"
+          },
+          "inputs": {
+            "VALUE": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "direction_index",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "onehot",
+            "n": 4
+          }
+        ],
+        "output": {
+          "kind": "index",
+          "n": 4
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 1,
+    "weights": 4,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 4
+      }
+    ]
+  }
+}

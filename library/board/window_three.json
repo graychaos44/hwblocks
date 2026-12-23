@@ -1,0 +1,618 @@
+{
+  "id": "window_three",
+  "category": "board",
+  "name": "네 칸 창문 검사",
+  "description": "내 돌 3개와 빈칸 1개가 있는지 봅니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "kind": "int",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "kind": "int",
+        "min": -1,
+        "max": 1
+      },
+      {
+        "kind": "int",
+        "min": -1,
+        "max": 1
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "네 칸 창문 검사",
+      "PARAMS": "x0,x1,x2,x3"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "and",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "add"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "add"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arithmetic",
+                                  "fields": {
+                                    "MODE": "add"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arithmetic",
+                                        "fields": {
+                                          "MODE": "add"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 0
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_decision",
+                                              "fields": {
+                                                "MODE": "==",
+                                                "EPSILON": ""
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x0"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 1
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "=="
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "add"
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": "==",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x1"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 1
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "=="
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "add"
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "==",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x2"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 1
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "=="
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "add"
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "==",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x3"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 1
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "=="
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "add"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "add"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "add"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arithmetic",
+                                  "fields": {
+                                    "MODE": "add"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arithmetic",
+                                        "fields": {
+                                          "MODE": "add"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 0
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_decision",
+                                              "fields": {
+                                                "MODE": "==",
+                                                "EPSILON": ""
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x0"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 0
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "=="
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "add"
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": "==",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x1"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 0
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "=="
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "add"
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "==",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x2"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 0
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "=="
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "add"
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "==",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x3"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 0
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "=="
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "add"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "and"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "window_three",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "kind": "int",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "kind": "int",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "kind": "int",
+            "min": -1,
+            "max": 1
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 11,
+    "weights": 116,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 12,
+        "rows": 12,
+        "kinds": {
+          "affine": 12
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 8,
+        "rows": 8,
+        "kinds": {
+          "affine": 8
+        },
+        "weights": 16
+      },
+      {
+        "depth": 3,
+        "neurons": 32,
+        "rows": 64,
+        "kinds": {
+          "reglu": 32
+        },
+        "weights": 32
+      },
+      {
+        "depth": 4,
+        "neurons": 8,
+        "rows": 8,
+        "kinds": {
+          "affine": 8
+        },
+        "weights": 32
+      },
+      {
+        "depth": 5,
+        "neurons": 4,
+        "rows": 4,
+        "kinds": {
+          "affine": 4
+        },
+        "weights": 6
+      },
+      {
+        "depth": 6,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 8,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 9,
+        "neurons": 8,
+        "rows": 16,
+        "kinds": {
+          "reglu": 8
+        },
+        "weights": 8
+      },
+      {
+        "depth": 10,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 8
+      },
+      {
+        "depth": 11,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

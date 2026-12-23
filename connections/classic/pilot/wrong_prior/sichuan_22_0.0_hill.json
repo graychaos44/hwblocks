@@ -1,0 +1,45 @@
+{
+  "scene": "sichuan",
+  "seed": 22,
+  "noise": 0.0,
+  "kind": "hill",
+  "steps": 60,
+  "seconds": 0.0704007739550434,
+  "end": 0.013671875,
+  "selected": 0.009765625,
+  "validation": 0.01171875,
+  "selected_step": 0,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.01171875
+    },
+    {
+      "step": 10,
+      "validation": 0.009765625
+    },
+    {
+      "step": 20,
+      "validation": 0.009765625
+    },
+    {
+      "step": 30,
+      "validation": 0.009765625
+    },
+    {
+      "step": 40,
+      "validation": 0.00390625
+    },
+    {
+      "step": 50,
+      "validation": 0.001953125
+    },
+    {
+      "step": 60,
+      "validation": 0.005859375
+    }
+  ],
+  "rank": 8,
+  "population": 1,
+  "train_batch": 64
+}

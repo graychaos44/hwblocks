@@ -1,0 +1,148 @@
+{
+  "id": "changed",
+  "category": "state",
+  "name": "바뀐 순간",
+  "description": "앞 틱과 값이 다르면 1입니다. 처음 앞 값은 0입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "바뀐 순간",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "not",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_memory",
+                      "fields": {
+                        "NAME": "이전",
+                        "MIN": -4,
+                        "MAX": 4,
+                        "INITIAL": 0,
+                        "INTEGER": "TRUE",
+                        "GRID": ""
+                      },
+                      "inputs": {
+                        "NEXT": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "not"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "changed",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 4,
+    "weights": 11,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

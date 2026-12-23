@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "title": "직전과 현재 위험을 합쳐 후퇴 판단하기",
+  "parts": [
+    {"id": "risk", "op": "source"},
+    {"id": "dir", "op": "source"},
+    {"id": "last", "op": "source"},
+    {"id": "back", "op": "affine", "terms": [["dir", -1]], "bias": 0},
+    {"id": "score", "op": "affine", "terms": [["risk", 1], ["last", 1]], "bias": 0}
+  ],
+  "cells": [
+    {"id": "risk", "name": "위험", "policy": 1, "min": 0, "max": 2, "initial": 0},
+    {"id": "dir", "name": "목표방향", "policy": 1, "min": -1, "max": 1, "initial": 0},
+    {"id": "last", "name": "직전위험", "policy": 3, "min": 0, "max": 2, "initial": 0, "next": "risk"}
+  ],
+  "outputs": [
+    {"name": "이동", "value": "back"},
+    {"name": "점수", "value": "score"},
+    {"name": "직전위험", "value": "last"}
+  ],
+  "inputs": []
+}

@@ -1,0 +1,395 @@
+{
+  "id": "hold_timer",
+  "category": "state",
+  "name": "계속 눌림 타이머",
+  "description": "입력이 연속으로 켜진 틱 수(최대 16)가 지정값 이상이면 1입니다. 입력이 꺼진 틱은 지정값과 상관없이 0이고 수도 0으로 돌아갑니다. 지정값이 0이나 1이면 켜진 틱마다 1입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 16,
+        "default": 3
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "계속 눌림 타이머",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "and",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">=",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": "select",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "min"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arithmetic",
+                                  "fields": {
+                                    "MODE": "add"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_memory",
+                                        "fields": {
+                                          "NAME": "연속",
+                                          "MIN": 0,
+                                          "MAX": 16,
+                                          "INITIAL": 0,
+                                          "INTEGER": "TRUE",
+                                          "GRID": ""
+                                        },
+                                        "inputs": {
+                                          "NEXT": {
+                                            "block": {
+                                              "type": "hw_decision",
+                                              "fields": {
+                                                "MODE": "select",
+                                                "EPSILON": ""
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arithmetic",
+                                                    "fields": {
+                                                      "MODE": "min"
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "hw_arithmetic",
+                                                          "fields": {
+                                                            "MODE": "add"
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "hw_memory",
+                                                                "fields": {
+                                                                  "NAME": "연속",
+                                                                  "MIN": 0,
+                                                                  "MAX": 16,
+                                                                  "INITIAL": 0,
+                                                                  "INTEGER": "TRUE",
+                                                                  "GRID": ""
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "hw_number",
+                                                                "fields": {
+                                                                  "VALUE": 1
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          "extraState": {
+                                                            "mode": "add"
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "hw_number",
+                                                          "fields": {
+                                                            "VALUE": 16
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "mode": "min"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 0
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "C": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x0"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "select"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 1
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "add"
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 16
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "min"
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 0
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "C": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "select"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "and"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "hold_timer",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 16,
+            "default": 3
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 12,
+    "weights": 38,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 6,
+        "rows": 6,
+        "kinds": {
+          "affine": 6
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 6,
+        "kinds": {
+          "affine": 2,
+          "reglu": 2
+        },
+        "weights": 8
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 5,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 6,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "index": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 8,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 9,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 10,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 11,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 12,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

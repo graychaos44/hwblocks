@@ -1,0 +1,26 @@
+{
+  "id": "board3x3",
+  "category": "입력 칸 묶음",
+  "name": "판 3x3",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_group",
+        "fields": {
+          "NAME": "판",
+          "ROWS": 3,
+          "COLS": 3,
+          "MIN": -1,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "TRUE"
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      }
+    ]
+  },
+  "inputs": []
+}

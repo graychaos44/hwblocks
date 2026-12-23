@@ -1,0 +1,2857 @@
+{
+  "id": "sc_divide_floor",
+  "category": "sc_operators",
+  "name": "나눗셈 내림",
+  "description": "정수 a 를 b 로 나눈 몫을 내림합니다(스크래치의 / 를 정수로 바꾼 것). b 는 1부터 8.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -16,
+        "max": 16
+      },
+      {
+        "kind": "int",
+        "min": 1,
+        "max": 8,
+        "default": 2
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": -16,
+      "max": 16
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "나눗셈 내림",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_table",
+          "fields": {},
+          "inputs": {
+            "INDEX": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "subtract"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "subtract"
+                }
+              }
+            },
+            "V0": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -16
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -15
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -14
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -13
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -12
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -11
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -10
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -9
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -8
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -7
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 7
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 8
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 9
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 10
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 11
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 12
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 13
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 14
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 15
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 16
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -8
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -8
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -7
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -7
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 7
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 7
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 8
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -6
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 5
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 4
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V4": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -4
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V5": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V6": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -3
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            },
+            "V7": {
+              "block": {
+                "type": "hw_table",
+                "fields": {},
+                "inputs": {
+                  "INDEX": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": -16
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  },
+                  "V0": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V1": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V2": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V3": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V4": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V5": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V6": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V7": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V8": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V9": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V10": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V11": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V12": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V13": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V14": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V15": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": -1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V16": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V17": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V18": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V19": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V20": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V21": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V22": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V23": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V24": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V25": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V26": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V27": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V28": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V29": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V30": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V31": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "V32": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "count": 33
+                }
+              }
+            }
+          },
+          "extraState": {
+            "count": 8
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_divide_floor",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -16,
+            "max": 16
+          },
+          {
+            "kind": "int",
+            "min": 1,
+            "max": 8,
+            "default": 2
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": -16,
+          "max": 16
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 4,
+    "weights": 27,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 273,
+        "rows": 273,
+        "kinds": {
+          "affine": 273
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 9,
+        "rows": 9,
+        "kinds": {
+          "affine": 9
+        },
+        "weights": 18
+      },
+      {
+        "depth": 3,
+        "neurons": 8,
+        "rows": 16,
+        "kinds": {
+          "index": 8
+        },
+        "weights": 8
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "hwblocks-chunk-model/1",
+  "title": "shoot_dodge 위협 밀도 실험: 칸별 탄 위협 -> 8x8 구역 밀도 -> 알리기로 칸에 되돌림(기존 판단과 별도)",
+  "sources": {"화면": {"w": 64, "h": 64, "min": 0, "max": 2}},
+  "kinds": {
+    "탄칸": {"circuit": "dodge_cell.hwt"},
+    "위협구역": {"circuit": "dodge_region.tpl.hwt"},
+    "위험칸": {"circuit": "dodge_risk.hwt"}
+  },
+  "groups": {
+    "칸": {"kind": "탄칸", "over": "화면", "tile": [1, 1]},
+    "구역": {"kind": "위협구역", "over": "화면", "tile": [8, 8]},
+    "위험": {"kind": "위험칸", "over": "화면", "tile": [1, 1]}
+  },
+  "wires": [
+    {"rule": "neighbor", "from": "화면", "to": "칸.n", "radius": 1, "pad": 0, "timing": "now"},
+    {"rule": "gather", "from": "칸.위협", "to": "구역.c", "timing": "now"},
+    {"rule": "match", "from": "칸", "to": "위험", "timing": "now"},
+    {"rule": "match", "from": "구역", "to": "위험", "timing": "now"},
+    {"rule": "broadcast", "from": "구역.밀도", "to": "위험.전밀도", "timing": "prev"}
+  ],
+  "reset": {"on": "episode", "prev_value": 0}
+}

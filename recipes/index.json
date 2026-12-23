@@ -1,0 +1,349 @@
+[
+ {
+  "name": "seq_detect",
+  "title": "연속 비트 찾는 상태 기계",
+  "summary": "입력에서 1 이 두 번 연속 나온 다음 틱에 찾음 신호를 내는 무어 상태 기계(겹침 허용).",
+  "use": "비트 열에서 짧은 패턴을 찾을 때, 상태 기계를 기억 칸 하나로 옮기는 첫 연습으로.",
+  "inputs": "누름(0/1)",
+  "outputs": "찾음(0/1)",
+  "source": "000 회차(cli)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 11,
+    "layers": 8,
+    "memoryCells": 1,
+    "weights": 32
+   }
+  ],
+  "check": "node recipes/seq_detect/check.js",
+  "scale": "패턴을 길게(1,1,1 등) 하려면 상태 값 최대와 고르기 겹수를 늘린다. 패턴이 여러 개면 string_scan 처럼 패턴마다 상태 칸을 따로 둔다. 줄이려면 한 틱 늦는 것을 받아들이고 상태 수만 줄인다."
+ },
+ {
+  "name": "rle_codec",
+  "title": "런-길 압축 인코더와 디코더",
+  "summary": "문자 스트림을 (문자, 길이) 쌍으로 압축하는 회로와 되돌리는 회로 한 쌍.",
+  "use": "스트림을 줄여 보내거나 저장할 때. 끝 신호로 여러 문자열을 이어서 처리해야 할 때.",
+  "inputs": "인코더: 문자(0..255), 끝(0/1). 디코더: 문자, 길이, 유효(0/1)",
+  "outputs": "인코더: 방출, 방출문자, 방출길이. 디코더: 방출, 평문문자",
+  "source": "005 회차(hwt)",
+  "circuits": [
+   {
+    "file": "encode.hwt",
+    "parts": 23,
+    "layers": 29,
+    "memoryCells": 2,
+    "weights": 98
+   },
+   {
+    "file": "decode.hwt",
+    "parts": 18,
+    "layers": 29,
+    "memoryCells": 2,
+    "weights": 105
+   }
+  ],
+  "check": "node recipes/rle_codec/check.js",
+  "scale": "문자 폭은 입력 최대(255)를, 런 길이 상한은 기억 최대(1000만)를 바꾼다. 상한을 넘는 길이는 조용히 멈춘다(자르기). 줄이려면 두 값의 최대를 줄이면 된다."
+ },
+ {
+  "name": "circuit_breaker",
+  "title": "회로 차단기",
+  "summary": "연속 실패가 3번이면 호출을 막고 5틱 뒤 한 번 시험해 보는 닫힘/열림/반열림 보호 회로.",
+  "use": "불안정한 서비스나 센서 호출을 호스트 틱 루프 옆에서 막아 줄 때.",
+  "inputs": "요청(0/1), 성공(0/1, 요청이 없으면 0)",
+  "outputs": "허용, 상태, 실패남음, 쿨다운",
+  "source": "004 회차(embed)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 58,
+    "layers": 12,
+    "memoryCells": 3,
+    "weights": 161
+   }
+  ],
+  "check": "node recipes/circuit_breaker/check.js",
+  "scale": "임계(연속 실패 수)는 실패남음의 처음값과 최대, 쿨다운 길이는 쿨다운 칸의 최대와 채우는 값 두 곳을 같이 바꾼다(임계 5, 쿨다운 10 변형도 같은 모양)."
+ },
+ {
+  "name": "crc8_serial",
+  "title": "CRC-8 직렬 서명기",
+  "summary": "비트를 한 틱에 하나씩 받아 CRC-8(다항식 0x07)을 레지스터 8칸으로 갱신하고, 프레임 끝에서 정상 여부를 낸다.",
+  "use": "직렬 스트림의 오류 검출. 메시지 뒤에 태그를 이어 넣으면 마지막 틱 정상=1 로 태그가 맞는지 알 수 있다.",
+  "inputs": "비트(0/1), 리셋(0/1)",
+  "outputs": "서명값(0..255), 서명7..서명0, 정상",
+  "source": "010 회차(debug)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 42,
+    "layers": 12,
+    "memoryCells": 8,
+    "weights": 104
+   }
+  ],
+  "check": "node recipes/crc8_serial/check.js",
+  "scale": "다른 CRC 폭은 기억 칸 수와 탭 위치를 바꾼다(탭은 다항식의 1 인 자리). 다항식만 바꾸면 줄 수는 그대로다."
+ },
+ {
+  "name": "ring_traffic",
+  "title": "고리 도로 교통(Rule 184)",
+  "summary": "16칸 고리 도로에서 차가 앞이 비면 한 칸 가는 셀룰러 오토마톤과 입구 게이트, 통과 신호와 차량 수.",
+  "use": "칸마다 같은 이웃 규칙을 쓰는 격자 시뮬레이션, 호스트에 넣는 교통 감시 신호.",
+  "inputs": "도입(0/1)",
+  "outputs": "칸[0..15], 통과신호, 차량수",
+  "source": "008 회차(embed, traffic)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 86,
+    "layers": 6,
+    "memoryCells": 16,
+    "weights": 186
+   }
+  ],
+  "check": "node recipes/ring_traffic/check.js",
+  "scale": "칸 수는 기억 칸 선언 줄과 반복 범위를 같이 늘린다(부품은 칸 수에 거의 비례, 층 수는 그대로). 줄이려면 같은 두 곳을 줄인다."
+ },
+ {
+  "name": "tick_machine",
+  "title": "초소형 명령어 기계",
+  "summary": "틱마다 명령 하나를 가져와 해독하고 실행하는 8명령(LOAD STORE ADD SUB JMP JZ HLT NOP) 기계.",
+  "use": "작은 프로그램을 회로 안에서 돌려야 할 때, 가져오기-해독-실행 구조를 배울 때.",
+  "inputs": "명령어[행,열] 8x2(행 = 명령 번호, 열 0 = op, 열 1 = 인자), 매 틱 같은 값",
+  "outputs": "누적, 명령번호, 기억0..기억7, 명령디코드[0..7]",
+  "source": "006 회차(library, 감시 부품은 뺌)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 93,
+    "layers": 16,
+    "memoryCells": 10,
+    "weights": 327
+   }
+  ],
+  "check": "node recipes/tick_machine/check.js",
+  "scale": "명령 수나 기억 칸을 늘리려면 입력 묶음 행 수, 표 후보 수, 해독 비교 수, 기억 칸 선언을 같이 늘린다. 값 폭은 acc 와 기억 칸의 최대로 정한다."
+ },
+ {
+  "name": "gcd_chain",
+  "title": "GCD 고정 단계 펼침",
+  "summary": "반복(while)을 15단계 뺄셈 체인으로 펼친 최대공약수 조합 회로.",
+  "use": "루프가 있는 알고리즘을 기억 칸 없이 고정 단계 회로로 바꿀 때(최악 단계 수를 미리 알 수 있을 때).",
+  "inputs": "a, b (1..15 정수)",
+  "outputs": "gcd",
+  "source": "009 회차(train)에서 아이디어만 가져와 반복 문으로 새로 씀(원본은 생성기가 만든 큰 회로)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 92,
+    "layers": 75,
+    "memoryCells": 0,
+    "weights": 420
+   }
+  ],
+  "check": "node recipes/gcd_chain/check.js",
+  "scale": "입력 범위를 늘리면 단계 수(반복 끝 번호)와 입력 최대를 같이 늘린다(최악 단계는 범위 최댓값 - 1). 부품은 단계 수에 비례해 늘고 층 수도 같이 는다."
+ },
+ {
+  "name": "string_scan",
+  "title": "문자열 시그니처 스캐너",
+  "summary": "문자 스트림에서 두 패턴(HWA, ABA)을 상태 기계 두 대로 동시에 찾고 위치와 개수를 센다.",
+  "use": "스트림에서 여러 짧은 패턴을 병렬로 찾을 때, 위치와 총수를 같이 세야 할 때.",
+  "inputs": "문자(0..3: H W A B)",
+  "outputs": "발견1, 발견2, 발견1위치, 발견2위치, 문자수, 발견총수",
+  "source": "011 회차(cli)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 47,
+    "layers": 16,
+    "memoryCells": 10,
+    "weights": 137
+   }
+  ],
+  "check": "node recipes/string_scan/check.js",
+  "scale": "패턴을 더하면 패턴마다 원핫 상태 칸과 전이식이 늘고 기록 칸은 공유한다. 알파벳이 커지면 문자 비교(같다) 줄만 늘어난다."
+ },
+ {
+  "name": "median3",
+  "title": "3칸 이동 중앙값 필터",
+  "summary": "센서 값 스트림에서 튀는 값 한두 개를 걸러내는 회로(기억 칸 2개, 최소/최대 정렬 망).",
+  "use": "틱마다 숫자 하나가 오는 스트림에서 스파이크를 걸러내되 가장자리는 살릴 때.",
+  "inputs": "값(0..255)",
+  "outputs": "중앙값, 현재값",
+  "source": "015 회차(mcp)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 7,
+    "layers": 12,
+    "memoryCells": 2,
+    "weights": 28
+   }
+  ],
+  "check": "node recipes/median3/check.js",
+  "scale": "창을 5칸으로 키우려면 시프트 기억 칸을 늘리고 정렬 망을 키운다. 값 폭은 입력과 기억 칸의 최소/최대만 바꾼다."
+ },
+ {
+  "name": "lfsr8",
+  "title": "8비트 LFSR",
+  "summary": "기억 칸 8개에 시드를 두고 걸음 신호가 1 인 틱마다 한 칸 밀어 주기 255 의 의사 무작위 상태열을 내는 회로.",
+  "use": "회로 안에서 의사 무작위 열, 시험 패턴, 스크램블이 필요할 때. 주기를 미리 알 수 있어 대조가 쉽다.",
+  "inputs": "걸음(0/1)",
+  "outputs": "상태(0..255, 틱 시작 때 값)",
+  "source": "022 회차(cli)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 30,
+    "layers": 11,
+    "memoryCells": 8,
+    "weights": 86
+   }
+  ],
+  "check": "node recipes/lfsr8/check.js",
+  "scale": "폭을 늘리려면 기억 칸, 탭 표(원시 다항식), 가중합 계수를 같이 늘린다. 걸음 게이트를 빼면 고르기가 사라진다."
+ },
+ {
+  "name": "token_bucket",
+  "title": "토큰 버킷 속도 제한",
+  "summary": "매 틱 1개 채워지고(상한 8) 요청이 오면 3개를 쓰며 승인하는 속도 제한 게이트.",
+  "use": "초당 N건 이하 같은 속도 제한. circuit_breaker 와 짝(막기 쪽과 허용 쪽).",
+  "inputs": "요청(0/1)",
+  "outputs": "승인(0/1), 버킷(0..8)",
+  "source": "033 회차(cli)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 13,
+    "layers": 20,
+    "memoryCells": 1,
+    "weights": 39
+   }
+  ],
+  "check": "node recipes/token_bucket/check.js",
+  "scale": "용량은 기억 선언 2줄과 최소 식과 자르기 위를, 비용은 비교와 빼기 두 곳을 바꾼다. 버킷이 여럿이면 기억묶음으로 늘린다."
+ },
+ {
+  "name": "edge_pulse",
+  "title": "가장자리 일발 펄스",
+  "summary": "누름이 0에서 1로 오를 때마다 그 틱부터 정확히 8틱 동안 1 인 펄스를 내는 재트리거 회로.",
+  "use": "버튼 알림, 센서 트리거, 고정 길이 타이머. 펄스 중 새 가장자리는 처음부터 다시 센다.",
+  "inputs": "누름(0/1)",
+  "outputs": "펄스(0/1), 바쁨(0/1)",
+  "source": "037 회차(mcp)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 16,
+    "layers": 8,
+    "memoryCells": 2,
+    "weights": 35
+   }
+  ],
+  "check": "node recipes/edge_pulse/check.js",
+  "scale": "길이 N 은 남은 칸의 최대와 고르기의 참값(N-1) 두 곳. 가장자리 무시(블랭킹)는 참값을 그리고(상승, 아니다(크다(남은, 0))) 로 바꾼다. 시프트 레지스터판(부품 36, 기억 8)도 있었지만 N 이 크면 카운트다운이 훨씬 작아 뺐다."
+ },
+ {
+  "name": "fifo4",
+  "title": "고정 용량 FIFO(4칸)",
+  "summary": "값 4개까지 쌓고 먼저 넣은 것부터 꺼내는 큐. 가득이면 쓰기를 버리고 비면 읽기를 무시한다.",
+  "use": "호스트와 회로 사이 버퍼, 히스토리, 명령 대기열. 용량만 바꿔 크기 대비 비용을 재고 싶을 때.",
+  "inputs": "씀(0/1), 읽음(0/1), 값(0..255)",
+  "outputs": "개수, 가득, 빔, 머리(틱 시작 기준)",
+  "source": "038 회차(hwt)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 45,
+    "layers": 16,
+    "memoryCells": 5,
+    "weights": 166
+   }
+  ],
+  "check": "node recipes/fifo4/check.js",
+  "scale": "용량을 바꾸려면 기억묶음 개수, 반복 끝 번호, 번호식의 나머지 수, 채움 최대와 가득 비교, 자르기 위를 같이 바꾼다. 부품은 용량에 비례하고 층은 그대로다."
+ },
+ {
+  "name": "hysteresis_alarm",
+  "title": "이중 문턱 경보와 횟수 세기",
+  "summary": "80 이상이면 켜고 60 미만이면 끄며 사이(60..79)는 직전 값을 유지하는 경보와, 켜진 횟수를 255 까지 세는 포화 카운터.",
+  "use": "흔들리는 센서(온도, 전압, 배터리)의 채터링을 막아야 할 때. 사건 횟수를 상한까지만 세야 할 때.",
+  "inputs": "온도(0..100)",
+  "outputs": "경보(0/1), 오른 횟수(0..255), 둘 다 기억 값이라 한 틱 늦다",
+  "source": "016 회차(hwt)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 15,
+    "layers": 18,
+    "memoryCells": 2,
+    "weights": 43
+   }
+  ],
+  "check": "node recipes/hysteresis_alarm/check.js",
+  "scale": "문턱을 더하려면 고르기 겹을 늘린다. 세기 상한은 기억 최대와 자르기 위를 같이 바꾼다. 3단계 램프는 기억 최대를 2 로 하고 고르기를 세 겹으로."
+ },
+ {
+  "name": "mealy_pair",
+  "title": "1,1 연속 감지(밀리, 지연 0)",
+  "summary": "지금 비트와 직전 비트가 모두 1 이면 같은 틱에 켜는 부품 3개짜리 감지기.",
+  "use": "패턴이 끝난 틱에 바로 알려야 하는 호스트 루프 옆 감지기. seq_detect(무어, 1틱 늦음, 11부품)의 짧은 대안.",
+  "inputs": "누름(0/1)",
+  "outputs": "찾음(0/1)",
+  "source": "043 회차(debug)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 3,
+    "layers": 1,
+    "memoryCells": 1,
+    "weights": 2
+   }
+  ],
+  "check": "node recipes/mealy_pair/check.js",
+  "scale": "패턴이 길면 직전 칸을 사슬로 늘려 그리고로 묶는다. 한 틱 늦어도 되면 seq_detect 를 쓴다."
+ },
+ {
+  "name": "table_vote",
+  "title": "표읽기 임계 판정(3센서 과반)",
+  "summary": "3센서 0/1 입력의 합을 번호로 표읽기 한 행씩 읽어 과반과 전일치를 층 2 로 판정하는 회로.",
+  "use": "작은 정수 범위(합, 개수, 점수)가 구간으로 0/1 을 가를 때. 비교 체인 대신 표 한 줄이면 부품과 층이 줄어든다(원판 15부품 8층 -> 8부품 2층).",
+  "inputs": "s0, s1, s2(0/1)",
+  "outputs": "과반, 전일치",
+  "source": "044 회차(cli)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 8,
+    "layers": 2,
+    "memoryCells": 0,
+    "weights": 5
+   }
+  ],
+  "check": "node recipes/table_vote/check.js",
+  "scale": "구간이 늘면 후보만 늘린다(점수 0..9 는 후보 10개). 센서가 늘면 가중합 항과 후보 수를 늘린다."
+ },
+ {
+  "name": "window_sum",
+  "title": "최근 8개 합 감시기",
+  "summary": "비트 스트림의 최근 8개 중 1 의 개수를 세어 과반(5 이상)과 절대과반(7 이상)을 내는 슬라이딩 창.",
+  "use": "센서 판정 융합, 넘침 감시, 트래픽 밀도, 과반 투표.",
+  "inputs": "비트(0/1)",
+  "outputs": "과반수, 절대과반, 창 합(틱 t 는 t-1 까지의 최근 8개)",
+  "source": "026 회차(mcp)",
+  "circuits": [
+   {
+    "file": "circuit.hwt",
+    "parts": 14,
+    "layers": 4,
+    "memoryCells": 8,
+    "weights": 20
+   }
+  ],
+  "check": "node recipes/window_sum/check.js",
+  "scale": "창을 키우려면 기억묶음 개수, 묶음다음 항, 가중합 항을 같이 늘린다. 임계는 비교 숫자만 바꾼다."
+ }
+]

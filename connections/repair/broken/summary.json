@@ -1,0 +1,386 @@
+{
+ "설명": "v15a 되채움 사례: 다섯 명령(넣기/빼기/갈아끼우기/이어 붙이기/가져오기)으로만 망가뜨렸다. 정답_복구_명령을 차례로 적용하면 원본과 같은 프로그램이 되고 점수가 100%로 돌아온다.",
+ "사례": [
+  {
+   "번호": 1,
+   "장면": "connect4",
+   "종류": "블록 빠짐",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block",
+    "delete:1"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 0,
+   "걸린_초": 2.3
+  },
+  {
+   "번호": 2,
+   "장면": "connect4",
+   "종류": "숫자 틀림",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/C/block/inputs/B/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 1,
+   "걸린_초": 2.4
+  },
+  {
+   "번호": 3,
+   "장면": "connect4",
+   "종류": "입력 잘못 이음",
+   "망가뜨린_명령": [
+    "rewire:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/B/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 4,
+   "장면": "connect4",
+   "종류": "다른 종류",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/1/inputs/VALUE/block/inputs/V0/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 4.6
+  },
+  {
+   "번호": 5,
+   "장면": "connect4",
+   "종류": "섞임",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/B/block/inputs/C/block/inputs/B/block",
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/C/block/inputs/B/block"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 6,
+   "장면": "connect4",
+   "종류": "블록 빠짐",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block",
+    "delete:1"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 0,
+   "걸린_초": 0.8
+  },
+  {
+   "번호": 7,
+   "장면": "connect4",
+   "종류": "숫자 틀림",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/C/block/inputs/B/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 8,
+   "장면": "connect4",
+   "종류": "입력 잘못 이음",
+   "망가뜨린_명령": [
+    "rewire:1/extraState/definitions/1/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.5
+  },
+  {
+   "번호": 9,
+   "장면": "connect4",
+   "종류": "다른 종류",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/C/block/inputs/A/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 10,
+   "장면": "connect4",
+   "종류": "섞임",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/C/block/inputs/B/block",
+    "rewire:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/B/block"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 1,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 11,
+   "장면": "connect4",
+   "종류": "블록 빠짐",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block",
+    "delete:1"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 0,
+   "걸린_초": 0.9
+  },
+  {
+   "번호": 12,
+   "장면": "connect4",
+   "종류": "숫자 틀림",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/A/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 3,
+   "걸린_초": 2.5
+  },
+  {
+   "번호": 13,
+   "장면": "connect4",
+   "종류": "입력 잘못 이음",
+   "망가뜨린_명령": [
+    "rewire:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/B/block/inputs/B/block/inputs/C/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 14,
+   "장면": "connect4",
+   "종류": "다른 종류",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.1
+  },
+  {
+   "번호": 15,
+   "장면": "connect4",
+   "종류": "섞임",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block/inputs/V9/block",
+    "replace:2/inputs/VALUE/block",
+    "delete:1"
+   ],
+   "명령_개수": 3,
+   "정답_복구_개수": 3,
+   "폐기_시도": 0,
+   "걸린_초": 0.9
+  },
+  {
+   "번호": 16,
+   "장면": "connect4",
+   "종류": "블록 빠짐",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block",
+    "delete:1"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 0,
+   "걸린_초": 0.8
+  },
+  {
+   "번호": 17,
+   "장면": "connect4",
+   "종류": "숫자 틀림",
+   "망가뜨린_명령": [
+    "replace:1/extraState/definitions/0/inputs/VALUE/block/inputs/B/block/inputs/B/block/inputs/B/block/inputs/B/block/inputs/C/block/inputs/B/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 18,
+   "장면": "connect4",
+   "종류": "입력 잘못 이음",
+   "망가뜨린_명령": [
+    "rewire:1/extraState/definitions/1/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.5
+  },
+  {
+   "번호": 19,
+   "장면": "connect4",
+   "종류": "다른 종류",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block/inputs/V25/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 2.2
+  },
+  {
+   "번호": 20,
+   "장면": "connect4",
+   "종류": "섞임",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block/inputs/V3/block",
+    "replace:2/inputs/VALUE/block",
+    "delete:1"
+   ],
+   "명령_개수": 3,
+   "정답_복구_개수": 3,
+   "폐기_시도": 3,
+   "걸린_초": 1
+  },
+  {
+   "번호": 21,
+   "장면": "counter",
+   "종류": "블록 빠짐",
+   "망가뜨린_명령": [
+    "import:3/inputs/VALUE/block/inputs/A0/block",
+    "replace:3/inputs/VALUE/block/inputs/A0/block",
+    "delete:13"
+   ],
+   "명령_개수": 3,
+   "정답_복구_개수": 4,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 22,
+   "장면": "counter",
+   "종류": "숫자 틀림",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 23,
+   "장면": "counter",
+   "종류": "입력 잘못 이음",
+   "망가뜨린_명령": [
+    "rewire:3/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 24,
+   "장면": "counter",
+   "종류": "다른 종류",
+   "망가뜨린_명령": [
+    "replace:10/inputs/VALUE/block/inputs/A/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 25,
+   "장면": "counter",
+   "종류": "섞임",
+   "망가뜨린_명령": [
+    "replace:3/inputs/VALUE/block",
+    "replace:4/inputs/VALUE/block/inputs/A/block"
+   ],
+   "명령_개수": 2,
+   "정답_복구_개수": 2,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 26,
+   "장면": "counter",
+   "종류": "블록 빠짐",
+   "망가뜨린_명령": [
+    "import:4/inputs/VALUE/block/inputs/B/block",
+    "replace:4/inputs/VALUE/block/inputs/B/block",
+    "delete:13"
+   ],
+   "명령_개수": 3,
+   "정답_복구_개수": 4,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 27,
+   "장면": "counter",
+   "종류": "숫자 틀림",
+   "망가뜨린_명령": [
+    "replace:2/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 28,
+   "장면": "counter",
+   "종류": "입력 잘못 이음",
+   "망가뜨린_명령": [
+    "rewire:3/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 29,
+   "장면": "counter",
+   "종류": "다른 종류",
+   "망가뜨린_명령": [
+    "replace:1/inputs/VALUE/block"
+   ],
+   "명령_개수": 1,
+   "정답_복구_개수": 1,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  },
+  {
+   "번호": 30,
+   "장면": "counter",
+   "종류": "섞임",
+   "망가뜨린_명령": [
+    "replace:12/inputs/VALUE/block",
+    "import:4/inputs/VALUE/block/inputs/B/block",
+    "replace:4/inputs/VALUE/block/inputs/B/block",
+    "delete:13"
+   ],
+   "명령_개수": 4,
+   "정답_복구_개수": 5,
+   "폐기_시도": 0,
+   "걸린_초": 0
+  }
+ ],
+ "실패": [],
+ "저장_개수": 30,
+ "버림_개수": 0
+}

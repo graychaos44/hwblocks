@@ -1,0 +1,501 @@
+{
+  "id": "sc_move_dx",
+  "category": "sc_motion",
+  "name": "걸음 가로 변화(move steps)",
+  "description": "방향(0부터 7)으로 걸음 수(0부터 4)만큼 갈 때 가로 변화입니다. 오른쪽이 +.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 7
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 4,
+        "default": 1
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": -4,
+      "max": 4
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "걸음 가로 변화(move steps)",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_table",
+          "fields": {},
+          "inputs": {
+            "INDEX": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "scale",
+                        "SCALE": 5
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "scale"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            },
+            "V0": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V4": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V5": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V6": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V7": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2
+                },
+                "inputs": {}
+              }
+            },
+            "V8": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 3
+                },
+                "inputs": {}
+              }
+            },
+            "V9": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 4
+                },
+                "inputs": {}
+              }
+            },
+            "V10": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V11": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V12": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2
+                },
+                "inputs": {}
+              }
+            },
+            "V13": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 3
+                },
+                "inputs": {}
+              }
+            },
+            "V14": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 4
+                },
+                "inputs": {}
+              }
+            },
+            "V15": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V16": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V17": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 2
+                },
+                "inputs": {}
+              }
+            },
+            "V18": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 3
+                },
+                "inputs": {}
+              }
+            },
+            "V19": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 4
+                },
+                "inputs": {}
+              }
+            },
+            "V20": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V21": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V22": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V23": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V24": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V25": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V26": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -1
+                },
+                "inputs": {}
+              }
+            },
+            "V27": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -2
+                },
+                "inputs": {}
+              }
+            },
+            "V28": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -3
+                },
+                "inputs": {}
+              }
+            },
+            "V29": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -4
+                },
+                "inputs": {}
+              }
+            },
+            "V30": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V31": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -1
+                },
+                "inputs": {}
+              }
+            },
+            "V32": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -2
+                },
+                "inputs": {}
+              }
+            },
+            "V33": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -3
+                },
+                "inputs": {}
+              }
+            },
+            "V34": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -4
+                },
+                "inputs": {}
+              }
+            },
+            "V35": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V36": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -1
+                },
+                "inputs": {}
+              }
+            },
+            "V37": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -2
+                },
+                "inputs": {}
+              }
+            },
+            "V38": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -3
+                },
+                "inputs": {}
+              }
+            },
+            "V39": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": -4
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "count": 40
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_move_dx",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 7
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 4,
+            "default": 1
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": -4,
+          "max": 4
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 2,
+    "weights": 4,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 42,
+        "rows": 42,
+        "kinds": {
+          "affine": 42
+        },
+        "weights": 3
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

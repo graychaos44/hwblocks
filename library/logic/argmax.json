@@ -1,0 +1,442 @@
+{
+  "id": "argmax",
+  "category": "logic",
+  "name": "가장 큰 값의 번호",
+  "description": "같은 크기이면 작은 번호를 고릅니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      },
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      },
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      },
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      }
+    ],
+    "output": {
+      "kind": "index",
+      "n": 4
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "가장 큰 값의 번호",
+      "PARAMS": "x0,x1,x2,x3"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "select",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 3
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "select",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": "select",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 1
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 0
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "C": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": ">",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x1"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x0"
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": ">"
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "select"
+                      }
+                    }
+                  },
+                  "C": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": ">",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x2"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "max"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x0"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x1"
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "max"
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": ">"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "select"
+                }
+              }
+            },
+            "C": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x3"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "max"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "max"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x0"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x1"
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "max"
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x2"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "max"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "select"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "argmax",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          },
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          },
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          },
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          }
+        ],
+        "output": {
+          "kind": "index",
+          "n": 4
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 13,
+    "weights": 57,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 7,
+        "rows": 7,
+        "kinds": {
+          "affine": 7
+        },
+        "weights": 6
+      },
+      {
+        "depth": 2,
+        "neurons": 6,
+        "rows": 12,
+        "kinds": {
+          "reglu": 6
+        },
+        "weights": 6
+      },
+      {
+        "depth": 3,
+        "neurons": 3,
+        "rows": 3,
+        "kinds": {
+          "affine": 3
+        },
+        "weights": 6
+      },
+      {
+        "depth": 4,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "index": 2,
+          "reglu": 2
+        },
+        "weights": 6
+      },
+      {
+        "depth": 5,
+        "neurons": 3,
+        "rows": 3,
+        "kinds": {
+          "affine": 3
+        },
+        "weights": 6
+      },
+      {
+        "depth": 6,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 8,
+        "neurons": 3,
+        "rows": 6,
+        "kinds": {
+          "index": 1,
+          "reglu": 2
+        },
+        "weights": 5
+      },
+      {
+        "depth": 9,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 10,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 11,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 12,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 13,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

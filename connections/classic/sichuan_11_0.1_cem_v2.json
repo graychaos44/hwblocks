@@ -1,0 +1,45 @@
+{
+  "scene": "sichuan",
+  "seed": 11,
+  "noise": 0.1,
+  "kind": "cem",
+  "steps": 60,
+  "seconds": 0.1973655530018732,
+  "end": 0.025390625,
+  "selected": 0.01953125,
+  "validation": 0.029296875,
+  "selected_step": 20,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.017578125
+    },
+    {
+      "step": 10,
+      "validation": 0.01953125
+    },
+    {
+      "step": 20,
+      "validation": 0.029296875
+    },
+    {
+      "step": 30,
+      "validation": 0.02734375
+    },
+    {
+      "step": 40,
+      "validation": 0.0234375
+    },
+    {
+      "step": 50,
+      "validation": 0.0234375
+    },
+    {
+      "step": 60,
+      "validation": 0.0234375
+    }
+  ],
+  "rank": 8,
+  "population": 6,
+  "train_batch": 64
+}

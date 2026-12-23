@@ -1,0 +1,373 @@
+{
+  "id": "step_toward",
+  "category": "math",
+  "name": "한 걸음 다가가기",
+  "description": "현재 값을 목표 쪽으로 최대 걸음만큼 옮깁니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 4,
+        "default": 1
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": -8,
+      "max": 8
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "한 걸음 다가가기",
+      "PARAMS": "x0,x1,x2"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_arithmetic",
+          "fields": {
+            "MODE": "clamp",
+            "LOW": -8,
+            "HIGH": 8
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "max"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "subtract"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 0
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x2"
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "subtract"
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "min"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x2"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_arithmetic",
+                                  "fields": {
+                                    "MODE": "subtract"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x1"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x0"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "subtract"
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "min"
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "max"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "clamp"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "step_toward",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 4,
+            "default": 1
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": -8,
+          "max": 8
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 18,
+    "weights": 33,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 5,
+        "rows": 5,
+        "kinds": {
+          "affine": 5
+        },
+        "weights": 3
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 5,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 8,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 9,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      },
+      {
+        "depth": 10,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 11,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 12,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 13,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 14,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      },
+      {
+        "depth": 15,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 16,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 17,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 18,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "title": "반사와 추론으로 한 칸 남기기",
+  "sides": {"R": "R_", "T": "T_", "J": "J_"},
+  "ports": {"R": ["R_port_distance"], "T": ["T_port_inhibit"]},
+  "parts": [
+    {"id": "R_state_distance", "op": "source"},
+    {"id": "R_enable", "op": "source"},
+    {"id": "R_none", "op": "constant", "value": -1},
+    {"id": "R_zero", "op": "constant", "value": 0},
+    {"id": "R_move", "op": "compare", "a": "R_state_distance", "relation": ">", "b": "R_zero"},
+    {"id": "R_port_distance", "op": "select", "condition": "R_enable", "yes": "R_state_distance", "no": "R_none"},
+
+    {"id": "T_in_distance", "op": "source"},
+    {"id": "T_one", "op": "constant", "value": 1},
+    {"id": "T_port_inhibit", "op": "compare", "a": "T_in_distance", "relation": "==", "b": "T_one"},
+
+    {"id": "R_in_inhibit", "op": "source"},
+    {"id": "R_prev_distance", "op": "source"},
+    {"id": "R_prev_same", "op": "source"},
+    {"id": "R_present", "op": "compare", "a": "R_port_distance", "relation": ">", "b": "R_none"},
+    {"id": "R_same", "op": "compare", "a": "R_port_distance", "relation": "==", "b": "R_prev_distance"},
+    {"id": "R_stable", "op": "and", "a": "R_same", "b": "R_prev_same"},
+    {"id": "R_valid", "op": "and", "a": "R_present", "b": "R_stable"},
+    {"id": "R_hold", "op": "and", "a": "R_valid", "b": "R_in_inhibit"},
+    {"id": "J_act", "op": "select", "condition": "R_hold", "yes": "R_zero", "no": "R_move"}
+  ],
+  "cells": [
+    {"id": "R_state_distance", "name": "거리", "policy": 1, "min": -1, "max": 9, "grid": 1, "initial": -1},
+    {"id": "R_enable", "name": "연동", "policy": 1, "min": 0, "max": 1, "grid": 1, "initial": 0},
+    {"id": "T_in_distance", "name": "T_in_distance", "policy": 3, "min": -1, "max": 9, "grid": 1, "initial": -1, "next": "R_port_distance"},
+    {"id": "R_in_inhibit", "name": "R_in_inhibit", "policy": 3, "min": 0, "max": 1, "grid": 1, "initial": 0, "next": "T_port_inhibit"},
+    {"id": "R_prev_distance", "name": "R_prev_distance", "policy": 3, "min": -1, "max": 9, "grid": 1, "initial": -1, "next": "R_port_distance"},
+    {"id": "R_prev_same", "name": "R_prev_same", "policy": 3, "min": 0, "max": 1, "grid": 1, "initial": 0, "next": "R_same"}
+  ],
+  "outputs": [
+    {"name": "행동", "value": "J_act"},
+    {"name": "반사", "value": "R_move"},
+    {"name": "보낸거리", "value": "R_port_distance"},
+    {"name": "억제요청", "value": "T_port_inhibit"},
+    {"name": "받은억제", "value": "R_in_inhibit"},
+    {"name": "유효", "value": "R_valid"},
+    {"name": "억제", "value": "R_hold"}
+  ],
+  "inputs": [
+    [1, 0],
+    [1, 1],
+    [1, 1],
+    [1, 1],
+    [2, 1],
+    [1, 1],
+    [1, 1],
+    [1, 1],
+    [1, 0]
+  ]
+}

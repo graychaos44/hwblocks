@@ -1,0 +1,45 @@
+{
+  "scene": "maze",
+  "seed": 33,
+  "noise": 0.0,
+  "kind": "hill",
+  "steps": 60,
+  "seconds": 0.4432938560494222,
+  "end": 1.0,
+  "selected": 1.0,
+  "validation": 1.0,
+  "selected_step": 0,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 1.0
+    },
+    {
+      "step": 10,
+      "validation": 1.0
+    },
+    {
+      "step": 20,
+      "validation": 1.0
+    },
+    {
+      "step": 30,
+      "validation": 1.0
+    },
+    {
+      "step": 40,
+      "validation": 1.0
+    },
+    {
+      "step": 50,
+      "validation": 1.0
+    },
+    {
+      "step": 60,
+      "validation": 1.0
+    }
+  ],
+  "rank": 8,
+  "population": 1,
+  "train_batch": 64
+}

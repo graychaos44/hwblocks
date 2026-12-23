@@ -1,0 +1,26 @@
+{
+  "scene": "sichuan",
+  "seed": 22,
+  "noise": 0.1,
+  "kind": "lstsq",
+  "lr": 0.008,
+  "requested_steps": 2000,
+  "batch": 128,
+  "steps": 1,
+  "seconds": 0.0067628619726747274,
+  "end": 1.0,
+  "selected": 1.0,
+  "recovery": 1.0,
+  "end_recovery": 1.0,
+  "validation": 1.0,
+  "validation_mse": 1.246257464631098e-13,
+  "selected_step": 1,
+  "trace": [
+    {
+      "step": 1,
+      "validation": 1.0,
+      "mse": 1.246257464631098e-13
+    }
+  ],
+  "w2_sha256": "1096498db94ae6cf6e618da2fc1d982f09c3847465c1b7cedbeffdcb8144d44a"
+}

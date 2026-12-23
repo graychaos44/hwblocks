@@ -1,0 +1,2907 @@
+{
+  "title": "사목 블록판",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_group",
+        "fields": {
+          "NAME": "판",
+          "ROWS": 6,
+          "COLS": 7,
+          "MIN": -1,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "TRUE"
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      },
+      {
+        "type": "hw_loop",
+        "fields": {
+          "VAR": "r",
+          "A": 0,
+          "B": 5
+        },
+        "inputs": {
+          "DO": {
+            "block": {
+              "type": "hw_loop",
+              "fields": {
+                "VAR": "c",
+                "A": 0,
+                "B": 6
+              },
+              "inputs": {
+                "DO": {
+                  "block": {
+                    "type": "hw_let",
+                    "fields": {
+                      "NAME": "빈칸",
+                      "DIM": "2",
+                      "I": "r",
+                      "J": "c"
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "hw_decision",
+                          "fields": {
+                            "MODE": "==",
+                            "EPSILON": ""
+                          },
+                          "inputs": {
+                            "A": {
+                              "block": {
+                                "type": "hw_cell",
+                                "fields": {
+                                  "NAME": "판",
+                                  "I": "r",
+                                  "J": "c"
+                                },
+                                "inputs": {}
+                              }
+                            },
+                            "B": {
+                              "block": {
+                                "type": "hw_number",
+                                "fields": {
+                                  "VALUE": 0
+                                },
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "extraState": {
+                            "mode": "=="
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "hw_let",
+                        "fields": {
+                          "NAME": "내 돌",
+                          "DIM": "2",
+                          "I": "r",
+                          "J": "c"
+                        },
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "hw_decision",
+                              "fields": {
+                                "MODE": "==",
+                                "EPSILON": ""
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "hw_cell",
+                                    "fields": {
+                                      "NAME": "판",
+                                      "I": "r",
+                                      "J": "c"
+                                    },
+                                    "inputs": {}
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "hw_number",
+                                    "fields": {
+                                      "VALUE": 1
+                                    },
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "extraState": {
+                                "mode": "=="
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "hw_let",
+                            "fields": {
+                              "NAME": "상대 돌",
+                              "DIM": "2",
+                              "I": "r",
+                              "J": "c"
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "==",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_cell",
+                                        "fields": {
+                                          "NAME": "판",
+                                          "I": "r",
+                                          "J": "c"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": -1
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "=="
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 280
+      },
+      {
+        "type": "hw_loop",
+        "fields": {
+          "VAR": "r",
+          "A": 0,
+          "B": 5
+        },
+        "inputs": {
+          "DO": {
+            "block": {
+              "type": "hw_loop",
+              "fields": {
+                "VAR": "c",
+                "A": 0,
+                "B": 6
+              },
+              "inputs": {
+                "DO": {
+                  "block": {
+                    "type": "hw_let",
+                    "fields": {
+                      "NAME": "착지",
+                      "DIM": "2",
+                      "I": "r",
+                      "J": "c"
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "hw_many",
+                          "fields": {
+                            "MODE": "and"
+                          },
+                          "inputs": {
+                            "V0": {
+                              "block": {
+                                "type": "hw_get",
+                                "fields": {
+                                  "NAME": "빈칸",
+                                  "DIM": "2",
+                                  "I": "r",
+                                  "J": "c"
+                                },
+                                "inputs": {}
+                              }
+                            },
+                            "V1": {
+                              "block": {
+                                "type": "hw_fold",
+                                "fields": {
+                                  "MODE": "and",
+                                  "VAR": "아래",
+                                  "A": "r+1",
+                                  "B": "5"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "hw_decision",
+                                      "fields": {
+                                        "MODE": "not",
+                                        "EPSILON": ""
+                                      },
+                                      "inputs": {
+                                        "A": {
+                                          "block": {
+                                            "type": "hw_get",
+                                            "fields": {
+                                              "NAME": "빈칸",
+                                              "DIM": "2",
+                                              "I": "아래",
+                                              "J": "c"
+                                            },
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "extraState": {
+                                        "mode": "not"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "extraState": {
+                            "count": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 540
+      },
+      {
+        "type": "hw_loop",
+        "fields": {
+          "VAR": "p",
+          "A": 0,
+          "B": 1
+        },
+        "inputs": {
+          "DO": {
+            "block": {
+              "type": "hw_loop",
+              "fields": {
+                "VAR": "k",
+                "A": 0,
+                "B": 6
+              },
+              "inputs": {
+                "DO": {
+                  "block": {
+                    "type": "hw_loop",
+                    "fields": {
+                      "VAR": "r",
+                      "A": 0,
+                      "B": 5
+                    },
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "hw_loop",
+                          "fields": {
+                            "VAR": "c",
+                            "A": 0,
+                            "B": 6
+                          },
+                          "inputs": {
+                            "DO": {
+                              "block": {
+                                "type": "hw_let",
+                                "fields": {
+                                  "NAME": "놓은 뒤",
+                                  "DIM": "2",
+                                  "I": "p*7+k",
+                                  "J": "r*7+c"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "hw_many",
+                                      "fields": {
+                                        "MODE": "or"
+                                      },
+                                      "inputs": {
+                                        "V0": {
+                                          "block": {
+                                            "type": "hw_decision",
+                                            "fields": {
+                                              "MODE": "select",
+                                              "EPSILON": ""
+                                            },
+                                            "inputs": {
+                                              "A": {
+                                                "block": {
+                                                  "type": "hw_get",
+                                                  "fields": {
+                                                    "NAME": "상대 돌",
+                                                    "DIM": "2",
+                                                    "I": "r",
+                                                    "J": "c"
+                                                  },
+                                                  "inputs": {}
+                                                }
+                                              },
+                                              "B": {
+                                                "block": {
+                                                  "type": "hw_get",
+                                                  "fields": {
+                                                    "NAME": "내 돌",
+                                                    "DIM": "2",
+                                                    "I": "r",
+                                                    "J": "c"
+                                                  },
+                                                  "inputs": {}
+                                                }
+                                              },
+                                              "C": {
+                                                "block": {
+                                                  "type": "hw_integer",
+                                                  "fields": {
+                                                    "EXPR": "p"
+                                                  },
+                                                  "inputs": {}
+                                                }
+                                              }
+                                            },
+                                            "extraState": {
+                                              "mode": "select"
+                                            }
+                                          }
+                                        },
+                                        "V1": {
+                                          "block": {
+                                            "type": "hw_many",
+                                            "fields": {
+                                              "MODE": "and"
+                                            },
+                                            "inputs": {
+                                              "V0": {
+                                                "block": {
+                                                  "type": "hw_get",
+                                                  "fields": {
+                                                    "NAME": "착지",
+                                                    "DIM": "2",
+                                                    "I": "r",
+                                                    "J": "c"
+                                                  },
+                                                  "inputs": {}
+                                                }
+                                              },
+                                              "V1": {
+                                                "block": {
+                                                  "type": "hw_decision",
+                                                  "fields": {
+                                                    "MODE": "==",
+                                                    "EPSILON": ""
+                                                  },
+                                                  "inputs": {
+                                                    "A": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "c"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "B": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "k"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "mode": "=="
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "extraState": {
+                                              "count": 2
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "extraState": {
+                                        "count": 2
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 800
+      },
+      {
+        "type": "hw_function",
+        "fields": {
+          "NAME": "네 줄",
+          "PARAMS": "p,k,r,c,dr,dc"
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "hw_many",
+              "fields": {
+                "MODE": "and"
+              },
+              "inputs": {
+                "V0": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "놓은 뒤",
+                      "DIM": "2",
+                      "I": "p*7+k",
+                      "J": "(r+dr*0)*7+c+dc*0"
+                    },
+                    "inputs": {}
+                  }
+                },
+                "V1": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "놓은 뒤",
+                      "DIM": "2",
+                      "I": "p*7+k",
+                      "J": "(r+dr*1)*7+c+dc*1"
+                    },
+                    "inputs": {}
+                  }
+                },
+                "V2": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "놓은 뒤",
+                      "DIM": "2",
+                      "I": "p*7+k",
+                      "J": "(r+dr*2)*7+c+dc*2"
+                    },
+                    "inputs": {}
+                  }
+                },
+                "V3": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "놓은 뒤",
+                      "DIM": "2",
+                      "I": "p*7+k",
+                      "J": "(r+dr*3)*7+c+dc*3"
+                    },
+                    "inputs": {}
+                  }
+                }
+              },
+              "extraState": {
+                "count": 4
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 1060
+      },
+      {
+        "type": "hw_loop",
+        "fields": {
+          "VAR": "p",
+          "A": 0,
+          "B": 1
+        },
+        "inputs": {
+          "DO": {
+            "block": {
+              "type": "hw_loop",
+              "fields": {
+                "VAR": "k",
+                "A": 0,
+                "B": 6
+              },
+              "inputs": {
+                "DO": {
+                  "block": {
+                    "type": "hw_let",
+                    "fields": {
+                      "NAME": "이길 열",
+                      "DIM": "2",
+                      "I": "p",
+                      "J": "k"
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "hw_many",
+                          "fields": {
+                            "MODE": "and"
+                          },
+                          "inputs": {
+                            "V0": {
+                              "block": {
+                                "type": "hw_get",
+                                "fields": {
+                                  "NAME": "빈칸",
+                                  "DIM": "2",
+                                  "I": "0",
+                                  "J": "k"
+                                },
+                                "inputs": {}
+                              }
+                            },
+                            "V1": {
+                              "block": {
+                                "type": "hw_many",
+                                "fields": {
+                                  "MODE": "or"
+                                },
+                                "inputs": {
+                                  "V0": {
+                                    "block": {
+                                      "type": "hw_fold",
+                                      "fields": {
+                                        "MODE": "or",
+                                        "VAR": "r",
+                                        "A": "0",
+                                        "B": "5"
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "hw_fold",
+                                            "fields": {
+                                              "MODE": "or",
+                                              "VAR": "c",
+                                              "A": "0",
+                                              "B": "3"
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "hw_call",
+                                                  "fields": {
+                                                    "NAME": "네 줄"
+                                                  },
+                                                  "inputs": {
+                                                    "V0": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "p"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V1": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "k"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V2": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "r"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V3": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "c"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V4": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "0"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V5": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "1"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "count": 6
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "V1": {
+                                    "block": {
+                                      "type": "hw_fold",
+                                      "fields": {
+                                        "MODE": "or",
+                                        "VAR": "r",
+                                        "A": "0",
+                                        "B": "2"
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "hw_fold",
+                                            "fields": {
+                                              "MODE": "or",
+                                              "VAR": "c",
+                                              "A": "0",
+                                              "B": "6"
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "hw_call",
+                                                  "fields": {
+                                                    "NAME": "네 줄"
+                                                  },
+                                                  "inputs": {
+                                                    "V0": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "p"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V1": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "k"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V2": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "r"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V3": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "c"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V4": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "1"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V5": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "0"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "count": 6
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "V2": {
+                                    "block": {
+                                      "type": "hw_fold",
+                                      "fields": {
+                                        "MODE": "or",
+                                        "VAR": "r",
+                                        "A": "0",
+                                        "B": "2"
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "hw_fold",
+                                            "fields": {
+                                              "MODE": "or",
+                                              "VAR": "c",
+                                              "A": "0",
+                                              "B": "3"
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "hw_call",
+                                                  "fields": {
+                                                    "NAME": "네 줄"
+                                                  },
+                                                  "inputs": {
+                                                    "V0": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "p"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V1": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "k"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V2": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "r"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V3": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "c"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V4": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "1"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V5": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "1"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "count": 6
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "V3": {
+                                    "block": {
+                                      "type": "hw_fold",
+                                      "fields": {
+                                        "MODE": "or",
+                                        "VAR": "r",
+                                        "A": "3",
+                                        "B": "5"
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "hw_fold",
+                                            "fields": {
+                                              "MODE": "or",
+                                              "VAR": "c",
+                                              "A": "0",
+                                              "B": "3"
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "hw_call",
+                                                  "fields": {
+                                                    "NAME": "네 줄"
+                                                  },
+                                                  "inputs": {
+                                                    "V0": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "p"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V1": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "k"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V2": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "r"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V3": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "c"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V4": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "-1"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "V5": {
+                                                      "block": {
+                                                        "type": "hw_integer",
+                                                        "fields": {
+                                                          "EXPR": "1"
+                                                        },
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "count": 6
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "extraState": {
+                                  "count": 4
+                                }
+                              }
+                            }
+                          },
+                          "extraState": {
+                            "count": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 1320
+      },
+      {
+        "type": "hw_let",
+        "fields": {
+          "NAME": "이기는 수",
+          "DIM": "0",
+          "I": "0",
+          "J": "0"
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "hw_fold",
+              "fields": {
+                "MODE": "first",
+                "VAR": "k",
+                "A": "0",
+                "B": "6"
+              },
+              "inputs": {
+                "VALUE": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "이길 열",
+                      "DIM": "2",
+                      "I": "1",
+                      "J": "k"
+                    },
+                    "inputs": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 1580
+      },
+      {
+        "type": "hw_let",
+        "fields": {
+          "NAME": "막는 수",
+          "DIM": "0",
+          "I": "0",
+          "J": "0"
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "hw_fold",
+              "fields": {
+                "MODE": "first",
+                "VAR": "k",
+                "A": "0",
+                "B": "6"
+              },
+              "inputs": {
+                "VALUE": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "이길 열",
+                      "DIM": "2",
+                      "I": "0",
+                      "J": "k"
+                    },
+                    "inputs": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 1840
+      },
+      {
+        "type": "hw_output",
+        "fields": {
+          "NAME": "열"
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "hw_decision",
+              "fields": {
+                "MODE": "select",
+                "EPSILON": ""
+              },
+              "inputs": {
+                "A": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "이기는 수",
+                      "DIM": "0",
+                      "I": "0",
+                      "J": "0"
+                    },
+                    "inputs": {}
+                  }
+                },
+                "B": {
+                  "block": {
+                    "type": "hw_get",
+                    "fields": {
+                      "NAME": "막는 수",
+                      "DIM": "0",
+                      "I": "0",
+                      "J": "0"
+                    },
+                    "inputs": {}
+                  }
+                },
+                "C": {
+                  "block": {
+                    "type": "hw_decision",
+                    "fields": {
+                      "MODE": ">=",
+                      "EPSILON": ""
+                    },
+                    "inputs": {
+                      "A": {
+                        "block": {
+                          "type": "hw_get",
+                          "fields": {
+                            "NAME": "이기는 수",
+                            "DIM": "0",
+                            "I": "0",
+                            "J": "0"
+                          },
+                          "inputs": {}
+                        }
+                      },
+                      "B": {
+                        "block": {
+                          "type": "hw_number",
+                          "fields": {
+                            "VALUE": 0
+                          },
+                          "inputs": {}
+                        }
+                      }
+                    },
+                    "extraState": {
+                      "mode": ">="
+                    }
+                  }
+                }
+              },
+              "extraState": {
+                "mode": "select"
+              }
+            }
+          }
+        },
+        "x": 24,
+        "y": 2100
+      }
+    ]
+  },
+  "inputs": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      -1,
+      1,
+      -1,
+      0,
+      -1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      -1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      -1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      1,
+      -1,
+      0,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      -1,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      1,
+      -1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      -1,
+      0,
+      -1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      0,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      0,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      0,
+      1,
+      -1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      -1,
+      0,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      0,
+      -1,
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      0,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      -1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      0,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      0,
+      1,
+      -1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      0,
+      1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      1,
+      0
+    ]
+  ]
+}

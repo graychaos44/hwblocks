@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 판단 보조망 · 실행 예제</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f6;margin:0;color:#162d37;font:16px/1.55 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(100% - 34px,940px);margin:clamp(18px,4vh,46px) auto}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-1.5px}h2{font-size:18px;letter-spacing:-.5px}
+header,.line,.barline,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}
+mark{border-radius:6px;background:#ceeae4;color:#0d665b;padding:3px 9px;font-weight:700;font-size:13px}
+.help{color:#506771;font-size:14px;margin-top:6px}.box{border:1px solid #d6e1e5;background:#fff;border-radius:18px;padding:clamp(15px,3vw,24px)}
+.panels{display:grid;grid-template-columns:1.21fr 1fr;gap:15px;margin:16px 0}
+#rec{background:#133645;color:#fff;border:0;display:flex;flex-direction:column;gap:13px}#rec h2{color:#a4ded1;font-size:15px}#advice{font-size:30px;font-weight:750;letter-spacing:-1px}#reason{min-height:3.3em;color:#e5f3f4;font-size:15px}
+button{font:inherit;font-weight:650;font-size:15px;color:#193745;cursor:pointer;border:1px solid #bdd1d7;background:white;padding:10px 16px;border-radius:11px;min-height:44px}
+button:hover:enabled{border-color:#127663;background:#effaf8}button:disabled{background:#f1f3f4;color:#74818b;cursor:default;border-color:#dfe5e6}button:focus-visible,input:focus-visible{outline:3px solid #efad35;outline-offset:3px}
+button[aria-pressed=true],button.main{background:#0b7466;color:white;border-color:#0b7466}
+button.main:hover:enabled,button[aria-pressed=true]:hover:enabled{background:#095647;color:white}
+label{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600}input{width:19px;height:19px;accent-color:#087160;margin:0}
+.tab{display:flex;gap:7px;flex-wrap:wrap}.tab button{flex:1;padding:7px 10px}
+.barline{margin-top:17px;font-size:14px}.barline b,.num{font-variant-numeric:tabular-nums}.barline b{font-size:16px}
+progress{display:block;appearance:none;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#edf1f3;margin-top:6px}progress::-webkit-progress-bar{background:#edf1f3}progress::-webkit-progress-value{background:#339a89}progress::-moz-progress-bar{background:#339a89}#health::-webkit-progress-value{background:#df8556}
+#switches{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#355967;border-radius:11px;overflow:hidden;margin-top:auto}
+.cell{padding:11px 14px;background:#214757;color:#c1d8df;font-size:13px}.cell b{display:block;color:#fff;font-size:20px}
+.commands{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}.commands>*{flex:auto}.badge{font-size:13px;font-weight:650;letter-spacing:.4px;color:#146855}
+#event{font-size:14px;color:#36535c;min-height:24px}
+footer{margin-top:15px;color:#526770;font-size:13px}small{font-size:13px}details{font-size:14px;color:#405e68;margin-top:14px}summary{cursor:pointer}
+@media(max-width:670px){.panels{grid-template-columns:1fr;gap:10px;margin:12px 0}.box{border-radius:14px}.grid{grid-template-columns:repeat(2,1fr)}.barline{margin-top:10px}#rec{gap:6px}#advice{font-size:25px}#reason{min-height:0;margin-bottom:8px}.tab button{min-width:44%}.cell{padding:8px 12px}#switches{margin-top:13px}header{margin-bottom:12px}.commands{margin-top:10px}}
+</style>
+<main>
+<header><div><h1>게임 판단 보조망</h1><p class="help">관측이 바뀌면 제안이 바뀝니다. 행동은 직접 선택하세요.</p></div>
+<label><input type="checkbox" id="on" checked>자동 보조</label></header>
+<nav class="tab" aria-label="상황 선택">
+<button data-s="base">기본 상황</button><button data-s="empty">탄약 부족</button>
+<button data-s="cover">표적 가림</button><button data-s="goal">아이템 수집</button>
+</nav>
+<div class="panels">
+<section class="box">
+<div class="line"><h2>현재 관측</h2><mark id="clock"></mark></div>
+<div class="barline"><span>표적 체력 · 한 발에 25</span><b id="hp"></b></div><progress id="health" max="101"></progress>
+<div class="barline"><span>탄창</span><b id="ammo"></b></div><progress id="load" max="6"></progress>
+<div class="barline"><span>목표량 · 한 개에 20</span><b id="bag"></b></div><progress id="amount" max="100"></progress>
+<div id="switches">
+<label><input type="checkbox" id="aim" checked>조준됨</label>
+<label><input type="checkbox" id="hold">재장전 제안 보류</label>
+</div>
+</section>
+<section class="box" id="rec" aria-live="polite">
+<h2 id="source">판단망의 제안</h2><div id="advice"></div><p id="reason"></p>
+<div class="grid">
+<div class="cell">필요 타격<b id="hits"></b></div>
+<div class="cell">부족한 탄약<b id="missing"></b></div>
+<div class="cell">필요 아이템<b id="items"></b></div>
+<div class="cell">남은 쿨다운<b id="time"></b></div>
+</div></section>
+</div>
+<section class="box">
+<div class="line"><h2>내가 선택할 행동</h2><label><input type="checkbox" id="auto" checked>시간 자동 진행</label></div>
+<div class="commands">
+<button id="fire">한 발 사용</button><button id="reload">재장전</button><button id="supply">예비탄 획득</button>
+<button id="pickup">아이템 줍기</button><button id="next">1틱 진행</button><button id="reset">처음부터</button>
+</div>
+<p id="event"></p></section>
+<details><summary>판단 근거와 실제 출력 보기</summary><p class="help">재장전 제안과 사격 가능 신호는 동시에 켜질 수 있습니다. 예제 판단망은 두 신호와 조준 여부를 보고 대기·사격·재장전 중 하나를 제안합니다. 탄약과 수집 안내는 보조망에서 따로 표시합니다. 정보가 없는 값은 —로 표시합니다.</p><p id="debug" class="help"></p></details>
+<footer><span>연결 회로를 이 기기에서 실행합니다.</span><span>모의 관측 · 한 틱 600밀리초</span></footer>
+</main>
+<script>/*ENGINE*/</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), runner=HWCore.createRunner(HWCore.compile(/*GRAPH*/));
+let game;
+function start(mode){
+ game={mode,hp:101,loaded:3,reserve:12,amount:35,now:120,ready:120,finish:0,visible:mode!=='cover'&&mode!=='goal'};
+ if(mode==='empty'){game.loaded=0;game.reserve=0}
+ if(mode==='goal')game.amount=67;
+ $('hold').checked=false;$('aim').checked=game.visible;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===mode));
+ $('event').textContent='상황을 바꾸거나 원하는 행동을 골라 보세요.';
+ runner.reset();render();
+}
+function step(){
+ game.now++;
+ if(game.finish && game.now>=game.finish){
+  const n=Math.min(6-game.loaded,game.reserve);
+  game.loaded+=n;game.reserve-=n;game.finish=0;
+  $('event').textContent=n+'발을 채웠습니다.';
+ }
+ render();
+}
+function show(id,n,unit){$(id).textContent=n<0?'—':n+unit}
+function render(){
+ const g=game, combat=g.mode!=='goal', seen=g.visible, on=$('on').checked, busy=!!g.finish;
+ const raw=[+($('aim').checked&&seen),seen?g.hp:-1,combat?25:-1,combat?g.loaded:-1,combat?g.reserve:-1,combat?6:-1,
+  g.amount,100,20,g.now,combat?g.ready:-1,-1,-1,-1,+seen,+busy,+$('hold').checked,+on];
+ const output=runner.step(raw).outputs, v=k=>output['calc_'+k];
+ $('clock').textContent=g.now+'틱';
+ $('hp').textContent=seen?g.hp+' / 101':'관측 없음';$('health').value=seen?g.hp:0;
+ $('ammo').textContent=!combat?'관측 없음':busy?'장전 중 · '+(g.finish-g.now)+'틱':g.loaded+' / 6발 · 예비 '+g.reserve+'발';
+ $('load').value=combat?g.loaded:0;
+ $('bag').textContent=g.amount+' / 100';$('amount').value=g.amount;
+ $('aim').disabled=!seen;$('hold').disabled=!combat||!on;
+ show('hits',v('hits'),'회');show('missing',v('missing_ammo'),'발');show('items',v('items'),'개');show('time',v('cooldown'),'틱');
+ let source='판단망의 제안',rec='대기',reason='다음 행동을 선택하세요.';
+ if(!on){source='직접 조작';rec='보조 꺼짐';reason='제안을 멈췄습니다. 모든 행동은 직접 선택할 수 있습니다.'}
+ else if(busy){rec='장전 중';reason='장전이 끝나면 현재 관측으로 다시 판단합니다.'}
+ else if(v('seek_ammo') && g.loaded===0 && g.reserve===0){source='보조망의 안내';rec='탄약 확보';reason='탄창과 예비탄이 모두 비었습니다. 재장전을 제안하지 않습니다.'}
+ else if(output['종류']===2){rec='재장전';reason='지금 '+v('load_amount')+'발을 채울 수 있습니다.'+(v('can_fire')?' 바로 쏘려면 재장전 제안을 보류하세요.':'')}
+ else if(output['종류']===1){rec='사격';reason='조준됐고 지금 발사할 수 있습니다.'}
+ else if(!seen||g.hp===0){source='보조망의 안내';rec=v('collect')?'아이템 수집':'목표 달성';reason=(!seen?'표적 정보는 사용하지 않습니다. ':'표적의 체력이 0입니다. ')+(v('collect')?'목표까지 '+v('items')+'개 남았습니다.':'수집이 끝났습니다.')}
+ else if(v('cooldown')>0){reason='쿨다운이 끝나면 사격 가능 여부를 다시 확인합니다.'}
+ else if(!$('aim').checked){reason='조준이 풀렸습니다. 조준되면 다시 판단합니다.'}
+ else if($('hold').checked&&!g.loaded){reason='장전을 보류했습니다. 직접 장전할 수 있습니다.'}
+ else if(v('hits')<0){reason='표적 정보가 충분하지 않습니다.'}
+ if(on && v('seek_ammo') && rec!=='탄약 확보')reason+=' 총 '+v('missing_ammo')+'발이 더 필요합니다.';
+ $('source').textContent=source;$('advice').textContent=rec;$('reason').textContent=reason;
+ $('debug').textContent=on?'재장전 제안 '+v('suggest_reload')+' · 사격 가능 '+v('can_fire')+' · 탄약 필요 '+v('seek_ammo')+' · 수집 필요 '+v('collect')+' · 판단망 '+['대기','사격','재장전'][output['종류']]:'보조 중지';
+ $('fire').disabled=!seen||!g.hp||busy||!g.loaded||g.ready>g.now||!$('aim').checked;
+ $('reload').disabled=!combat||busy||!g.reserve||g.loaded===6;
+ $('pickup').disabled=g.amount>=100;$('supply').disabled=!combat||g.reserve>=48;
+ for(const id of ['fire','reload','supply','pickup'])$(id).classList.toggle('main',rec===({fire:'사격',reload:'재장전',supply:'탄약 확보',pickup:'아이템 수집'})[id]&&!$(id).disabled);
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));
+$('fire').onclick=()=>{game.loaded--;game.hp=Math.max(0,game.hp-25);game.ready=game.now+4;$('event').textContent='한 발 사용했습니다. 4틱 뒤 다시 쏠 수 있습니다.';render()};
+$('reload').onclick=()=>{game.finish=game.now+3;$('event').textContent='재장전을 시작했습니다. 3틱이 걸립니다.';render()};
+$('pickup').onclick=()=>{game.amount=Math.min(100,game.amount+20);$('event').textContent='아이템을 주웠습니다.';render()};
+$('supply').onclick=()=>{game.reserve+=6;$('event').textContent='예비탄 6발을 획득했습니다.';render()};
+$('on').onchange=$('aim').onchange=$('hold').onchange=render;
+$('next').onclick=step;$('reset').onclick=()=>start('base');
+start('base');setInterval(()=>{if($('auto').checked&&(game.finish||game.ready>game.now))step()},600);
+</script></html>

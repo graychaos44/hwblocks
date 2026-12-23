@@ -1,0 +1,237 @@
+{
+  "id": "manhattan",
+  "category": "motion",
+  "name": "가로세로 거리",
+  "description": "가로 차이와 세로 차이의 절댓값 합입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      },
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": 0,
+      "max": 8
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "가로세로 거리",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_arithmetic",
+          "fields": {
+            "MODE": "clamp",
+            "LOW": 0,
+            "HIGH": 8
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "abs"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "abs"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "abs"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x1"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "abs"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "clamp"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "manhattan",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          },
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": 0,
+          "max": 8
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 11,
+    "weights": 24,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 6,
+        "rows": 10,
+        "kinds": {
+          "reglu": 4,
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 2,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 5,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 7,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      },
+      {
+        "depth": 8,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 9,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 10,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 11,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

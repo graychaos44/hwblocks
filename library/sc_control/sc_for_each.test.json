@@ -1,0 +1,438 @@
+{
+  "rule": "sc_for_each",
+  "sequential": true,
+  "pairs": [
+    {
+      "input": [
+        1,
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        1,
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        1,
+        4
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        0,
+        4
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        0,
+        4
+      ],
+      "expected": [
+        3
+      ]
+    },
+    {
+      "input": [
+        0,
+        4
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        0,
+        4
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        4
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        1,
+        4
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        0,
+        4
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        3
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        1,
+        16
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        3
+      ]
+    },
+    {
+      "input": [
+        0,
+        16
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        5
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        6
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        7
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        8
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        9
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        11
+      ]
+    },
+    {
+      "input": [
+        0,
+        5
+      ],
+      "expected": [
+        12
+      ]
+    }
+  ]
+}

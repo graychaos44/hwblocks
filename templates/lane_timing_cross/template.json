@@ -1,0 +1,74 @@
+{
+  "genre": "lane_timing_cross",
+  "game": "leaper",
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "channels": "RGB",
+    "dtype": "uint8",
+    "screen_only": true
+  },
+  "action_count": 15,
+  "pieces": {
+    "perceive": [
+      "lane_count",
+      "frog_position",
+      "stripe_centers",
+      "car_centers",
+      "log_centers",
+      "visible_lanes"
+    ],
+    "new_cards": [
+      "follow_centers",
+      "lane_velocity",
+      "crossing_gap",
+      "transfer_windows"
+    ]
+  },
+  "score": {
+    "metric": "win_rate_pct",
+    "macro": 96.2,
+    "random": 24.2,
+    "levels": [
+      100000,
+      100499
+    ],
+    "shake": [
+      0,
+      10
+    ],
+    "mode": "easy",
+    "episodes": 500,
+    "max_steps": 1000,
+    "seed": "level",
+    "note": "누적 보상이 양수인 판의 비율을 백분율로 잰다."
+  },
+  "macro_share": 1.0,
+  "learner": {
+    "method": "act(rgb, feats)",
+    "features": [
+      "player",
+      "lane_count",
+      "centers",
+      "speeds",
+      "unit",
+      "support",
+      "busy"
+    ],
+    "output": "0~14 정수"
+  },
+  "source": {
+    "directory": "fastgames_c2_1220/leaper",
+    "files": [
+      "perceive.py",
+      "new_cards.py",
+      "rule_policy.py"
+    ],
+    "measurement": "팀장 판정용 실측",
+    "harness": "fastgames_c2_1220/pg_harness.py"
+  },
+  "games": {}
+}

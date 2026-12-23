@@ -1,0 +1,86 @@
+{
+  "id": "sc_flag",
+  "category": "sc_events",
+  "name": "깃발 눌림(when flag clicked)",
+  "description": "회로를 처음 돌린 첫 틱에만 1 입니다(리셋 뒤에도 첫 틱). 입력이 없습니다.",
+  "ports": {
+    "inputs": [],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "깃발 눌림(when flag clicked)",
+      "PARAMS": ""
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "not",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_memory",
+                "fields": {
+                  "NAME": "시작함",
+                  "MIN": 0,
+                  "MAX": 1,
+                  "INITIAL": 0,
+                  "INTEGER": "TRUE",
+                  "GRID": ""
+                },
+                "inputs": {
+                  "NEXT": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "not"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_flag",
+      "ports": {
+        "inputs": [],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 1,
+    "weights": 1,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

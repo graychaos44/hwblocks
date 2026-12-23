@@ -1,0 +1,46 @@
+{
+  "scene": "maze",
+  "seed": 11,
+  "noise": 0.05,
+  "kind": "linear_adam",
+  "lr": 0.008,
+  "requested_steps": 2000,
+  "batch": 128,
+  "steps": 2000,
+  "seconds": 0.6733800809597597,
+  "end": 1.0,
+  "selected": 1.0,
+  "recovery": 1.0,
+  "end_recovery": 1.0,
+  "validation": 1.0,
+  "validation_mse": 0.00011573461233638227,
+  "selected_step": 1500,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.1875,
+      "mse": 0.22472257912158966
+    },
+    {
+      "step": 500,
+      "validation": 1.0,
+      "mse": 0.0005759503110311925
+    },
+    {
+      "step": 1000,
+      "validation": 1.0,
+      "mse": 0.00011948053725063801
+    },
+    {
+      "step": 1500,
+      "validation": 1.0,
+      "mse": 0.00011573461233638227
+    },
+    {
+      "step": 2000,
+      "validation": 1.0,
+      "mse": 0.00022131910372991115
+    }
+  ],
+  "w2_sha256": "4d96cbebf75ff809c9b6792423311e41e3fd5bceee67752cd3ac64d42863127e"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "state_start",
+  "category": "시작 틀",
+  "name": "빈 상태기계 틀",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_input",
+        "fields": {
+          "NAME": "신호",
+          "MIN": 0,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "TRUE",
+          "GRID": ""
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      },
+      {
+        "type": "hw_memory",
+        "fields": {
+          "NAME": "상태",
+          "MIN": 0,
+          "MAX": 3,
+          "INITIAL": 0,
+          "INTEGER": "TRUE",
+          "GRID": ""
+        },
+        "inputs": {
+          "NEXT": {
+            "block": {
+              "type": "hw_number",
+              "fields": {
+                "VALUE": 0
+              },
+              "inputs": {}
+            }
+          }
+        },
+        "x": 24,
+        "y": 280
+      },
+      {
+        "type": "hw_output",
+        "fields": {
+          "NAME": "결과"
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "hw_number",
+              "fields": {
+                "VALUE": -1
+              },
+              "inputs": {}
+            }
+          }
+        },
+        "x": 24,
+        "y": 540
+      }
+    ]
+  },
+  "inputs": []
+}

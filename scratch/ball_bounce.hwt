@@ -1,0 +1,23 @@
+# 스크래치 블록만으로 짠 공 튕기기. 무대는 -8..8, 공은 깃발 눌림(첫 틱)에 (-6, 2) 로 가서 오른쪽 위(방향 1)로 갑니다.
+# 스크래치 대응: when flag clicked + go to x y = 깃발 눌림 + 좌표 한 축 / move 1 steps = 걸음 가로·세로 변화 /
+#               change x by, change y by = 좌표 한 축 / if on edge, bounce = 벽에서 튕기기
+# 방향은 기억 칸이라 되먹임이 한 틱 늦게 돌아옵니다(스크래치의 forever 한 바퀴와 같음).
+제목 "스크래치 공 튕기기"
+
+사용 sc_flag
+사용 sc_move_dx
+사용 sc_move_dy
+사용 sc_axis
+사용 sc_edge_bounce
+
+정하기 시작 = 호출(sc_flag)
+정하기 방향 = 기억(방향, 최소=0, 최대=7, 처음=1, 정수=참)
+정하기 dx = 호출(sc_move_dx, 방향, 1)
+정하기 dy = 호출(sc_move_dy, 방향, 1)
+정하기 공x = 호출(sc_axis, 시작, -6, dx)
+정하기 공y = 호출(sc_axis, 시작, 2, dy)
+기억(방향, 최소=0, 최대=7, 처음=1, 정수=참, 다음=호출(sc_edge_bounce, 공x, 공y, 방향, 8))
+
+출력 x = 공x
+출력 y = 공y
+출력 방향 = 방향

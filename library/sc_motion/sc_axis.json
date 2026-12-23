@@ -1,0 +1,338 @@
+{
+  "id": "sc_axis",
+  "category": "sc_motion",
+  "name": "좌표 한 축(go to·set x·change x by)",
+  "description": "가로 또는 세로 좌표 하나를 기억합니다. 정하기 신호(go to x, set x)가 오면 그 값으로 바꾸고 같은 틱의 바꾸기 값(change x by)을 더합니다. 무대 밖(-8부터 8)은 끝에서 멈춥니다. 읽기(x position)는 출력입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": -4,
+        "max": 4
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": -8,
+      "max": 8
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "좌표 한 축(go to·set x·change x by)",
+      "PARAMS": "x0,x1,x2"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_arithmetic",
+          "fields": {
+            "MODE": "clamp",
+            "LOW": -8,
+            "HIGH": 8
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": "select",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x1"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_memory",
+                            "fields": {
+                              "NAME": "값",
+                              "MIN": -8,
+                              "MAX": 8,
+                              "INITIAL": 0,
+                              "INTEGER": "TRUE",
+                              "GRID": ""
+                            },
+                            "inputs": {
+                              "NEXT": {
+                                "block": {
+                                  "type": "hw_arithmetic",
+                                  "fields": {
+                                    "MODE": "clamp",
+                                    "LOW": -8,
+                                    "HIGH": 8
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arithmetic",
+                                        "fields": {
+                                          "MODE": "add"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_decision",
+                                              "fields": {
+                                                "MODE": "select",
+                                                "EPSILON": ""
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x1"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_memory",
+                                                    "fields": {
+                                                      "NAME": "값",
+                                                      "MIN": -8,
+                                                      "MAX": 8,
+                                                      "INITIAL": 0,
+                                                      "INTEGER": "TRUE",
+                                                      "GRID": ""
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "C": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x0"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "select"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x2"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "add"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "clamp"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "C": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "select"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x2"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "clamp"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_axis",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": -4,
+            "max": 4
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": -8,
+          "max": 8
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 11,
+    "weights": 44,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 8,
+        "rows": 12,
+        "kinds": {
+          "reglu": 4,
+          "affine": 4
+        },
+        "weights": 8
+      },
+      {
+        "depth": 2,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 5,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 6,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "index": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 8,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 9,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 10,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 11,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "index": 2
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

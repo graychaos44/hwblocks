@@ -1,0 +1,106 @@
+{
+  "scene": "sichuan",
+  "seed": 11,
+  "noise": 0.1,
+  "kind": "relu",
+  "lr": 0.001,
+  "requested_steps": 8000,
+  "batch": 128,
+  "steps": 8000,
+  "seconds": 1.5666688309866004,
+  "end": 1.0,
+  "selected": 1.0,
+  "recovery": 1.0,
+  "end_recovery": 1.0,
+  "validation": 1.0,
+  "validation_mse": 0.0004804690834134817,
+  "selected_step": 3000,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.015625,
+      "mse": 1.5810134410858154
+    },
+    {
+      "step": 500,
+      "validation": 0.994140625,
+      "mse": 0.0019018102902919054
+    },
+    {
+      "step": 1000,
+      "validation": 1.0,
+      "mse": 0.0009484209003858268
+    },
+    {
+      "step": 1500,
+      "validation": 1.0,
+      "mse": 0.0006835540989413857
+    },
+    {
+      "step": 2000,
+      "validation": 1.0,
+      "mse": 0.0005599567084573209
+    },
+    {
+      "step": 2500,
+      "validation": 1.0,
+      "mse": 0.0005159121938049793
+    },
+    {
+      "step": 3000,
+      "validation": 1.0,
+      "mse": 0.0004804690834134817
+    },
+    {
+      "step": 3500,
+      "validation": 1.0,
+      "mse": 0.0004836825537495315
+    },
+    {
+      "step": 4000,
+      "validation": 1.0,
+      "mse": 0.0005580413853749633
+    },
+    {
+      "step": 4500,
+      "validation": 1.0,
+      "mse": 0.0005268474342301488
+    },
+    {
+      "step": 5000,
+      "validation": 1.0,
+      "mse": 0.0005225487402640283
+    },
+    {
+      "step": 5500,
+      "validation": 1.0,
+      "mse": 0.0005946948658674955
+    },
+    {
+      "step": 6000,
+      "validation": 1.0,
+      "mse": 0.000674396869726479
+    },
+    {
+      "step": 6500,
+      "validation": 1.0,
+      "mse": 0.0005812946474179626
+    },
+    {
+      "step": 7000,
+      "validation": 1.0,
+      "mse": 0.0006357381353154778
+    },
+    {
+      "step": 7500,
+      "validation": 1.0,
+      "mse": 0.0006043337052688003
+    },
+    {
+      "step": 8000,
+      "validation": 1.0,
+      "mse": 0.0005379123031161726
+    }
+  ],
+  "w2_sha256": "98c8e979b03b2e63af11ed2d17b2e3e579ed1e365496fbd7168e2b702d6ce4f0"
+}

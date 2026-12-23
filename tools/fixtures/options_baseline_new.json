@@ -1,0 +1,797 @@
+{
+ "examples/explore/bandit_demo.hwt": {
+  "run": "75e30eeb2f758d5a:0",
+  "check": "1ae95907b357367b:0",
+  "circuit": "ef5f8988b0624199"
+ },
+ "examples/judge_ladder/asterix_B0.hwt": {
+  "run": "e6bfd36f90dcf81b:0",
+  "check": "0aa3137dd4cff6b0:0",
+  "circuit": "37ce3a8dfcf6d5ff"
+ },
+ "examples/judge_ladder/asterix_B1.hwt": {
+  "run": "c025da9e061e0dd7:0",
+  "check": "3e51a148dd7487dd:0",
+  "circuit": "a1a40e0f9e532d35"
+ },
+ "examples/judge_ladder/asterix_B2.hwt": {
+  "run": "0fba244398b3d53c:0",
+  "check": "6eff01f5aeb11667:0",
+  "circuit": "c26e331f8c1e2f13"
+ },
+ "examples/judge_ladder/asterix_B3.hwt": {
+  "run": "69bdd04ee6cf5754:0",
+  "check": "cab56fd862cefbc2:0",
+  "circuit": "7c2dfd856ca822c4"
+ },
+ "examples/judge_ladder/asterix_B4.hwt": {
+  "run": "cef7b07f6fbcb031:0",
+  "check": "0564ca3173f9462f:0",
+  "circuit": "5e425f3fc7b098c7"
+ },
+ "examples/judge_ladder/asterix_J1.hwt": {
+  "run": "a18c66fc3a8527c4:0",
+  "check": "8144908801809e42:0",
+  "circuit": "3cbe0a8f65166309"
+ },
+ "examples/judge_ladder/asterix_J1u.hwt": {
+  "run": "7316622ff3d3df97:0",
+  "check": "6745cf2fc771a4ed:0",
+  "circuit": "d4524c41168d67a7"
+ },
+ "examples/judge_ladder/asterix_J2.hwt": {
+  "run": "43df2fddd460f9ac:0",
+  "check": "33a7c9a3f16b3076:0",
+  "circuit": "4ed0cb3ae080a830"
+ },
+ "examples/judge_ladder/asterix_J3k2.hwt": {
+  "run": "7c00b8bde8464e1a:0",
+  "check": "046da04e9d23e97c:0",
+  "circuit": "8540a64d7763f878"
+ },
+ "examples/judge_ladder/asterix_J3k3.hwt": {
+  "run": "8d302558aa6d0903:0",
+  "check": "622ddcdc1345d084:0",
+  "circuit": "3ac5878ce5d5edb3"
+ },
+ "examples/judge_ladder/asterix_J4q25.hwt": {
+  "run": "8848e77966ed65d5:0",
+  "check": "a0555f35586de465:0",
+  "circuit": "5a40c3e3a0e93f12"
+ },
+ "examples/judge_ladder/asterix_J4q50.hwt": {
+  "run": "c5dbd498a8990b35:0",
+  "check": "c7ced1ce498e5615:0",
+  "circuit": "eb9cf2c2a4271ef6"
+ },
+ "examples/judge_ladder/asterix_J4q75.hwt": {
+  "run": "b70f656f90a0384c:0",
+  "check": "002c8730d80a8900:0",
+  "circuit": "51bf158339be6f0b"
+ },
+ "examples/judge_ladder/asterix_J5.hwt": {
+  "run": "a2cff6884d234830:0",
+  "check": "2fb0f5766a27d6a1:0",
+  "circuit": "979e0eecf4bb3a0e"
+ },
+ "examples/judge_ladder/asterix_J56.hwt": {
+  "run": "5ad8619b72245f5b:0",
+  "check": "f3921b4b9e6699d7:0",
+  "circuit": "9408d00cf444e2ae"
+ },
+ "examples/judge_ladder/asterix_J6h32.hwt": {
+  "run": "9030799581c04143:0",
+  "check": "463c79cbbb50cde9:0",
+  "circuit": "bb903cda7d220503"
+ },
+ "examples/judge_ladder/asterix_J6h8.hwt": {
+  "run": "d79a87ab247842a4:0",
+  "check": "fd55941b7bcc344b:0",
+  "circuit": "373e076c68c36a59"
+ },
+ "examples/judge_ladder/bricks_B0.hwt": {
+  "run": "0cceaceabc463aef:0",
+  "check": "ab01c569450a1673:0",
+  "circuit": "613aa414237fbe3f"
+ },
+ "examples/judge_ladder/bricks_B1.hwt": {
+  "run": "4db82198db9b4255:0",
+  "check": "254e6b5076183194:0",
+  "circuit": "313dcd4cc76d1dfa"
+ },
+ "examples/judge_ladder/bricks_B2.hwt": {
+  "run": "23cf71fa3a28bfe9:0",
+  "check": "a963572cf795bdfc:0",
+  "circuit": "39f336a774dc798f"
+ },
+ "examples/judge_ladder/bricks_B3.hwt": {
+  "run": "8f1ae2492efaef3d:0",
+  "check": "d54c5abe86bc144e:0",
+  "circuit": "cd5396c8e7f74b6f"
+ },
+ "examples/judge_ladder/bricks_B4.hwt": {
+  "run": "c34bfa015edf49cc:0",
+  "check": "43924a42fef40fa5:0",
+  "circuit": "f123b8be2148095f"
+ },
+ "examples/judge_ladder/bricks_J1.hwt": {
+  "run": "bf04ac0b90a04dd0:0",
+  "check": "24d9f25aafa17e78:0",
+  "circuit": "cd5396c8e7f74b6f"
+ },
+ "examples/judge_ladder/bricks_J1u.hwt": {
+  "run": "f101ce5f99fc9b4b:0",
+  "check": "194f43ff11a2054f:0",
+  "circuit": "cd5396c8e7f74b6f"
+ },
+ "examples/judge_ladder/bricks_J2.hwt": {
+  "run": "2fc9e03327ca2dde:0",
+  "check": "71caa8c659dc11d4:0",
+  "circuit": "464e20b32644991c"
+ },
+ "examples/judge_ladder/bricks_J3k2.hwt": {
+  "run": "ea65f1d967d92ced:0",
+  "check": "88b0a4244cd639e6:0",
+  "circuit": "a67587fb86450a46"
+ },
+ "examples/judge_ladder/bricks_J3k3.hwt": {
+  "run": "fc154495b5c08d7c:0",
+  "check": "c619104253ce37cd:0",
+  "circuit": "24cb15c4b7367ce4"
+ },
+ "examples/judge_ladder/bricks_J4q25.hwt": {
+  "run": "c94fd13037013025:0",
+  "check": "b771b89e53607665:0",
+  "circuit": "458136ac7a4006f4"
+ },
+ "examples/judge_ladder/bricks_J4q50.hwt": {
+  "run": "41c7735baf74b6da:0",
+  "check": "79b778c73010de86:0",
+  "circuit": "c6531240eb24e843"
+ },
+ "examples/judge_ladder/bricks_J4q75.hwt": {
+  "run": "6c66ce4c6eb43837:0",
+  "check": "fc222c207c83ec7b:0",
+  "circuit": "0168471cbe672a74"
+ },
+ "examples/judge_ladder/bricks_J5.hwt": {
+  "run": "7ba965f99ee3b1ab:0",
+  "check": "78c17fcbd77e3325:0",
+  "circuit": "94e1b3ac0583ec60"
+ },
+ "examples/judge_ladder/bricks_J56.hwt": {
+  "run": "c089abfd5d260604:0",
+  "check": "4a84983e8925d3fc:0",
+  "circuit": "836f438337c5bf09"
+ },
+ "examples/judge_ladder/bricks_J6h32.hwt": {
+  "run": "f9715e2719286515:0",
+  "check": "9e09785f52c97051:0",
+  "circuit": "e73c571a64174647"
+ },
+ "examples/judge_ladder/bricks_J6h8.hwt": {
+  "run": "667ec87816cdbff4:0",
+  "check": "58e2b321d0bca36d:0",
+  "circuit": "5c669b182f1911d2"
+ },
+ "examples/judge_ladder/falling_blocks_B0.hwt": {
+  "run": "299e8802d7b7567b:0",
+  "check": "840c12dfbd1ed564:0",
+  "circuit": "c59980ac5e9bda00"
+ },
+ "examples/judge_ladder/falling_blocks_B1.hwt": {
+  "run": "32c4de1ccb1eb6ef:0",
+  "check": "7e21ce80e6b30581:0",
+  "circuit": "d13579263df03d01"
+ },
+ "examples/judge_ladder/falling_blocks_B2.hwt": {
+  "run": "cbd32279c7042ed3:0",
+  "check": "babe9022a96ad90c:0",
+  "circuit": "13c169cb46ac7668"
+ },
+ "examples/judge_ladder/falling_blocks_B3.hwt": {
+  "run": "25fc0d9a06524a7e:0",
+  "check": "8df7d3d399e08dd7:0",
+  "circuit": "8532035dc34c1ba7"
+ },
+ "examples/judge_ladder/falling_blocks_B4.hwt": {
+  "run": "5fdaddb183e97860:0",
+  "check": "1d2985976c777c8c:0",
+  "circuit": "f54f57d6ae6d0423"
+ },
+ "examples/judge_ladder/falling_blocks_J1.hwt": {
+  "run": "f02e4b6a4069285c:0",
+  "check": "06683cf7792b5fad:0",
+  "circuit": "3edc6637a9f528c7"
+ },
+ "examples/judge_ladder/falling_blocks_J1u.hwt": {
+  "run": "79a2e06f09780a17:0",
+  "check": "325b1c7566bf9838:0",
+  "circuit": "9c31cb5b3acf073b"
+ },
+ "examples/judge_ladder/falling_blocks_J2.hwt": {
+  "run": "384f77f1c5a0cf65:0",
+  "check": "520e3728fc4de1a4:0",
+  "circuit": "936ddccc71de1bb3"
+ },
+ "examples/judge_ladder/falling_blocks_J3k2.hwt": {
+  "run": "4b713fb8f5029f88:0",
+  "check": "e9d27fe80a3828df:0",
+  "circuit": "eec25a227b2afc41"
+ },
+ "examples/judge_ladder/falling_blocks_J3k3.hwt": {
+  "run": "ef200de474c41b7a:0",
+  "check": "9451e6f92c4a6054:0",
+  "circuit": "8051e41a88958eb6"
+ },
+ "examples/judge_ladder/falling_blocks_J4q25.hwt": {
+  "run": "92a5445668991f70:0",
+  "check": "2be3259018bad281:0",
+  "circuit": "06a38e236f8dc981"
+ },
+ "examples/judge_ladder/falling_blocks_J4q50.hwt": {
+  "run": "1de28b7e1a82ac57:0",
+  "check": "b8e766eda3fc94c4:0",
+  "circuit": "089e496187b2af8c"
+ },
+ "examples/judge_ladder/falling_blocks_J4q75.hwt": {
+  "run": "84890da260e8a94c:0",
+  "check": "d875789327eaa4cc:0",
+  "circuit": "a3cc4c4e4db205b7"
+ },
+ "examples/judge_ladder/falling_blocks_J5.hwt": {
+  "run": "7a05b46f0b216461:0",
+  "check": "c6c6e2c69c44d442:0",
+  "circuit": "d6ec7010ef6e7653"
+ },
+ "examples/judge_ladder/falling_blocks_J56.hwt": {
+  "run": "2b722a7936f9834a:0",
+  "check": "930ec6f9242c5122:0",
+  "circuit": "d027d6d20cb3f476"
+ },
+ "examples/judge_ladder/falling_blocks_J6h32.hwt": {
+  "run": "acfdfcf9c40aaa26:0",
+  "check": "4e8d350780f11bfb:0",
+  "circuit": "e47c6d0dc50981c1"
+ },
+ "examples/judge_ladder/falling_blocks_J6h8.hwt": {
+  "run": "d69cc1acc1cde8b9:0",
+  "check": "945f9a92a959a6b4:0",
+  "circuit": "5418e0ac0c5bb4ed"
+ },
+ "examples/judge_ladder/pong_B0.hwt": {
+  "run": "034f0a3a73641dbd:0",
+  "check": "99457c50ddbf9d03:0",
+  "circuit": "0ed3a765b0d4f3f5"
+ },
+ "examples/judge_ladder/pong_B1.hwt": {
+  "run": "bd919446faf58ad8:0",
+  "check": "35122a5b43882f5b:0",
+  "circuit": "907b14eca5f314f1"
+ },
+ "examples/judge_ladder/pong_B2.hwt": {
+  "run": "4fa547f74189508b:0",
+  "check": "62733868707098f3:0",
+  "circuit": "95db332208a13ff2"
+ },
+ "examples/judge_ladder/pong_B3.hwt": {
+  "run": "5da4b573a6b5b7e3:0",
+  "check": "91f55256b00f2288:0",
+  "circuit": "0af85658698a4f92"
+ },
+ "examples/judge_ladder/pong_B4.hwt": {
+  "run": "0ec4e4918ae782d9:0",
+  "check": "6d307ebf5f612c23:0",
+  "circuit": "da9ce76c70eb4128"
+ },
+ "examples/judge_ladder/pong_J1.hwt": {
+  "run": "a624dc4a0792e918:0",
+  "check": "d17cfbfe52ddf004:0",
+  "circuit": "0af85658698a4f92"
+ },
+ "examples/judge_ladder/pong_J1u.hwt": {
+  "run": "fd1221902f856524:0",
+  "check": "4ada90f33c1f9c33:0",
+  "circuit": "0af85658698a4f92"
+ },
+ "examples/judge_ladder/pong_J2.hwt": {
+  "run": "289ec4e436a058d3:0",
+  "check": "3a6d9b61521774f8:0",
+  "circuit": "00326bbab866d618"
+ },
+ "examples/judge_ladder/pong_J3k2.hwt": {
+  "run": "192451ef683cd9bd:0",
+  "check": "48a1a8f4777afe13:0",
+  "circuit": "9594142aad3c4fa2"
+ },
+ "examples/judge_ladder/pong_J3k3.hwt": {
+  "run": "fdfbc7a0d2154fab:0",
+  "check": "4d12690d5ce11ade:0",
+  "circuit": "706e79e654496a65"
+ },
+ "examples/judge_ladder/pong_J4q25.hwt": {
+  "run": "f560035c89900e7f:0",
+  "check": "9c4edbd4877fbf24:0",
+  "circuit": "8034312eb0e2bde2"
+ },
+ "examples/judge_ladder/pong_J4q50.hwt": {
+  "run": "2010da1381dbdbc4:0",
+  "check": "a48486fd0f56be67:0",
+  "circuit": "fd1b3051fc577ef6"
+ },
+ "examples/judge_ladder/pong_J4q75.hwt": {
+  "run": "d8ec304ab0de9c6d:0",
+  "check": "d0b8bde43bda1614:0",
+  "circuit": "11b0a2b07176ca3f"
+ },
+ "examples/judge_ladder/pong_J5.hwt": {
+  "run": "6e0e03f8647fd75d:0",
+  "check": "43fc42f68a89b47a:0",
+  "circuit": "85907cf7492a3326"
+ },
+ "examples/judge_ladder/pong_J56.hwt": {
+  "run": "af077cf5181be47e:0",
+  "check": "8768f1003993014e:0",
+  "circuit": "f4508bf761e155f3"
+ },
+ "examples/judge_ladder/pong_J6h32.hwt": {
+  "run": "292716528f2dd361:0",
+  "check": "338dc84cb4ce69d0:0",
+  "circuit": "62ca146fcbaac42a"
+ },
+ "examples/judge_ladder/pong_J6h8.hwt": {
+  "run": "c052bd03627539e8:0",
+  "check": "0c1f1178614f5078:0",
+  "circuit": "a7881ef7f407f52d"
+ },
+ "examples/judge_ladder/road_cross_B0.hwt": {
+  "run": "281ae9582e630a36:0",
+  "check": "053e70d170137176:0",
+  "circuit": "fc5785f81b93433b"
+ },
+ "examples/judge_ladder/road_cross_B1.hwt": {
+  "run": "bd3acbd2c6610dab:0",
+  "check": "e9a39613b5bd7a39:0",
+  "circuit": "19e8086329137996"
+ },
+ "examples/judge_ladder/road_cross_B2.hwt": {
+  "run": "1aa5d3fbe5c47567:0",
+  "check": "10cf762080a50af4:0",
+  "circuit": "27736ea3f2265c2c"
+ },
+ "examples/judge_ladder/road_cross_B3.hwt": {
+  "run": "8c49a84d511cab65:0",
+  "check": "932d3ce944ca41fe:0",
+  "circuit": "7bb0b73d36ccb0f3"
+ },
+ "examples/judge_ladder/road_cross_B4.hwt": {
+  "run": "7e0e10bab18b3f08:0",
+  "check": "ec1a623615418890:0",
+  "circuit": "ef3eb1b60126ba07"
+ },
+ "examples/judge_ladder/road_cross_J1.hwt": {
+  "run": "e394f3386e68b9b5:0",
+  "check": "307a4fdfcf6e8b19:0",
+  "circuit": "bfbf93a18976cb8e"
+ },
+ "examples/judge_ladder/road_cross_J1u.hwt": {
+  "run": "870170b81b3dd4ca:0",
+  "check": "a4a356e009983376:0",
+  "circuit": "db6833e57eb19491"
+ },
+ "examples/judge_ladder/road_cross_J2.hwt": {
+  "run": "a851576b8821315c:0",
+  "check": "1d58fda5bd8524e3:0",
+  "circuit": "2b195b9232acf8d8"
+ },
+ "examples/judge_ladder/road_cross_J3k2.hwt": {
+  "run": "9519a9d45db55e86:0",
+  "check": "3bdb309c5585f294:0",
+  "circuit": "3039f0682d35f5d1"
+ },
+ "examples/judge_ladder/road_cross_J3k3.hwt": {
+  "run": "1da3c8b9ee79a39a:0",
+  "check": "63ff98563b89771a:0",
+  "circuit": "51d1ce5e856ab6c2"
+ },
+ "examples/judge_ladder/road_cross_J4q25.hwt": {
+  "run": "38b46c56a693c743:0",
+  "check": "5d41d156b4debe3e:0",
+  "circuit": "3f1dab543c1cbae3"
+ },
+ "examples/judge_ladder/road_cross_J4q50.hwt": {
+  "run": "802ff5a736bfb0ea:0",
+  "check": "c522ed3a7febe57f:0",
+  "circuit": "4d6fa1ea481d196b"
+ },
+ "examples/judge_ladder/road_cross_J4q75.hwt": {
+  "run": "11e6939c78d981ca:0",
+  "check": "363b9e1847fc5f29:0",
+  "circuit": "ebd8c217daedbd92"
+ },
+ "examples/judge_ladder/road_cross_J5.hwt": {
+  "run": "523ea397e990c7dc:0",
+  "check": "afdd84910634c7ce:0",
+  "circuit": "89024c61578b960c"
+ },
+ "examples/judge_ladder/road_cross_J56.hwt": {
+  "run": "07d1292e34cc6245:0",
+  "check": "95b337a55afaa9e4:0",
+  "circuit": "de8b13e6cd5b26f7"
+ },
+ "examples/judge_ladder/road_cross_J6h32.hwt": {
+  "run": "02bed3387838af2c:0",
+  "check": "215dbc4f02853e1c:0",
+  "circuit": "e23013c06f61f306"
+ },
+ "examples/judge_ladder/road_cross_J6h8.hwt": {
+  "run": "fe1bc1499b3eaa1a:0",
+  "check": "8ffac9ff9d5f5338:0",
+  "circuit": "23cd027689d6e82d"
+ },
+ "examples/judge_ladder/shooter_B0.hwt": {
+  "run": "4b3b705b6254bc70:0",
+  "check": "957ce0ce2401efa2:0",
+  "circuit": "6ba1444f0a2de18c"
+ },
+ "examples/judge_ladder/shooter_B1.hwt": {
+  "run": "66cb2e43f986cd28:0",
+  "check": "33bffd663f02af47:0",
+  "circuit": "142fa67ef2878bad"
+ },
+ "examples/judge_ladder/shooter_B2.hwt": {
+  "run": "23d39759bcad1e66:0",
+  "check": "5237b97d49a2d259:0",
+  "circuit": "79e0cbd53ad477ba"
+ },
+ "examples/judge_ladder/shooter_B3.hwt": {
+  "run": "1ad399db126d7d47:0",
+  "check": "258c6057e6fc6573:0",
+  "circuit": "7dfddecae161a72e"
+ },
+ "examples/judge_ladder/shooter_B4.hwt": {
+  "run": "1d31553cded0de21:0",
+  "check": "e13f424f048d03db:0",
+  "circuit": "b0030469bd7bd62f"
+ },
+ "examples/judge_ladder/shooter_J1.hwt": {
+  "run": "65e883481969a611:0",
+  "check": "e2cfcd4eee31afb1:0",
+  "circuit": "7dfddecae161a72e"
+ },
+ "examples/judge_ladder/shooter_J1u.hwt": {
+  "run": "d2c60019d95b849b:0",
+  "check": "817cd613542cbc8f:0",
+  "circuit": "7dfddecae161a72e"
+ },
+ "examples/judge_ladder/shooter_J2.hwt": {
+  "run": "2a314bc2119f35df:0",
+  "check": "fc37de8fb2a54d86:0",
+  "circuit": "80bbbbc8bb862c7f"
+ },
+ "examples/judge_ladder/shooter_J3k2.hwt": {
+  "run": "cd0f18035a2303c3:0",
+  "check": "65ff5381604052b7:0",
+  "circuit": "5c9086e2c0e55d93"
+ },
+ "examples/judge_ladder/shooter_J3k3.hwt": {
+  "run": "a80e8ed09c29832f:0",
+  "check": "ba34eaf05a25d253:0",
+  "circuit": "64f87074dc939a53"
+ },
+ "examples/judge_ladder/shooter_J4q25.hwt": {
+  "run": "2c18ed3c39855e09:0",
+  "check": "d0ce4d5fc32d58e1:0",
+  "circuit": "e910c35b22a2939d"
+ },
+ "examples/judge_ladder/shooter_J4q50.hwt": {
+  "run": "97a87f97485dca0c:0",
+  "check": "6a90fe339213cc82:0",
+  "circuit": "8a573cdf2342e5b9"
+ },
+ "examples/judge_ladder/shooter_J4q75.hwt": {
+  "run": "7a0a1f03c9b73836:0",
+  "check": "4c06ca5317ebe9da:0",
+  "circuit": "c07f41decc581ce4"
+ },
+ "examples/judge_ladder/shooter_J5.hwt": {
+  "run": "b523b42e0bfc443c:0",
+  "check": "c611d21d76051d3f:0",
+  "circuit": "6571bce9d5cca529"
+ },
+ "examples/judge_ladder/shooter_J56.hwt": {
+  "run": "72c75cc67aa0b703:0",
+  "check": "b3abf6195f1a34a5:0",
+  "circuit": "9e99d5f424f145cb"
+ },
+ "examples/judge_ladder/shooter_J6h32.hwt": {
+  "run": "4487e06036368f50:0",
+  "check": "fcc4af45268a7721:0",
+  "circuit": "5e860c567df5853a"
+ },
+ "examples/judge_ladder/shooter_J6h8.hwt": {
+  "run": "4bdb11d271e96734:0",
+  "check": "8a3d7008546b7ec5:0",
+  "circuit": "f53d61bfe1224512"
+ },
+ "examples/ladder/asterix_learned.hwt": {
+  "run": "2873bfe913e465c8:0",
+  "check": "0d882d17f1ee5a60:0",
+  "circuit": "aaf7293993e361ec"
+ },
+ "examples/ladder/asterix_rule.hwt": {
+  "run": "0a2204a924a8a18a:0",
+  "check": "72ab2618bb5bf291:0",
+  "circuit": "e8f0169619fde04e"
+ },
+ "examples/ladder/bricks_learned.hwt": {
+  "run": "a14a81b163ef6275:0",
+  "check": "2b5d71d493b0e6f1:0",
+  "circuit": "78bcec50bfa86044"
+ },
+ "examples/ladder/bricks_rule.hwt": {
+  "run": "3ada1c058537dc23:0",
+  "check": "805775fd35335898:0",
+  "circuit": "d8c33fe4194e78f1"
+ },
+ "examples/ladder/bricks_rule_v2.hwt": {
+  "run": "c02fb6322386e9d0:0",
+  "check": "f5a7bb6ddbe7fcba:0",
+  "circuit": "bf460d72129de0c3"
+ },
+ "examples/ladder/falling_blocks_learned.hwt": {
+  "run": "75f2811d0b2cc68b:0",
+  "check": "4090d85624a66aac:0",
+  "circuit": "64443c50d588a7d1"
+ },
+ "examples/ladder/falling_blocks_rule.hwt": {
+  "run": "764ed5b60512b7cb:0",
+  "check": "dff91b426a1be0ab:0",
+  "circuit": "62ff93ecf43734a7"
+ },
+ "examples/ladder/pong_learned.hwt": {
+  "run": "5d67e9245f4cf568:0",
+  "check": "e9bc71eff5884ebb:0",
+  "circuit": "8266333952aac087"
+ },
+ "examples/ladder/pong_rule.hwt": {
+  "run": "26cadcc54e6225d4:0",
+  "check": "3901523c42a85a1d:0",
+  "circuit": "2415d3bee3adb85e"
+ },
+ "examples/ladder/road_cross_learned.hwt": {
+  "run": "f45ea4a1edcf2b2f:0",
+  "check": "1e1e31fcc3f21602:0",
+  "circuit": "1c066816cd5f1331"
+ },
+ "examples/ladder/road_cross_rule.hwt": {
+  "run": "d692fe2bde70752f:0",
+  "check": "8fc286b88af47a73:0",
+  "circuit": "d2c876065972158a"
+ },
+ "examples/ladder/shooter_learned.hwt": {
+  "run": "ae936e2d4fe2a711:0",
+  "check": "dba39bdf6a3574df:0",
+  "circuit": "963131bbe6730e3f"
+ },
+ "examples/ladder/shooter_rule.hwt": {
+  "run": "1e5785267d784be1:0",
+  "check": "226e4f7796983755:0",
+  "circuit": "4eaeeb1484b746f3"
+ },
+ "examples/line_table/tictactoe3.hwt": {
+  "run": "da66e08e2706c423:0",
+  "check": "f9a609b715f5accc:0",
+  "circuit": "0fdb0d82392ea7d6"
+ },
+ "examples/mario/mario_judge.hwt": {
+  "run": "9e972bf38ef84a32:0",
+  "check": "646c8b2aab50e07a:0",
+  "circuit": "9c38948b27194dc8"
+ },
+ "examples/mario/mario_reflex.hwt": {
+  "run": "8588704beb2883a1:0",
+  "check": "c7bfc444b6862516:0",
+  "circuit": "e3979fb12a7f40d7"
+ },
+ "examples/mario/mario_wm_small.hwt": {
+  "run": "d30986d6947247c9:0",
+  "check": "553449a1491afcdf:0",
+  "circuit": "8e4834e27868385f"
+ },
+ "examples/msx_style.hwt": {
+  "run": "d691c081b6bafbd7:0",
+  "check": "d5eda4506fcecea3:0",
+  "circuit": "c7bcfdb5e20c3340"
+ },
+ "recipes/edge_pulse/circuit.hwt": {
+  "run": "ec05aeced59ba246:0",
+  "check": "c2f063a2f738da94:0",
+  "circuit": "864cd2dc21887c5f"
+ },
+ "recipes/fifo4/circuit.hwt": {
+  "run": "00661c57cd6c7e2a:0",
+  "check": "821c9f3c3449587f:0",
+  "circuit": "fb1941cf37fb0153"
+ },
+ "recipes/hysteresis_alarm/circuit.hwt": {
+  "run": "bd1c6956a2b162c5:0",
+  "check": "5f71354cb32b8a80:0",
+  "circuit": "c2ac67a2646b5143"
+ },
+ "recipes/lfsr8/circuit.hwt": {
+  "run": "9d315b35744ae5f3:0",
+  "check": "a960d3508a0f3806:0",
+  "circuit": "5973ae49405aa80c"
+ },
+ "recipes/mealy_pair/circuit.hwt": {
+  "run": "7eb150f361e0fbae:0",
+  "check": "d70c865fe320871d:0",
+  "circuit": "ab99393571a4b5bb"
+ },
+ "recipes/median3/circuit.hwt": {
+  "run": "b9f6d7c6fc332f29:0",
+  "check": "3cc3e32fcf05db99:0",
+  "circuit": "e33a4413bcaf19ad"
+ },
+ "recipes/table_vote/circuit.hwt": {
+  "run": "e3961601c9796ea4:0",
+  "check": "e8cc34c7653228d4:0",
+  "circuit": "8efbc8d74b47e36e"
+ },
+ "recipes/token_bucket/circuit.hwt": {
+  "run": "619eaae10a3c5ae0:0",
+  "check": "d412d8b84c64a159:0",
+  "circuit": "91b7f2a1d5ba5cec"
+ },
+ "recipes/window_sum/circuit.hwt": {
+  "run": "b6f88837d3f00fc0:0",
+  "check": "bbc759ff80df0fbd:0",
+  "circuit": "ad181e296cd0aa64"
+ },
+ "examples/hwt/jump_table.hwt": {
+  "run": "315e1141d7f0657b:0",
+  "check": "b3900f64d42f21eb:0",
+  "circuit": "216b53da04ea2c40"
+ },
+ "examples/knobs/knobs_demo.hwt": {
+  "run": "2109e203e971255a:0",
+  "check": "e05c08e5c5d5ba8c:0",
+  "circuit": "3925594d0e61a70d"
+ },
+ "examples/signal/signal_gate_demo.hwt": {
+  "run": "bff7e3558c365e9c:0",
+  "check": "9ddfd88f5d7cd895:0",
+  "circuit": "e27e794bae24b62c"
+ },
+ "examples/qwenfb/sentinel_far.hwt": {
+  "run": "b8e13a6fd02062a6:0",
+  "check": "e2d3d45333ecf946:0",
+  "circuit": "9cb97bde92f492f1"
+ },
+ "examples/qwenfb/sentinel_near.hwt": {
+  "run": "5d28db4cf56dc8e9:0",
+  "check": "468396a56348792c:0",
+  "circuit": "0f1d3bca8a435733"
+ },
+ "examples/qwenfb/trap_default_range.hwt": {
+  "run": "1906ad3f56af80c0:1",
+  "check": "9f393761c39aabbf:0",
+  "circuit": "bfa87413f3817688"
+ },
+ "examples/qwenfb/trap_default_range_fixed.hwt": {
+  "run": "994c8ca552ac3002:0",
+  "check": "f61f23f00d6f8319:0",
+  "circuit": "859c47342f564e2a"
+ },
+ "examples/qwenfb/trap_order.hwt": {
+  "run": "9c4ee4f5922761b8:1",
+  "check": "9c22a7df4c45c573:0",
+  "circuit": "146f96cea84e77a6"
+ },
+ "examples/qwenfb/trap_order_fixed.hwt": {
+  "run": "142d70073c0deaa9:0",
+  "check": "ae3c01238d3a4bbe:0",
+  "circuit": "567c8465c45c65ff"
+ },
+ "examples/qwenfb/trap_real_group.hwt": {
+  "run": "48547bf54f52fa54:1",
+  "check": "6008122e8c98c5c3:0",
+  "circuit": "4025852d5dd8d2f6"
+ },
+ "examples/qwenfb/trap_real_group_fixed.hwt": {
+  "run": "d9694272fdae5a04:0",
+  "check": "d861f25793529d5d:0",
+  "circuit": "4a3ae8209634916a"
+ },
+ "examples/algo/best_fit.hwt": {
+  "run": "c42de93f9241162f:0",
+  "check": "cac35c8a9b539c57:0",
+  "circuit": "7c7216527db7d56f"
+ },
+ "examples/algo/eoh_code.hwt": {
+  "run": "c033e13bb6a9ba32:0",
+  "check": "646f3e64ff66f1cf:0",
+  "circuit": "edb293e3d666d3f8"
+ },
+ "examples/algo/eoh_paper.hwt": {
+  "run": "f019dd750b0a30b6:0",
+  "check": "cde778e58092b6c3:0",
+  "circuit": "8e2aed2f0dad3193"
+ },
+ "examples/algo/first_fit.hwt": {
+  "run": "36efda22846b5c80:0",
+  "check": "ca01599a41e6efbd:0",
+  "circuit": "9dd85d839e5fd99e"
+ },
+ "examples/algo/funsearch_or.hwt": {
+  "run": "f37e1e52604f042f:0",
+  "check": "79129640bfb1cdcf:0",
+  "circuit": "4de1122014ec423d"
+ },
+ "examples/algo/funsearch_weibull.hwt": {
+  "run": "6fba3ba4699752d0:0",
+  "check": "239b116cf1be36d9:0",
+  "circuit": "9181d32cbc4436e8"
+ },
+ "examples/algo/mix_select_funsearch_or_eoh_paper.hwt": {
+  "run": "a62f041cec122c27:0",
+  "check": "8f1cc327ad2aafbd:0",
+  "circuit": "2afdf062b13d9110"
+ },
+ "examples/qwenfb/sentinel_group.hwt": {
+  "run": "749e8cb6a33bdbc2:0",
+  "check": "f8b1437709931fbc:0",
+  "circuit": "48a1aaaf5a9b4314"
+ },
+ "examples/chunks/cell.hwt": {
+  "run": "b3ff4c797a46cd2a:0",
+  "check": "4b85488ea637521c:0",
+  "circuit": "6fc8d532d62cafba"
+ },
+ "examples/chunks/region.tpl.hwt": {
+  "run": "af4d97b1d2dd8043:1",
+  "check": "c207c2c074f395cc:1",
+  "circuit": "rc1"
+ },
+ "examples/chunks_dodge/dodge_cell.hwt": {
+  "run": "6da8d48d62318896:0",
+  "check": "270d124a9f7ca73a:0",
+  "circuit": "4292c29efcb6b451"
+ },
+ "examples/chunks_dodge/dodge_region.tpl.hwt": {
+  "run": "2fce716880b5ffed:1",
+  "check": "70411579482e6845:1",
+  "circuit": "rc1"
+ },
+ "examples/chunks_dodge/dodge_risk.hwt": {
+  "run": "4275bada2068d940:0",
+  "check": "1e148add4c9fb6cb:0",
+  "circuit": "afe2db2b610b36d8"
+ },
+ "examples/chunks_wiring/cell_cmp.hwt": {
+  "run": "8f04cb8b16918bb3:0",
+  "check": "144fdda1c5370781:0",
+  "circuit": "e606a7fa7474f294"
+ },
+ "examples/chunks_wiring/cell_fb.hwt": {
+  "run": "71a1efc231d805af:0",
+  "check": "c0590cbe8aba8294:0",
+  "circuit": "d7aeeb1e2adae426"
+ },
+ "examples/chunks_wiring/cell_pass.hwt": {
+  "run": "dfcbeda979f67822:0",
+  "check": "2c31802b4b76c80c:0",
+  "circuit": "a95fa38e4eec3006"
+ },
+ "examples/chunks_wiring/mid_fb.tpl.hwt": {
+  "run": "ab492d78349c0b83:1",
+  "check": "3d74857c66202a64:1",
+  "circuit": "rc1"
+ },
+ "examples/chunks_wiring/region_sum.tpl.hwt": {
+  "run": "2045c3c52fbf08ad:1",
+  "check": "603367fd4073607f:1",
+  "circuit": "rc1"
+ }
+}

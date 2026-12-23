@@ -1,0 +1,390 @@
+{
+  "rule": "prev_value_w",
+  "sequential": true,
+  "pairs": [
+    {
+      "input": [
+        -1024
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        180
+      ],
+      "expected": [
+        -1024
+      ]
+    },
+    {
+      "input": [
+        180
+      ],
+      "expected": [
+        180
+      ]
+    },
+    {
+      "input": [
+        -300
+      ],
+      "expected": [
+        180
+      ]
+    },
+    {
+      "input": [
+        960
+      ],
+      "expected": [
+        -300
+      ]
+    },
+    {
+      "input": [
+        -960
+      ],
+      "expected": [
+        960
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        -960
+      ]
+    },
+    {
+      "input": [
+        1023
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        1023
+      ]
+    },
+    {
+      "input": [
+        180
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        180
+      ],
+      "expected": [
+        180
+      ]
+    },
+    {
+      "input": [
+        -300
+      ],
+      "expected": [
+        180
+      ]
+    },
+    {
+      "input": [
+        960
+      ],
+      "expected": [
+        -300
+      ]
+    },
+    {
+      "input": [
+        -960
+      ],
+      "expected": [
+        960
+      ]
+    },
+    {
+      "input": [
+        -1024
+      ],
+      "expected": [
+        -960
+      ]
+    },
+    {
+      "input": [
+        420
+      ],
+      "expected": [
+        -1024
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        420
+      ]
+    },
+    {
+      "input": [
+        180
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        180
+      ],
+      "expected": [
+        180
+      ]
+    },
+    {
+      "input": [
+        -300
+      ],
+      "expected": [
+        180
+      ]
+    },
+    {
+      "input": [
+        960
+      ],
+      "expected": [
+        -300
+      ]
+    },
+    {
+      "input": [
+        63
+      ],
+      "expected": [
+        960
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        63
+      ]
+    },
+    {
+      "input": [
+        420
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        120
+      ],
+      "expected": [
+        420
+      ]
+    },
+    {
+      "input": [
+        60
+      ],
+      "expected": [
+        120
+      ]
+    },
+    {
+      "input": [
+        120
+      ],
+      "expected": [
+        60
+      ]
+    },
+    {
+      "input": [
+        -300
+      ],
+      "expected": [
+        120
+      ]
+    },
+    {
+      "input": [
+        -4
+      ],
+      "expected": [
+        -300
+      ]
+    },
+    {
+      "input": [
+        -840
+      ],
+      "expected": [
+        -4
+      ]
+    },
+    {
+      "input": [
+        -120
+      ],
+      "expected": [
+        -840
+      ]
+    },
+    {
+      "input": [
+        360
+      ],
+      "expected": [
+        -120
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        360
+      ]
+    },
+    {
+      "input": [
+        240
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        300
+      ],
+      "expected": [
+        240
+      ]
+    },
+    {
+      "input": [
+        603
+      ],
+      "expected": [
+        300
+      ]
+    },
+    {
+      "input": [
+        900
+      ],
+      "expected": [
+        603
+      ]
+    },
+    {
+      "input": [
+        -960
+      ],
+      "expected": [
+        900
+      ]
+    },
+    {
+      "input": [
+        60
+      ],
+      "expected": [
+        -960
+      ]
+    },
+    {
+      "input": [
+        540
+      ],
+      "expected": [
+        60
+      ]
+    },
+    {
+      "input": [
+        -120
+      ],
+      "expected": [
+        540
+      ]
+    },
+    {
+      "input": [
+        120
+      ],
+      "expected": [
+        -120
+      ]
+    },
+    {
+      "input": [
+        -844
+      ],
+      "expected": [
+        120
+      ]
+    },
+    {
+      "input": [
+        -240
+      ],
+      "expected": [
+        -844
+      ]
+    },
+    {
+      "input": [
+        1023
+      ],
+      "expected": [
+        -240
+      ]
+    },
+    {
+      "input": [
+        -1024
+      ],
+      "expected": [
+        1023
+      ]
+    },
+    {
+      "input": [
+        -60
+      ],
+      "expected": [
+        -1024
+      ]
+    },
+    {
+      "input": [
+        420
+      ],
+      "expected": [
+        -60
+      ]
+    }
+  ]
+}

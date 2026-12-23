@@ -1,0 +1,26 @@
+{
+  "scene": "maze",
+  "seed": 22,
+  "noise": 0.0,
+  "kind": "lstsq",
+  "lr": 0.008,
+  "requested_steps": 2000,
+  "batch": 128,
+  "steps": 1,
+  "seconds": 0.029135050950571895,
+  "end": 1.0,
+  "selected": 1.0,
+  "recovery": 1.0,
+  "end_recovery": 1.0,
+  "validation": 1.0,
+  "validation_mse": 1.0080951610318741e-14,
+  "selected_step": 1,
+  "trace": [
+    {
+      "step": 1,
+      "validation": 1.0,
+      "mse": 1.0080951610318741e-14
+    }
+  ],
+  "w2_sha256": "3b98866b498b9ab4ec5dbc6377aa18441d4cd6693c22fc40016af6063d61b5d1"
+}

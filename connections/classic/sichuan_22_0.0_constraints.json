@@ -1,0 +1,100 @@
+{
+  "scene": "sichuan",
+  "seed": 22,
+  "noise": 0.0,
+  "kind": "constraints",
+  "steps": 20,
+  "seconds": 0.5998573609977029,
+  "end": 1.0,
+  "selected": 1.0,
+  "validation": 1.0,
+  "selected_step": 0,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 1.0
+    },
+    {
+      "step": 1,
+      "validation": 1.0
+    },
+    {
+      "step": 2,
+      "validation": 1.0
+    },
+    {
+      "step": 3,
+      "validation": 1.0
+    },
+    {
+      "step": 4,
+      "validation": 1.0
+    },
+    {
+      "step": 5,
+      "validation": 1.0
+    },
+    {
+      "step": 6,
+      "validation": 1.0
+    },
+    {
+      "step": 7,
+      "validation": 1.0
+    },
+    {
+      "step": 8,
+      "validation": 1.0
+    },
+    {
+      "step": 9,
+      "validation": 1.0
+    },
+    {
+      "step": 10,
+      "validation": 1.0
+    },
+    {
+      "step": 11,
+      "validation": 1.0
+    },
+    {
+      "step": 12,
+      "validation": 1.0
+    },
+    {
+      "step": 13,
+      "validation": 1.0
+    },
+    {
+      "step": 14,
+      "validation": 1.0
+    },
+    {
+      "step": 15,
+      "validation": 1.0
+    },
+    {
+      "step": 16,
+      "validation": 1.0
+    },
+    {
+      "step": 17,
+      "validation": 1.0
+    },
+    {
+      "step": 18,
+      "validation": 1.0
+    },
+    {
+      "step": 19,
+      "validation": 1.0
+    },
+    {
+      "step": 20,
+      "validation": 1.0
+    }
+  ],
+  "batch": 512,
+  "candidates": 8
+}

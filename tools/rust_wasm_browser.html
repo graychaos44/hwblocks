@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>hwcore wasm browser check</title>
+<body>running</body>
+<script src="/web/hwcore.js"></script>
+<script src="/web/hwcore_wasm.js"></script>
+<script>
+// Browser side of tools/rust_stage3_check.sh: web/hwcore.js vs web/hwcore_wasm.js on the examples. Result is written into the page
+// as "BROWSER_RESULT <json>" so that `chrome-headless-shell --dump-dom` can print it.
+const files = ['examples/connect4.json', 'examples/counter.json', 'examples/counter_full.json', 'examples/duel.json', 'examples/duel_approx.json',
+  'examples/duel_env.json', 'examples/table.json', 'examples/toggle.json', 'out/connect4_blocks.circuit.json'];
+function sortKeys(v) { return Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
+(async () => {
+  const rows = [];
+  try {
+    const core = await HWCoreWasm.load();
+    for (const f of files) {
+      const text = await (await fetch('/' + f)).text(), circuit = JSON.parse(text);
+      const p = HWCore.compile(circuit), r = HWCore.createRunner(p);
+      const q = core.compile(text), w = core.createRunner(q);
+      let mism = 0;
+      for (const input of circuit.inputs) {
+        const a = r.step(input); w.advance(input); const b = w.bits();
+        p.cells.forEach((c, j) => { if (HWCore.hex(a.cells[c.name]) !== HWCoreWasm.hexBits(b.cells[j])) mism++; if (HWCore.hex(a.nextCells[c.name]) !== HWCoreWasm.hexBits(b.nextCells[j])) mism++; });
+        p.outputs.forEach((o, j) => { if (HWCore.hex(a.outputs[o.name]) !== HWCoreWasm.hexBits(b.outputs[j])) mism++; });
+      }
+      const sameStat = JSON.stringify(sortKeys(HWCore.statistics(p))) === JSON.stringify(sortKeys(core.statistics(q)));
+      rows.push({file: f, ticks: circuit.inputs.length, mismatches: mism, statistics: sameStat ? 'same' : 'DIFF', ok: mism === 0 && sameStat});
+    }
+  } catch (e) { rows.push({error: String(e && e.message), ok: false}); }
+  document.body.textContent = 'BROWSER_RESULT ' + JSON.stringify({ua: navigator.userAgent, rows, ok: rows.every(r => r.ok)});
+})();
+</script>

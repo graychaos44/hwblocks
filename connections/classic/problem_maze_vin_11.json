@@ -1,0 +1,127 @@
+{
+  "scene": "maze",
+  "kind": "vin",
+  "seed": 11,
+  "steps": 4000,
+  "seconds": 25.756106858025305,
+  "parameters": 3240,
+  "end": 0.8125,
+  "selected": 0.798828125,
+  "validation": 0.806640625,
+  "selected_step": 3800,
+  "bigger": {
+    "12": 0.59375,
+    "16": 0.3671875
+  },
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.376953125,
+      "seconds": 0.02046265098033473
+    },
+    {
+      "step": 200,
+      "validation": 0.611328125,
+      "seconds": 1.2579889650223777
+    },
+    {
+      "step": 400,
+      "validation": 0.708984375,
+      "seconds": 2.517039956001099
+    },
+    {
+      "step": 600,
+      "validation": 0.740234375,
+      "seconds": 3.808939829003066
+    },
+    {
+      "step": 800,
+      "validation": 0.759765625,
+      "seconds": 5.081130103033502
+    },
+    {
+      "step": 1000,
+      "validation": 0.76953125,
+      "seconds": 6.377090198977385
+    },
+    {
+      "step": 1200,
+      "validation": 0.763671875,
+      "seconds": 7.687919560004957
+    },
+    {
+      "step": 1400,
+      "validation": 0.775390625,
+      "seconds": 9.00715834501898
+    },
+    {
+      "step": 1600,
+      "validation": 0.76171875,
+      "seconds": 10.31997437600512
+    },
+    {
+      "step": 1800,
+      "validation": 0.76953125,
+      "seconds": 11.61542541300878
+    },
+    {
+      "step": 2000,
+      "validation": 0.759765625,
+      "seconds": 12.939421513001435
+    },
+    {
+      "step": 2200,
+      "validation": 0.7734375,
+      "seconds": 14.282649394997861
+    },
+    {
+      "step": 2400,
+      "validation": 0.771484375,
+      "seconds": 15.624695617007092
+    },
+    {
+      "step": 2600,
+      "validation": 0.76953125,
+      "seconds": 16.980408342031296
+    },
+    {
+      "step": 2800,
+      "validation": 0.78515625,
+      "seconds": 18.318500644003507
+    },
+    {
+      "step": 3000,
+      "validation": 0.79296875,
+      "seconds": 19.60105455800658
+    },
+    {
+      "step": 3200,
+      "validation": 0.791015625,
+      "seconds": 20.829473692981992
+    },
+    {
+      "step": 3400,
+      "validation": 0.794921875,
+      "seconds": 22.083204603986815
+    },
+    {
+      "step": 3600,
+      "validation": 0.80078125,
+      "seconds": 23.31865381001262
+    },
+    {
+      "step": 3800,
+      "validation": 0.806640625,
+      "seconds": 24.529359414009377
+    },
+    {
+      "step": 4000,
+      "validation": 0.806640625,
+      "seconds": 25.75607670802856
+    }
+  ],
+  "iterations": 8,
+  "lr": 0.001,
+  "batch": 64,
+  "training_sha256": "bc6d08ec0ed269744c5986b74403463e02604f353504d30ccc296cda6fe06520"
+}

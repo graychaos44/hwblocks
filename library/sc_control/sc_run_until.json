@@ -1,0 +1,230 @@
+{
+  "id": "sc_run_until",
+  "category": "sc_control",
+  "name": "멈출 때까지 실행(repeat until·while·stop)",
+  "description": "시작 신호가 오면 켜지고 멈춤 신호가 오는 틱에 꺼집니다. 멈춤 신호에 조건을 넣으면 repeat until 이고 조건의 반대를 넣으면 while 이며 멈춤 신호가 stop this script 입니다. 같은 틱에 둘 다 오면 꺼짐이 이깁니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "멈출 때까지 실행(repeat until·while·stop)",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "and",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "or",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_memory",
+                      "fields": {
+                        "NAME": "돎",
+                        "MIN": 0,
+                        "MAX": 1,
+                        "INITIAL": 0,
+                        "INTEGER": "TRUE",
+                        "GRID": ""
+                      },
+                      "inputs": {
+                        "NEXT": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "and",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "or",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x0"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_memory",
+                                        "fields": {
+                                          "NAME": "돎",
+                                          "MIN": 0,
+                                          "MAX": 1,
+                                          "INITIAL": 0,
+                                          "INTEGER": "TRUE",
+                                          "GRID": ""
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "or"
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "not",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x1"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "not"
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "and"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "or"
+                }
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "not",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "not"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "and"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_run_until",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 3,
+    "weights": 16,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 4,
+        "rows": 6,
+        "kinds": {
+          "reglu": 2,
+          "affine": 2
+        },
+        "weights": 6
+      },
+      {
+        "depth": 2,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 6
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      }
+    ]
+  }
+}

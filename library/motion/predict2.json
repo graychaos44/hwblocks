@@ -1,0 +1,136 @@
+{
+  "id": "predict2",
+  "category": "motion",
+  "name": "두 틱 뒤 위치",
+  "description": "위치에 속도를 두 번 더한 값입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": -2,
+        "max": 2
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": -4,
+      "max": 12
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "두 틱 뒤 위치",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_arithmetic",
+          "fields": {
+            "MODE": "add"
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "add"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "predict2",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": -2,
+            "max": 2
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": -4,
+          "max": 12
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 2,
+    "weights": 4,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

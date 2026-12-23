@@ -1,0 +1,46 @@
+{
+  "scene": "sichuan",
+  "seed": 33,
+  "noise": 0.1,
+  "kind": "linear_adam",
+  "lr": 0.008,
+  "requested_steps": 2000,
+  "batch": 128,
+  "steps": 2000,
+  "seconds": 0.7554445560090244,
+  "end": 1.0,
+  "selected": 1.0,
+  "recovery": 1.0,
+  "end_recovery": 1.0,
+  "validation": 1.0,
+  "validation_mse": 4.222543429932557e-05,
+  "selected_step": 2000,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.009765625,
+      "mse": 19.26624298095703
+    },
+    {
+      "step": 500,
+      "validation": 0.900390625,
+      "mse": 0.012708621099591255
+    },
+    {
+      "step": 1000,
+      "validation": 1.0,
+      "mse": 0.0004410594701766968
+    },
+    {
+      "step": 1500,
+      "validation": 1.0,
+      "mse": 0.00011563258885871619
+    },
+    {
+      "step": 2000,
+      "validation": 1.0,
+      "mse": 4.222543429932557e-05
+    }
+  ],
+  "w2_sha256": "c7f07e657e8d040550e21644c8ed23bd58c1c62af97d86a32279e9ad0c3be611"
+}

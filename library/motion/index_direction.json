@@ -1,0 +1,226 @@
+{
+  "id": "index_direction",
+  "category": "motion",
+  "name": "번호에서 방향 원핫",
+  "description": "0부터 3까지 번호를 네 방향 원핫으로 바꿉니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "index",
+        "n": 4
+      }
+    ],
+    "output": {
+      "kind": "onehot",
+      "n": 4
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "번호에서 방향 원핫",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_vector",
+          "fields": {},
+          "inputs": {
+            "V0": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 0
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "==",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 3
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "=="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "count": 4
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "index_direction",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "index",
+            "n": 4
+          }
+        ],
+        "output": {
+          "kind": "onehot",
+          "n": 4
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 4,
+    "weights": 40,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 4,
+        "rows": 4,
+        "kinds": {
+          "affine": 4
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 4,
+        "kinds": {
+          "affine": 4
+        },
+        "weights": 8
+      },
+      {
+        "depth": 3,
+        "neurons": 16,
+        "rows": 32,
+        "kinds": {
+          "reglu": 16
+        },
+        "weights": 16
+      },
+      {
+        "depth": 4,
+        "neurons": 4,
+        "rows": 4,
+        "kinds": {
+          "affine": 4
+        },
+        "weights": 16
+      }
+    ]
+  }
+}

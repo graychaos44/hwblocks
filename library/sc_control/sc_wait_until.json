@@ -1,0 +1,216 @@
+{
+  "id": "sc_wait_until",
+  "category": "sc_control",
+  "name": "조건 될 때까지 기다리기(wait until)",
+  "description": "시작 신호부터 기다리다가 조건이 참인 틱에만 1 입니다(시작과 같은 틱에 참이면 바로). 그 뒤에는 다시 시작 신호를 기다립니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "조건 될 때까지 기다리기(wait until)",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "and",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "or",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_memory",
+                      "fields": {
+                        "NAME": "기다림",
+                        "MIN": 0,
+                        "MAX": 1,
+                        "INITIAL": 0,
+                        "INTEGER": "TRUE",
+                        "GRID": ""
+                      },
+                      "inputs": {
+                        "NEXT": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "and",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "or",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x0"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_memory",
+                                        "fields": {
+                                          "NAME": "기다림",
+                                          "MIN": 0,
+                                          "MAX": 1,
+                                          "INITIAL": 0,
+                                          "INTEGER": "TRUE",
+                                          "GRID": ""
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "or"
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "not",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x1"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "not"
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "and"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "or"
+                }
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x1"
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "mode": "and"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_wait_until",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 3,
+    "weights": 15,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 3,
+        "rows": 5,
+        "kinds": {
+          "reglu": 2,
+          "affine": 1
+        },
+        "weights": 5
+      },
+      {
+        "depth": 2,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 6
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "rule": "sc_atan",
+  "sequential": true,
+  "pairs": [
+    {
+      "input": [
+        -8
+      ],
+      "expected": [
+        -83
+      ]
+    },
+    {
+      "input": [
+        -7.75
+      ],
+      "expected": [
+        -83
+      ]
+    },
+    {
+      "input": [
+        -7.5
+      ],
+      "expected": [
+        -82
+      ]
+    },
+    {
+      "input": [
+        -7.25
+      ],
+      "expected": [
+        -82
+      ]
+    },
+    {
+      "input": [
+        -7
+      ],
+      "expected": [
+        -82
+      ]
+    },
+    {
+      "input": [
+        -6.75
+      ],
+      "expected": [
+        -82
+      ]
+    },
+    {
+      "input": [
+        -6.5
+      ],
+      "expected": [
+        -81
+      ]
+    },
+    {
+      "input": [
+        -6.25
+      ],
+      "expected": [
+        -81
+      ]
+    },
+    {
+      "input": [
+        -6
+      ],
+      "expected": [
+        -81
+      ]
+    },
+    {
+      "input": [
+        -5.75
+      ],
+      "expected": [
+        -80
+      ]
+    },
+    {
+      "input": [
+        -5.5
+      ],
+      "expected": [
+        -80
+      ]
+    },
+    {
+      "input": [
+        -5.25
+      ],
+      "expected": [
+        -79
+      ]
+    },
+    {
+      "input": [
+        -5
+      ],
+      "expected": [
+        -79
+      ]
+    },
+    {
+      "input": [
+        -4.75
+      ],
+      "expected": [
+        -78
+      ]
+    },
+    {
+      "input": [
+        -4.5
+      ],
+      "expected": [
+        -77
+      ]
+    },
+    {
+      "input": [
+        -4.25
+      ],
+      "expected": [
+        -77
+      ]
+    },
+    {
+      "input": [
+        -4
+      ],
+      "expected": [
+        -76
+      ]
+    },
+    {
+      "input": [
+        -3.75
+      ],
+      "expected": [
+        -75
+      ]
+    },
+    {
+      "input": [
+        -3.5
+      ],
+      "expected": [
+        -74
+      ]
+    },
+    {
+      "input": [
+        -3.25
+      ],
+      "expected": [
+        -73
+      ]
+    },
+    {
+      "input": [
+        -3
+      ],
+      "expected": [
+        -72
+      ]
+    },
+    {
+      "input": [
+        -2.75
+      ],
+      "expected": [
+        -70
+      ]
+    },
+    {
+      "input": [
+        -2.5
+      ],
+      "expected": [
+        -68
+      ]
+    },
+    {
+      "input": [
+        -2.25
+      ],
+      "expected": [
+        -66
+      ]
+    },
+    {
+      "input": [
+        -2
+      ],
+      "expected": [
+        -63
+      ]
+    },
+    {
+      "input": [
+        -1.75
+      ],
+      "expected": [
+        -60
+      ]
+    },
+    {
+      "input": [
+        -1.5
+      ],
+      "expected": [
+        -56
+      ]
+    },
+    {
+      "input": [
+        -1.25
+      ],
+      "expected": [
+        -51
+      ]
+    },
+    {
+      "input": [
+        -1
+      ],
+      "expected": [
+        -45
+      ]
+    },
+    {
+      "input": [
+        -0.75
+      ],
+      "expected": [
+        -37
+      ]
+    },
+    {
+      "input": [
+        -0.5
+      ],
+      "expected": [
+        -27
+      ]
+    },
+    {
+      "input": [
+        -0.25
+      ],
+      "expected": [
+        -14
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        0.25
+      ],
+      "expected": [
+        14
+      ]
+    },
+    {
+      "input": [
+        0.5
+      ],
+      "expected": [
+        27
+      ]
+    },
+    {
+      "input": [
+        0.75
+      ],
+      "expected": [
+        37
+      ]
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        45
+      ]
+    },
+    {
+      "input": [
+        1.25
+      ],
+      "expected": [
+        51
+      ]
+    },
+    {
+      "input": [
+        1.5
+      ],
+      "expected": [
+        56
+      ]
+    },
+    {
+      "input": [
+        1.75
+      ],
+      "expected": [
+        60
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        63
+      ]
+    },
+    {
+      "input": [
+        2.25
+      ],
+      "expected": [
+        66
+      ]
+    },
+    {
+      "input": [
+        2.5
+      ],
+      "expected": [
+        68
+      ]
+    },
+    {
+      "input": [
+        2.75
+      ],
+      "expected": [
+        70
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        72
+      ]
+    },
+    {
+      "input": [
+        3.25
+      ],
+      "expected": [
+        73
+      ]
+    },
+    {
+      "input": [
+        3.5
+      ],
+      "expected": [
+        74
+      ]
+    },
+    {
+      "input": [
+        3.75
+      ],
+      "expected": [
+        75
+      ]
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": [
+        76
+      ]
+    },
+    {
+      "input": [
+        4.25
+      ],
+      "expected": [
+        77
+      ]
+    },
+    {
+      "input": [
+        4.5
+      ],
+      "expected": [
+        77
+      ]
+    },
+    {
+      "input": [
+        4.75
+      ],
+      "expected": [
+        78
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        79
+      ]
+    },
+    {
+      "input": [
+        5.25
+      ],
+      "expected": [
+        79
+      ]
+    },
+    {
+      "input": [
+        5.5
+      ],
+      "expected": [
+        80
+      ]
+    },
+    {
+      "input": [
+        5.75
+      ],
+      "expected": [
+        80
+      ]
+    },
+    {
+      "input": [
+        6
+      ],
+      "expected": [
+        81
+      ]
+    },
+    {
+      "input": [
+        6.25
+      ],
+      "expected": [
+        81
+      ]
+    },
+    {
+      "input": [
+        6.5
+      ],
+      "expected": [
+        81
+      ]
+    },
+    {
+      "input": [
+        6.75
+      ],
+      "expected": [
+        82
+      ]
+    },
+    {
+      "input": [
+        7
+      ],
+      "expected": [
+        82
+      ]
+    },
+    {
+      "input": [
+        7.25
+      ],
+      "expected": [
+        82
+      ]
+    },
+    {
+      "input": [
+        7.5
+      ],
+      "expected": [
+        82
+      ]
+    },
+    {
+      "input": [
+        7.75
+      ],
+      "expected": [
+        83
+      ]
+    },
+    {
+      "input": [
+        8
+      ],
+      "expected": [
+        83
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        -8
+      ],
+      "expected": [
+        -83
+      ]
+    },
+    {
+      "input": [
+        8
+      ],
+      "expected": [
+        83
+      ]
+    }
+  ]
+}

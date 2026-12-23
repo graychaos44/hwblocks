@@ -1,0 +1,63 @@
+node_modules/
+__pycache__/
+*.pyc
+*.hwc
+out/
+docs/codex_v1.log
+docs/codex_v2.log
+docs/codex_v3.log
+docs/codex_v4.log
+docs/codex_v4b.log
+docs/codex_*.log
+
+# 시험용 가중치·판 묶음은 저장소에서 제외한다
+connections/frozen/*.pt
+connections/frozen/*.npz
+connections/classic/**/*.pt
+connections/classic/*.npz
+# reference/classic 원본 사본은 git 에 둔다(새 클론이 받기 없이 대조 가능, tools/bootstrap_out.sh 가 sha256 확인)
+# v14 판 크기: 판 묶음(씨앗으로 다시 만듦)과 10MB 넘는 회로는 저장소에서 제외한다 (10-28)
+connections/size/boards/
+connections/size/circuits/maze_expanded/maze_16x16.json
+connections/size/circuits/maze_expanded/maze_24x24.json
+connections/size/circuits/sie/sie_8x12x20.json
+connections/size/circuits/sie/sie_8x17x36.json
+
+# Rust core build output
+rust/hwcore/target
+rust/hwcore_wasm/target
+
+
+# 로컬 설정과 빌드, 기록물은 공유 대상에서 제외
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.har
+.DS_Store
+rust/hwroute/target/
+*.nes
+*.sfc
+*.smc
+*.gba
+*.gb
+*.gbc
+*.n64
+*.z64
+*.rom
+*.iso
+*.sav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.heic
+*.mp4
+*.mov
+screenshots/
+roms/
+
+/connections/machine.json

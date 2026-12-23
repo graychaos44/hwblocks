@@ -1,0 +1,125 @@
+{
+  "id": "increased_w",
+  "category": "state",
+  "name": "올라갔나 넓게",
+  "description": "앞 틱 값보다 커졌으면 1 입니다. 처음 앞 값은 0 입니다. 값이 같거나 작아지면 0 입니다. (넓은 판: 값 -1024..1023, 세기·상한 0..1023)",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -1024,
+        "max": 1023
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "올라갔나 넓게",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": ">",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_memory",
+                "fields": {
+                  "NAME": "이전",
+                  "MIN": -1024,
+                  "MAX": 1023,
+                  "INITIAL": 0,
+                  "INTEGER": "TRUE",
+                  "GRID": ""
+                },
+                "inputs": {
+                  "NEXT": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": ">"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "increased_w",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -1024,
+            "max": 1023
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 3,
+    "weights": 6,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 2,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

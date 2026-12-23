@@ -1,0 +1,176 @@
+{
+  "scene": "maze",
+  "seed": 33,
+  "noise": 0.0,
+  "kind": "lbfgs",
+  "lr": 0.008,
+  "requested_steps": 2000,
+  "batch": 128,
+  "steps": 30,
+  "seconds": 1.1695801169844344,
+  "end": 1.0,
+  "selected": 1.0,
+  "recovery": 1.0,
+  "end_recovery": 1.0,
+  "validation": 1.0,
+  "validation_mse": 1.7220597170464202e-10,
+  "selected_step": 6,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.171875,
+      "mse": 0.1771715134382248
+    },
+    {
+      "step": 1,
+      "validation": 1.0,
+      "mse": 0.001049846294336021
+    },
+    {
+      "step": 2,
+      "validation": 1.0,
+      "mse": 1.8201913917437196e-05
+    },
+    {
+      "step": 3,
+      "validation": 1.0,
+      "mse": 7.375198833869945e-07
+    },
+    {
+      "step": 4,
+      "validation": 1.0,
+      "mse": 3.564250050658302e-08
+    },
+    {
+      "step": 5,
+      "validation": 1.0,
+      "mse": 3.073915844087338e-10
+    },
+    {
+      "step": 6,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 7,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 8,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 9,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 10,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 11,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 12,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 13,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 14,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 15,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 16,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 17,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 18,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 19,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 20,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 21,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 22,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 23,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 24,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 25,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 26,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 27,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 28,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 29,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    },
+    {
+      "step": 30,
+      "validation": 1.0,
+      "mse": 1.7220597170464202e-10
+    }
+  ],
+  "w2_sha256": "9de7187485bc0a10a9a40dc7d499b4e6930a5a0bb94a826e170578c030e4aab2"
+}

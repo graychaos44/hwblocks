@@ -1,0 +1,98 @@
+[
+  {
+    "scene": "maze",
+    "seed": 11,
+    "size": 8,
+    "accuracy": 1.0,
+    "seconds": 0.003791501047089696,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 11,
+    "size": 12,
+    "accuracy": 1.0,
+    "seconds": 0.007908668019808829,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 11,
+    "size": 16,
+    "accuracy": 1.0,
+    "seconds": 0.013417007052339613,
+    "boards": 512
+  },
+  {
+    "scene": "sichuan",
+    "seed": 11,
+    "size": 20,
+    "accuracy": 1.0,
+    "seconds": 0.12182502896757796,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 22,
+    "size": 8,
+    "accuracy": 1.0,
+    "seconds": 0.004255778971128166,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 22,
+    "size": 12,
+    "accuracy": 1.0,
+    "seconds": 0.007797723985277116,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 22,
+    "size": 16,
+    "accuracy": 1.0,
+    "seconds": 0.013703470991458744,
+    "boards": 512
+  },
+  {
+    "scene": "sichuan",
+    "seed": 22,
+    "size": 20,
+    "accuracy": 1.0,
+    "seconds": 0.12030759500339627,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 33,
+    "size": 8,
+    "accuracy": 1.0,
+    "seconds": 0.004208414000459015,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 33,
+    "size": 12,
+    "accuracy": 1.0,
+    "seconds": 0.008578358974773437,
+    "boards": 512
+  },
+  {
+    "scene": "maze",
+    "seed": 33,
+    "size": 16,
+    "accuracy": 1.0,
+    "seconds": 0.014404936984647065,
+    "boards": 512
+  },
+  {
+    "scene": "sichuan",
+    "seed": 33,
+    "size": 20,
+    "accuracy": 1.0,
+    "seconds": 0.12379489099839702,
+    "boards": 512
+  }
+]

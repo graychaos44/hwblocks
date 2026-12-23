@@ -1,0 +1,26 @@
+{
+  "id": "board6x7",
+  "category": "입력 칸 묶음",
+  "name": "판 6x7 사목",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_group",
+        "fields": {
+          "NAME": "판",
+          "ROWS": 6,
+          "COLS": 7,
+          "MIN": -1,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "TRUE"
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      }
+    ]
+  },
+  "inputs": []
+}

@@ -1,0 +1,206 @@
+{
+  "from": {
+    "kind": "int",
+    "min": -10,
+    "max": 10
+  },
+  "to": {
+    "kind": "int",
+    "min": -3,
+    "max": 4
+  },
+  "pairs": [
+    {
+      "input": [
+        -10
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -9
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -8
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -7
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -6
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -5
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -4
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -3
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -2
+      ],
+      "expected": [
+        -2
+      ]
+    },
+    {
+      "input": [
+        -1
+      ],
+      "expected": [
+        -1
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        3
+      ]
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        6
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        7
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        8
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        9
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        10
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        -10
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -9
+      ],
+      "expected": [
+        -3
+      ]
+    },
+    {
+      "input": [
+        -8
+      ],
+      "expected": [
+        -3
+      ]
+    }
+  ]
+}

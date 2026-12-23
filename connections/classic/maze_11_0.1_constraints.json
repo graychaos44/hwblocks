@@ -1,0 +1,100 @@
+{
+  "scene": "maze",
+  "seed": 11,
+  "noise": 0.1,
+  "kind": "constraints",
+  "steps": 20,
+  "seconds": 2.8441273500211537,
+  "end": 0.666015625,
+  "selected": 0.630859375,
+  "validation": 0.646484375,
+  "selected_step": 11,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.58203125
+    },
+    {
+      "step": 1,
+      "validation": 0.56640625
+    },
+    {
+      "step": 2,
+      "validation": 0.595703125
+    },
+    {
+      "step": 3,
+      "validation": 0.6015625
+    },
+    {
+      "step": 4,
+      "validation": 0.576171875
+    },
+    {
+      "step": 5,
+      "validation": 0.607421875
+    },
+    {
+      "step": 6,
+      "validation": 0.609375
+    },
+    {
+      "step": 7,
+      "validation": 0.642578125
+    },
+    {
+      "step": 8,
+      "validation": 0.630859375
+    },
+    {
+      "step": 9,
+      "validation": 0.625
+    },
+    {
+      "step": 10,
+      "validation": 0.642578125
+    },
+    {
+      "step": 11,
+      "validation": 0.646484375
+    },
+    {
+      "step": 12,
+      "validation": 0.642578125
+    },
+    {
+      "step": 13,
+      "validation": 0.6328125
+    },
+    {
+      "step": 14,
+      "validation": 0.642578125
+    },
+    {
+      "step": 15,
+      "validation": 0.642578125
+    },
+    {
+      "step": 16,
+      "validation": 0.646484375
+    },
+    {
+      "step": 17,
+      "validation": 0.638671875
+    },
+    {
+      "step": 18,
+      "validation": 0.638671875
+    },
+    {
+      "step": 19,
+      "validation": 0.623046875
+    },
+    {
+      "step": 20,
+      "validation": 0.634765625
+    }
+  ],
+  "batch": 512,
+  "candidates": 8
+}

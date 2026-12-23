@@ -1,0 +1,21 @@
+[package]
+name = "hwcore_wasm"
+version = "0.1.0"
+edition = "2021"
+description = "hwblocks core as a WebAssembly module: compile a circuit and run ticks over linear memory (no wasm-bindgen)"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+hwcore = { path = "../hwcore" }
+serde_json = { version = "1", features = ["float_roundtrip", "unbounded_depth", "arbitrary_precision"] }
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

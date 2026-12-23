@@ -1,0 +1,13 @@
+{
+  "circuits": [
+    {"name": "접근", "file": "approach.json", "priority": 1, "score": "점수"},
+    {"name": "후퇴", "file": "retreat.json", "priority": 2, "score": "점수"}
+  ],
+  "inputs": [
+    {"목표방향": 1, "위험": 0},
+    {"위험": 1},
+    {"위험": 1},
+    {"목표방향": -1, "위험": 2},
+    {"위험": 0}
+  ]
+}

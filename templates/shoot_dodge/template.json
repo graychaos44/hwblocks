@@ -1,0 +1,90 @@
+{
+  "genre": "shoot_dodge",
+  "game": "starpilot",
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "channels": "RGB",
+    "dtype": "uint8",
+    "screen_only": true
+  },
+  "action_count": 15,
+  "pieces": {
+    "perceive": [
+      "mask_finish",
+      "separate",
+      "locate",
+      "player_position",
+      "clusters",
+      "enemies",
+      "bullets",
+      "match_near",
+      "track_enemies",
+      "split_fire",
+      "track_bullets"
+    ],
+    "new_cards": [
+      "lane_contact",
+      "brake_point",
+      "escape_cost"
+    ]
+  },
+  "score": {
+    "metric": "mean_reward",
+    "macro": 77.45,
+    "random": 1.59,
+    "levels": [
+      100000,
+      100499
+    ],
+    "shake": [
+      0,
+      10
+    ],
+    "mode": "easy",
+    "episodes": 500,
+    "max_steps": 1000,
+    "seed": "level",
+    "note": "무작위도 누적 보상이 양수인 판이 56%여서 평균 보상으로 비교한다."
+  },
+  "macro_share": 1.0,
+  "learner": {
+    "method": "act(rgb, feats)",
+    "features": [
+      "player",
+      "velocity",
+      "fighters",
+      "shells",
+      "shots",
+      "forward",
+      "bounds",
+      "acceleration"
+    ],
+    "output": "0~14 정수"
+  },
+  "source": {
+    "directory": "fastgames_c2_1220/starpilot",
+    "files": [
+      "perceive.py",
+      "new_cards.py",
+      "rule_policy.py"
+    ],
+    "measurement": "팀장 판정용 실측",
+    "harness": "fastgames_c2_1220/pg_harness.py"
+  },
+  "games": {
+    "bossfight": {
+      "metric": "win_rate_pct",
+      "random": 1.5,
+      "levels": [
+        100000,
+        100199
+      ],
+      "episodes": 200,
+      "macro": 92.5
+    }
+  }
+}

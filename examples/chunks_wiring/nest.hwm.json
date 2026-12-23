@@ -1,0 +1,22 @@
+{
+  "format": "hwblocks-chunk-model/1",
+  "title": "합성 예제: 상위 2x2 구역 합을 하위 4x4 중간 칸에 알리기(같은 틱)",
+  "sources": {"화면": {"w": 12, "h": 12, "min": 0, "max": 3}},
+  "kinds": {
+    "칸전달": {"circuit": "cell_pass.hwt"},
+    "중간칸": {"circuit": "mid_fb.tpl.hwt"},
+    "구역합": {"circuit": "region_sum.tpl.hwt"}
+  },
+  "groups": {
+    "칸": {"kind": "칸전달", "over": "화면", "tile": [1, 1]},
+    "중간": {"kind": "중간칸", "over": "화면", "tile": [3, 3]},
+    "구역": {"kind": "구역합", "over": "화면", "tile": [6, 6]}
+  },
+  "wires": [
+    {"rule": "neighbor", "from": "화면", "to": "칸.x", "radius": 0, "pad": 0, "timing": "now"},
+    {"rule": "gather", "from": "칸.값", "to": "중간.c", "timing": "now"},
+    {"rule": "gather", "from": "칸.값", "to": "구역.c", "timing": "now"},
+    {"rule": "broadcast", "from": "구역.합", "to": "중간.fb", "timing": "now"}
+  ],
+  "reset": {"on": "episode", "prev_value": 0}
+}

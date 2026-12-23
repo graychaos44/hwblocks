@@ -1,0 +1,199 @@
+{
+  "id": "first_true",
+  "category": "logic",
+  "name": "처음 참인 번호",
+  "description": "네 조건 중 처음 참인 번호, 없으면 -1입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": -1,
+      "max": 3
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "처음 참인 번호",
+      "PARAMS": "x0,x1,x2,x3"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_many",
+          "fields": {
+            "MODE": "first"
+          },
+          "inputs": {
+            "V0": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x1"
+                },
+                "inputs": {}
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x2"
+                },
+                "inputs": {}
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x3"
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "count": 4
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "first_true",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": -1,
+          "max": 3
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 9,
+    "weights": 24,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 5,
+        "rows": 5,
+        "kinds": {
+          "affine": 5
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 5,
+        "rows": 10,
+        "kinds": {
+          "reglu": 5
+        },
+        "weights": 10
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 5,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 7,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 8,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 9,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

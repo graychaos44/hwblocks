@@ -1,0 +1,185 @@
+{
+  "id": "in_range",
+  "category": "logic",
+  "name": "범위 안인가",
+  "description": "아래와 위를 포함해 범위 안인지 봅니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "범위 안인가",
+      "PARAMS": "x0,x1,x2"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "and",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">=",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">="
+                }
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">=",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x2"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "and"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "in_range",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 4,
+    "weights": 14,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

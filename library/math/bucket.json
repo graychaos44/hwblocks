@@ -1,0 +1,253 @@
+{
+  "id": "bucket",
+  "category": "math",
+  "name": "네 칸 구간 번호",
+  "description": "0부터 15를 네 칸씩 나눈 번호 0부터 3입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 15
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": 0,
+      "max": 3
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "네 칸 구간 번호",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_arithmetic",
+          "fields": {
+            "MODE": "add"
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "add"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "add"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 0
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": ">=",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x0"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 4
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": ">="
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "add"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": ">=",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 8
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": ">="
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "add"
+                }
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">=",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 12
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "add"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "bucket",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 15
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": 0,
+          "max": 3
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 6,
+    "weights": 23,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 4,
+        "rows": 4,
+        "kinds": {
+          "affine": 4
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 3,
+        "rows": 3,
+        "kinds": {
+          "affine": 3
+        },
+        "weights": 6
+      },
+      {
+        "depth": 3,
+        "neurons": 6,
+        "rows": 12,
+        "kinds": {
+          "reglu": 6
+        },
+        "weights": 6
+      },
+      {
+        "depth": 4,
+        "neurons": 3,
+        "rows": 3,
+        "kinds": {
+          "affine": 3
+        },
+        "weights": 6
+      },
+      {
+        "depth": 5,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 3
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

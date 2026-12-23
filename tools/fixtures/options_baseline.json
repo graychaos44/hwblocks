@@ -1,0 +1,112 @@
+{
+ "examples/connect4.json": {
+  "run": "8a099c6dade5de76:0",
+  "check": "b88b111c83843c8f:0",
+  "circuit": "783e78e701c6a122"
+ },
+ "examples/connect4_blocks.json": {
+  "run": "ab5877a2959feabc:0",
+  "check": "a1284390ed9ab027:0",
+  "circuit": "64466387c5bbbb2f"
+ },
+ "examples/counter.json": {
+  "run": "1d720bb8c259d875:0",
+  "check": "73b24d48987711d5:0",
+  "circuit": "7b3dbf4e75838391"
+ },
+ "examples/counter_full.json": {
+  "run": "fdd926b1effc833d:0",
+  "check": "9b4c5741b8758639:0",
+  "circuit": "255fcd2faa6859d5"
+ },
+ "examples/duel.json": {
+  "run": "610989895b1dd0ea:0",
+  "check": "f601d238875c19e2:0",
+  "circuit": "e6c20dd258f11d0d"
+ },
+ "examples/duel_approx.json": {
+  "run": "234594f45804ffbd:0",
+  "check": "73cae2007d980685:0",
+  "circuit": "1ea1a2aaed4a6cce"
+ },
+ "examples/duel_env.json": {
+  "run": "1d9cef7867ee192f:0",
+  "check": "0df44e38f8ecd3b2:0",
+  "circuit": "78c13198446671b3"
+ },
+ "examples/hwt/all22.hwt": {
+  "run": "18b552b0403f121e:0",
+  "check": "b3e8f1137cb48855:0",
+  "circuit": "0c8317c61f90f95a"
+ },
+ "examples/hwt/connect4_move.hwt": {
+  "run": "e13ecb0976f87aae:0",
+  "check": "705c89bff44268ce:0",
+  "circuit": "64466387c5bbbb2f"
+ },
+ "examples/hwt/counter.hwt": {
+  "run": "b6493135e32a932d:0",
+  "check": "4eed2fb8d3e96ba6:0",
+  "circuit": "6118f314d4ac8fc0"
+ },
+ "examples/hwt/toggle.hwt": {
+  "run": "a0ec6b571049c80d:0",
+  "check": "764f8acc6663fa67:0",
+  "circuit": "7246a4dd0857c070"
+ },
+ "examples/table.json": {
+  "run": "7e10f3054d4d553b:0",
+  "check": "40c887e90b0c2693:0",
+  "circuit": "4f708593c8d4aec8"
+ },
+ "examples/toggle.json": {
+  "run": "86c6aab9a35b3ecd:0",
+  "check": "248c4dc833680698:0",
+  "circuit": "7d156b74e5e35e02"
+ },
+ "recipes/circuit_breaker/circuit.hwt": {
+  "run": "c2c83a81ca229c89:0",
+  "check": "aa487c95ee21fd32:0",
+  "circuit": "fd394e952556c6a0"
+ },
+ "recipes/crc8_serial/circuit.hwt": {
+  "run": "6c79e5b21392f678:0",
+  "check": "bef70874c8b83133:0",
+  "circuit": "6d73ce3272d90a94"
+ },
+ "recipes/gcd_chain/circuit.hwt": {
+  "run": "386858d92c10a4f0:0",
+  "check": "b5d2390624240308:0",
+  "circuit": "b10b5333619808cd"
+ },
+ "recipes/ring_traffic/circuit.hwt": {
+  "run": "ae1678d7bb21a590:0",
+  "check": "5e55c09284f36598:0",
+  "circuit": "39ba3ef494768f34"
+ },
+ "recipes/rle_codec/decode.hwt": {
+  "run": "ddff0687d338a6d8:0",
+  "check": "2f61069357b1b502:0",
+  "circuit": "a779561ec973e94b"
+ },
+ "recipes/rle_codec/encode.hwt": {
+  "run": "2d9f06ebfcf9d19a:0",
+  "check": "b882d4c958875300:0",
+  "circuit": "72c0dae9bd96a775"
+ },
+ "recipes/seq_detect/circuit.hwt": {
+  "run": "091886891059b314:0",
+  "check": "10c7364a8d83fe6d:0",
+  "circuit": "fff1445931b9a942"
+ },
+ "recipes/string_scan/circuit.hwt": {
+  "run": "3c46914fe1f449d9:0",
+  "check": "013d39a430573ddc:0",
+  "circuit": "ceeff2a1ba91e78e"
+ },
+ "recipes/tick_machine/circuit.hwt": {
+  "run": "f4998b5cd101e237:0",
+  "check": "1695ab3bb0f9c4c1:0",
+  "circuit": "c205f11fdc2e3bd1"
+ }
+}

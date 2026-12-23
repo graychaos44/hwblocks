@@ -1,0 +1,68 @@
+{
+ "spec": {
+  "kind": "select",
+  "parents": [
+   "funsearch_or",
+   "eoh_paper"
+  ],
+  "default": "funsearch_or",
+  "prefix": 20,
+  "median": {
+   "100": 39.75,
+   "150": 60.2,
+   "500": 40.349999999999994
+  },
+  "table": {
+   "150|lo": "funsearch_or",
+   "150|hi": "funsearch_or",
+   "100|lo": "eoh_paper",
+   "100|hi": "eoh_paper",
+   "500|lo": "eoh_paper",
+   "500|hi": "eoh_paper"
+  }
+ },
+ "rows": [
+  {
+   "problem": "u120_00",
+   "cap": 150,
+   "items": 120,
+   "l1": 48,
+   "best_known": 48,
+   "python_select": 51,
+   "circuit_select": 51,
+   "steps_circuit": 112,
+   "steps_python_fallback": 8,
+   "step_agree": 112,
+   "funsearch_or": 51,
+   "eoh_paper": 57
+  },
+  {
+   "problem": "u250_00",
+   "cap": 150,
+   "items": 250,
+   "l1": 99,
+   "best_known": 99,
+   "python_select": 101,
+   "circuit_select": 101,
+   "steps_circuit": 221,
+   "steps_python_fallback": 29,
+   "step_agree": 221,
+   "funsearch_or": 101,
+   "eoh_paper": 107
+  },
+  {
+   "problem": "weibull_c100_s7",
+   "cap": 100,
+   "items": 250,
+   "l1": 101,
+   "best_known": null,
+   "python_select": 107,
+   "circuit_select": 107,
+   "steps_circuit": 100,
+   "steps_python_fallback": 150,
+   "step_agree": 100,
+   "funsearch_or": 105,
+   "eoh_paper": 108
+  }
+ ]
+}

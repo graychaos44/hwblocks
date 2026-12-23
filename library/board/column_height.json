@@ -1,0 +1,399 @@
+{
+  "id": "column_height",
+  "category": "board",
+  "name": "열 높이",
+  "description": "위에서 아래로 여섯 칸 중 가장 위 찬 칸까지의 높이, 비면 0입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": 0,
+      "max": 6
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "열 높이",
+      "PARAMS": "x0,x1,x2,x3,x4,x5"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "select",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 6
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "select",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 5
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": "select",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 4
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "select",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 3
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "select",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 2
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": "select",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 1
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 0
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "C": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x5"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "select"
+                                        }
+                                      }
+                                    },
+                                    "C": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x4"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "select"
+                                  }
+                                }
+                              },
+                              "C": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x3"
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "select"
+                            }
+                          }
+                        },
+                        "C": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x2"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "select"
+                      }
+                    }
+                  },
+                  "C": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x1"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "select"
+                }
+              }
+            },
+            "C": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "mode": "select"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "column_height",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": 0,
+          "max": 6
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 13,
+    "weights": 36,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 7,
+        "rows": 7,
+        "kinds": {
+          "affine": 7
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 7,
+        "rows": 14,
+        "kinds": {
+          "reglu": 7
+        },
+        "weights": 14
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 5,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 7,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 8,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 9,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 10,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 11,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 12,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 13,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

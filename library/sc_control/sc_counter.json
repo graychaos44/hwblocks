@@ -1,0 +1,302 @@
+{
+  "id": "sc_counter",
+  "category": "sc_control",
+  "name": "카운터(counter·clear counter)",
+  "description": "켜진 틱마다 1 늘고(16에서 멈춤) 지우기 신호가 오면 0 으로 돌아갑니다(같은 틱이면 지우기가 이김). 출력은 이번 틱 처리 뒤의 값입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "int",
+      "min": 0,
+      "max": 16
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "카운터(counter·clear counter)",
+      "PARAMS": "x0,x1"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "select",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "min"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "add"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_memory",
+                            "fields": {
+                              "NAME": "횟수",
+                              "MIN": 0,
+                              "MAX": 16,
+                              "INITIAL": 0,
+                              "INTEGER": "TRUE",
+                              "GRID": ""
+                            },
+                            "inputs": {
+                              "NEXT": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "select",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 0
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_arithmetic",
+                                        "fields": {
+                                          "MODE": "min"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arithmetic",
+                                              "fields": {
+                                                "MODE": "add"
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_memory",
+                                                    "fields": {
+                                                      "NAME": "횟수",
+                                                      "MIN": 0,
+                                                      "MAX": 16,
+                                                      "INITIAL": 0,
+                                                      "INTEGER": "TRUE",
+                                                      "GRID": ""
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x0"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "add"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 16
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "min"
+                                        }
+                                      }
+                                    },
+                                    "C": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x1"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "select"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "add"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 16
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "min"
+                }
+              }
+            },
+            "C": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x1"
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "mode": "select"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_counter",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "int",
+          "min": 0,
+          "max": 16
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 7,
+    "weights": 30,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 6,
+        "rows": 6,
+        "kinds": {
+          "affine": 6
+        },
+        "weights": 4
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 6,
+        "kinds": {
+          "affine": 2,
+          "reglu": 2
+        },
+        "weights": 8
+      },
+      {
+        "depth": 3,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 5,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "index": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 6,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      }
+    ]
+  }
+}

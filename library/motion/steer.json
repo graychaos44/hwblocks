@@ -1,0 +1,303 @@
+{
+  "id": "steer",
+  "category": "motion",
+  "name": "목표 쪽으로 조종",
+  "description": "목표와 지금 값의 차이가 허용폭 이하면 0 멈춤, 목표가 크면 1 올림, 작으면 2 내림입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 4,
+        "default": 1
+      }
+    ],
+    "output": {
+      "kind": "index",
+      "n": 3
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "목표 쪽으로 조종",
+      "PARAMS": "x0,x1,x2"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "select",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "select",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 2
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "C": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": ">",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x1"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": ">"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "select"
+                }
+              }
+            },
+            "C": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">=",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x2"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "abs"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "subtract"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x0"
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_arg",
+                                  "fields": {
+                                    "NAME": "x1"
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "subtract"
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "abs"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">="
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "select"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "steer",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 4,
+            "default": 1
+          }
+        ],
+        "output": {
+          "kind": "index",
+          "n": 3
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 8,
+    "weights": 30,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 5,
+        "rows": 5,
+        "kinds": {
+          "affine": 5
+        },
+        "weights": 4
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 3,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 3,
+        "rows": 5,
+        "kinds": {
+          "affine": 1,
+          "reglu": 2
+        },
+        "weights": 6
+      },
+      {
+        "depth": 5,
+        "neurons": 3,
+        "rows": 5,
+        "kinds": {
+          "reglu": 2,
+          "affine": 1
+        },
+        "weights": 4
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 7,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 8,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

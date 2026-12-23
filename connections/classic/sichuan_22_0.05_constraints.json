@@ -1,0 +1,100 @@
+{
+  "scene": "sichuan",
+  "seed": 22,
+  "noise": 0.05,
+  "kind": "constraints",
+  "steps": 20,
+  "seconds": 0.5837869020178914,
+  "end": 0.27734375,
+  "selected": 0.27734375,
+  "validation": 0.30859375,
+  "selected_step": 20,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.09375
+    },
+    {
+      "step": 1,
+      "validation": 0.1015625
+    },
+    {
+      "step": 2,
+      "validation": 0.154296875
+    },
+    {
+      "step": 3,
+      "validation": 0.18359375
+    },
+    {
+      "step": 4,
+      "validation": 0.185546875
+    },
+    {
+      "step": 5,
+      "validation": 0.177734375
+    },
+    {
+      "step": 6,
+      "validation": 0.208984375
+    },
+    {
+      "step": 7,
+      "validation": 0.208984375
+    },
+    {
+      "step": 8,
+      "validation": 0.212890625
+    },
+    {
+      "step": 9,
+      "validation": 0.212890625
+    },
+    {
+      "step": 10,
+      "validation": 0.212890625
+    },
+    {
+      "step": 11,
+      "validation": 0.216796875
+    },
+    {
+      "step": 12,
+      "validation": 0.236328125
+    },
+    {
+      "step": 13,
+      "validation": 0.23046875
+    },
+    {
+      "step": 14,
+      "validation": 0.234375
+    },
+    {
+      "step": 15,
+      "validation": 0.251953125
+    },
+    {
+      "step": 16,
+      "validation": 0.259765625
+    },
+    {
+      "step": 17,
+      "validation": 0.283203125
+    },
+    {
+      "step": 18,
+      "validation": 0.296875
+    },
+    {
+      "step": 19,
+      "validation": 0.302734375
+    },
+    {
+      "step": 20,
+      "validation": 0.30859375
+    }
+  ],
+  "batch": 512,
+  "candidates": 8
+}

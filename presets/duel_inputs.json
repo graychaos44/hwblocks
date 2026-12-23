@@ -1,0 +1,78 @@
+{
+  "id": "duel_inputs",
+  "category": "입력 칸 묶음",
+  "name": "듀얼 관측",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_input",
+        "fields": {
+          "NAME": "거리",
+          "MIN": 0,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "FALSE",
+          "GRID": ""
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      },
+      {
+        "type": "hw_input",
+        "fields": {
+          "NAME": "내 체력",
+          "MIN": 0,
+          "MAX": 2,
+          "INITIAL": 0,
+          "INTEGER": "FALSE",
+          "GRID": ""
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 280
+      },
+      {
+        "type": "hw_input",
+        "fields": {
+          "NAME": "상대 체력",
+          "MIN": 0,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "FALSE",
+          "GRID": ""
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 540
+      },
+      {
+        "type": "hw_input",
+        "fields": {
+          "NAME": "쿨다운",
+          "MIN": 0,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "FALSE",
+          "GRID": ""
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 800
+      },
+      {
+        "type": "hw_direction",
+        "fields": {
+          "NAME": "상대",
+          "N": 4,
+          "INDEX": 0
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 1060
+      }
+    ]
+  },
+  "inputs": []
+}

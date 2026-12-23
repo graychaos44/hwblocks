@@ -1,0 +1,173 @@
+{
+  "id": "sc_broadcast",
+  "category": "sc_events",
+  "name": "신호 보내기·받기(broadcast·when I receive)",
+  "description": "보내기 신호가 켜진 틱에 보낸 번호가 듣는 번호와 같으면, 한 틱 늦게(다음 틱에) 1 이 됩니다. 구역 사이 메시지를 이렇게 한 틱 늦게 전달합니다. 보낸 번호 0부터 7.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 7
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 7
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "신호 보내기·받기(broadcast·when I receive)",
+      "PARAMS": "x0,x1,x2"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_memory",
+          "fields": {
+            "NAME": "보냄",
+            "MIN": 0,
+            "MAX": 1,
+            "INITIAL": 0,
+            "INTEGER": "TRUE",
+            "GRID": ""
+          },
+          "inputs": {
+            "NEXT": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "and",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": "==",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x1"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x2"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "=="
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "and"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_broadcast",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 7
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 7
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 4,
+    "weights": 12,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 2,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 4
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

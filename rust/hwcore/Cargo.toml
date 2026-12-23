@@ -1,0 +1,32 @@
+[package]
+name = "hwcore"
+version = "0.1.0"
+edition = "2021"
+description = "hwblocks circuit runner (stage 1: .hwc reader and tick runner)"
+
+[lib]
+name = "hwcore"
+path = "src/lib.rs"
+
+[features]
+c-api = []
+
+# C 경계만 별도 크레이트로 빌드하고 기본 라이브러리의 안전 규칙은 유지한다.
+[[example]]
+name = "hwcore_c"
+path = "src/c_api.rs"
+crate-type = ["cdylib"]
+required-features = ["c-api"]
+
+[[bin]]
+name = "hwrun"
+path = "src/bin/hwrun.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["float_roundtrip", "unbounded_depth", "arbitrary_precision"] }
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "fat"
+codegen-units = 1

@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+'use strict';
+process.env.OMP_NUM_THREADS='2';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const {spawn}=require('node:child_process'),H=require('../web/hwcore.js'),{run}=require('./run_node.js');
+const HWCore=H;
+const root=path.resolve(__dirname,'..'),out=path.join(root,'out');fs.mkdirSync(out,{recursive:true});
+const offline = process.argv.includes('--offline');
+const page = path.join(root, offline ? 'out/offline/index.html' : 'web/index.html');
+const rows=[],errors=[];let chrome,ws,profile,seq=0;const pending=new Map();
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const record=(name,ok,detail='')=>{rows.push({name,ok,detail});console.log((ok===null?'미실행 ':ok?'통과 ':'실패 ')+name+(detail?' '+detail:''));};
+function send(method,params={}) {return new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error('CDP 시간 초과: '+method));},30000);pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v);},reject});ws.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression) {const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text+' '+JSON.stringify(r.exceptionDetails.exception));return r.result.value;}
+async function click(selector){const p=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView();const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...p});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...p});}
+async function until(expression,timeout=30000){const start=Date.now();while(Date.now()-start<timeout){if(await evaluate(expression))return;await pause(100);}throw Error('화면 준비 시간 초과: '+await evaluate('document.getElementById("status")?.textContent'));}
+function bits(r){return Object.fromEntries(['cells','nextCells','outputs'].map(g=>[g,Object.fromEntries(Object.entries(r[g]).map(([k,v])=>[k,HWCore.hex(v)]))]));}
+(async()=>{
+try{
+ if (offline && !fs.existsSync(page)) throw Error('먼저 node tools/prepare_offline.js <Blockly 배포 폴더>로 사본을 만드세요.');
+ profile=fs.mkdtempSync(path.join(os.tmpdir(),'hwblocks-ui-'));
+ chrome=spawn(findChrome(),['--no-sandbox','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'--window-size=1600,1000','about:blank'],{stdio:['ignore','ignore','pipe']});
+ let log='';const browserURL=await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('크롬 시작 실패 '+log)),15000);chrome.on('error',reject);chrome.once('exit',(code,signal)=>{clearTimeout(t);reject(Error('크롬 시작 실패 code='+code+' signal='+signal+' '+log));});chrome.stderr.on('data',b=>{log+=b;const m=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m){clearTimeout(t);resolve(m[1]);}});});
+ const origin=new URL(browserURL).origin.replace('ws:','http:');const targets=await(await fetch(origin+'/json/list')).json();
+ ws=new WebSocket(targets[0].webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);};
+ await send('Runtime.enable');await send('Page.enable');await send('Page.navigate',{url:require('node:url').pathToFileURL(page).href});
+ await until('!!globalThis.HWApp');record('크롬에서 편집기 시작',true);
+ for(const name of ['toggle','counter','table','duel','duel_approx','connect4']){
+   await click('[data-example="'+name+'"]');
+   const data=name==='connect4'?require('./block_state.js').compileState(JSON.parse(fs.readFileSync(path.join(root,'examples/connect4_blocks.json'),'utf8')),JSON.parse(fs.readFileSync(path.join(root,'examples/connect4.json'),'utf8')).inputs):JSON.parse(fs.readFileSync(path.join(root,'examples',name+'.json'),'utf8')),expected=run(data);
+   assert.deepEqual(await evaluate('HWCore.statistics(HWApp.program)'),expected.statistics);record(name+' 예제 버튼과 망 통계',true);if(name==='connect4'){assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).length'),require('./count_blocks.js')(JSON.parse(fs.readFileSync(path.join(root,'examples/connect4_blocks.json')))));assert.equal(await evaluate('JSON.stringify(HWCore.statistics(HWCore.compile(HWBlocks.toCircuit(HWApp.workspace)))) === JSON.stringify(HWCore.statistics(HWApp.program))'),true);record('사목 블록판 열기 -> 망 통계가 node 결과와 같음',true);}
+   await click('#tick');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[0].bits);record(name+' 한 틱 비트',true);
+   await evaluate('document.getElementById("n").value=9');await click('#ticks');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[9].bits);record(name+' N틱 비트',true);
+   await click('#reset');assert.equal(await evaluate('HWApp.position'),0);await click('#tick');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[0].bits);record(name+' 처음으로 후 재실행 비트',true);
+   await evaluate('globalThis.uiOriginal=JSON.stringify(HWApp.circuit);globalThis.uiSaved=null;globalThis.uiCreateURL ||= URL.createObjectURL.bind(URL);URL.createObjectURL=blob=>{globalThis.uiSaved=blob;return uiCreateURL(blob);}');
+   await click(name==='connect4'?'#save-blocks':'#save');const saved=await evaluate('uiSaved.text()');fs.writeFileSync(path.join(out,'ui.saved.json'),saved);
+   const doc=await send('DOM.getDocument');const upload=await send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#upload'});await send('DOM.setFileInputFiles',{nodeId:upload.nodeId,files:[path.join(out,'ui.saved.json')]});
+   await until('document.getElementById("upload").value === ""');assert.equal(await evaluate('document.getElementById("tick").disabled'),false);if(name==='connect4')assert.deepEqual(await evaluate('HWCore.statistics(HWApp.program)'),expected.statistics);else assert.equal(await evaluate('JSON.stringify(HWApp.circuit)===uiOriginal'),true);record(name+' 저장 Blob과 파일 불러오기 왕복',true);
+ }
+ const learnedFile=path.join(root,'connections/state_linear_input_11.circuit.json');
+ const learnedDoc=await send('DOM.getDocument'),learnedUpload=await send('DOM.querySelector',{nodeId:learnedDoc.root.nodeId,selector:'#upload'});
+ await send('DOM.setFileInputFiles',{nodeId:learnedUpload.nodeId,files:[learnedFile]});
+ await until('document.getElementById("upload").value === "" && !!document.querySelector(".learned-connection")');
+ assert.equal(await evaluate('HWCore.statistics(HWApp.program).learnedConnections'),1);
+ assert.equal(await evaluate('document.querySelector(".learned-connection").title.includes("학습으로 맞춘 연결 - 일치율 100.00%")'),true);
+ assert.equal(await evaluate('HWApp.workspace.getCanvas().querySelector("[data-auto-connection] rect").getAttribute("stroke")==="#9b4fb0"'),true);
+ record('학습 연결 불러오기 -> 근사 통계, 보라 점선, 시험 성적 툴팁',true);
+ await evaluate(`(()=>{HWApp.workspace.clear();const category=HWApp.workspace.getToolbox().getToolboxItems().find(i=>i.getName()==='라이브러리 / 논리와 비교');HWApp.workspace.getToolbox().setSelectedItem(category);})()`);
+ await until('HWApp.workspace.getAllBlocks(false).length === 0 && HWApp.circuit.parts.length === 0 && !HWApp.compilePending && !document.getElementById("tick").disabled');
+ await evaluate('globalThis.uiBeforeLibraryProgram=HWApp.program');
+ const drag=await evaluate(`(()=>{const b=HWApp.workspace.getFlyout().getWorkspace().getTopBlocks(false)[0],r=b.getSvgRoot().getBoundingClientRect(),editor=document.getElementById('blockly').getBoundingClientRect();return {x:r.x+35,y:r.y+20,endX:editor.x+600,endY:editor.y+230};})()`);
+ await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x:drag.x,y:drag.y});for(let i=1;i<=12;i++)await send('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,x:drag.x+(drag.endX-drag.x)*i/12,y:drag.y+(drag.endY-drag.y)*i/12});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',x:drag.endX,y:drag.endY});
+ await until('HWApp.workspace.getAllBlocks(false).some(b=>b.type==="hw_function") && HWApp.program !== uiBeforeLibraryProgram && !HWApp.compilePending && !document.getElementById("tick").disabled');assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).filter(b=>b.type==="hw_function").length'),1);assert.deepEqual(await evaluate('HWCore.statistics(HWApp.program)'),await evaluate('HWCore.statistics(HWCore.compile(HWBlocks.toCircuit(HWApp.workspace)))'));record('라이브러리에서 끌어다 놓기 -> 망 통계',true);
+ await evaluate('document.getElementById("preset").value="board6x7"');await click('#apply-preset');await until('HWApp.program.cells.filter(c=>c.policy===1).length===42');assert.equal(await evaluate('document.querySelectorAll("#inputs input").length'),42);record('프리셋 고르기 -> 입력 칸 생성',true);
+ await evaluate(`(()=>{
+ const w=HWApp.workspace;w.clear();
+ const number=v=>{const b=w.newBlock('hw_number');b.setFieldValue(v,'VALUE');b.initSvg();b.render();return b;};
+ const out=w.newBlock('hw_output');out.setFieldValue('새 계산','NAME');out.initSvg();out.render();
+ const calc=w.newBlock('hw_arithmetic');calc.setFieldValue('max','MODE');calc.initSvg();calc.render();
+ calc.getInput('A').connection.connect(number(-3).outputConnection);calc.getInput('B').connection.connect(number(2).outputConnection);out.getInput('VALUE').connection.connect(calc.outputConnection);
+ globalThis.uiCalc=calc;
+ })()`);
+ await until('!document.getElementById("tick").disabled && HWApp.circuit?.outputs?.[0]?.name === "새 계산"');await click('#tick');assert.equal(await evaluate('HWApp.lastResult.outputs["새 계산"]'),2);record('코드로 만든 새 블록 연결과 망 실행',true);
+ await evaluate('uiCalc.getInput("B").connection.disconnect()');await until('document.getElementById("tick").disabled && /비어/.test(document.getElementById("status").textContent)');assert.equal(await evaluate('uiCalc.getIcons().some(i=>i instanceof Blockly.icons.WarningIcon)'),true);record('빈 연결의 해당 블록 경고와 상태줄',true);
+ await evaluate(`uiCalc.setFieldValue('divide','MODE');uiCalc.getInput('A').connection.connect((()=>{const b=HWApp.workspace.newBlock('hw_number');b.setFieldValue(8,'VALUE');b.initSvg();b.render();return b;})().outputConnection);uiCalc.setFieldValue(3,'DIVISOR')`);
+ await until('document.getElementById("status").textContent.includes("거듭제곱")');assert.equal(await evaluate('uiCalc.getIcons().some(i=>i instanceof Blockly.icons.WarningIcon)'),true);record('잘못된 나눗수의 블록 경고와 이유',true);
+ await click('[data-example="duel"]');assert.equal(await evaluate('!!document.querySelector("#layers svg rect")'),true);record('층 SVG 그림',true);
+ const screenshot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'ui.png'),Buffer.from(screenshot.data,'base64'));
+ assert.equal(errors.length,0);record('브라우저 미처리 예외',true);
+}catch(e){record('화면 자동 시험',/크롬 시작 실패/.test(String(e))?null:false,e.stack||String(e));
+ const expected=['학습 연결 불러오기 -> 근사 통계, 보라 점선, 시험 성적 툴팁','라이브러리에서 끌어다 놓기 -> 망 통계','프리셋 고르기 -> 입력 칸 생성','크롬에서 편집기 시작','사목 블록판 열기 -> 망 통계가 node 결과와 같음',...['toggle','counter','table','duel','duel_approx','connect4'].flatMap(n=>[n+' 예제 버튼과 망 통계',n+' 한 틱 비트',n+' N틱 비트',n+' 처음으로 후 재실행 비트',n+' 저장 Blob과 파일 불러오기 왕복']), '코드로 만든 새 블록 연결과 망 실행','빈 연결의 해당 블록 경고와 상태줄','잘못된 나눗수의 블록 경고와 이유','층 SVG 그림','브라우저 미처리 예외'];
+ for(const name of expected) if(!rows.some(r=>r.name===name)) rows.push({name,ok:null,detail:'앞 단계 실패로 미실행'});
+ process.exitCode=1;}
+
+finally{
+ fs.writeFileSync(path.join(out,'ui.summary.json'),JSON.stringify({rows,errors},null,2));
+ const safe=s=>s.replace(/\|/g,'/').replace(/\n/g,' ');
+ fs.writeFileSync(path.join(root,'docs/UI_TEST.md'),'# 화면 자동 시험\n\nNode 22 내장 WebSocket과 원격 디버깅으로 지정된 화면 없는 크롬을 조작하는 시험입니다. 실제 실행 여부는 아래 표에 적습니다. 패키지 설치 없음.\n\n| 항목 | 결과 | 설명 |\n|---|---|---|\n'+rows.map(r=>`| ${safe(r.name)} | ${r.ok===null?'미실행':r.ok?'통과':'실패'} | ${safe(r.detail)} |`).join('\n')+'\n\n재현: `OMP_NUM_THREADS=2 tools/ui_test.sh' + (offline ? ' --offline' : '') + '`\n\n시험이 실행되면 실제 마우스 이벤트로 버튼을 누르고, 저장 Blob을 파일로 쓴 뒤 실제 파일 입력에 넣습니다. 결과의 현재 칸, 다음 칸, 출력 비트를 Node 실행과 대조합니다. `out/ui.png`와 `out/ui.summary.json`에 화면 및 결과를 남깁니다. 시작 실패 때는 화면 파일이 생기지 않습니다. ' + (offline ? '오프라인 사본을 사용했습니다.' : 'Blockly CDN 접근이 필요합니다.') + '\n');
+ if(ws && ws.readyState===WebSocket.OPEN){try{await send('Browser.close');}catch{}ws.close();} if(chrome && chrome.exitCode===null && chrome.signalCode===null)await Promise.race([new Promise(r=>chrome.once('exit',r)),pause(2000)]); if(profile)fs.rmSync(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100});
+}
+})();
+
+// 크롬 찾기: HW_CHROME > 플레이라이트 받은 헤드리스 셸(리눅스·맥) > 설치된 크롬
+function findChrome(){
+  const fs=require('fs'),path=require('path'),os=require('os');
+  if(process.env.HW_CHROME)return process.env.HW_CHROME;
+  const cands=[];
+  for(const base of [path.join(os.homedir(),'.cache/ms-playwright'),path.join(os.homedir(),'Library/Caches/ms-playwright')]){
+    let ds=[];try{ds=fs.readdirSync(base).filter(d=>d.startsWith('chromium_headless_shell-')).sort().reverse();}catch(e){}
+    for(const d of ds)for(const sub of ['chrome-headless-shell-linux64','chrome-headless-shell-mac-arm64','chrome-headless-shell-mac-x64'])cands.push(path.join(base,d,sub,'chrome-headless-shell'));
+  }
+  cands.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser');
+  const hit=cands.find(p=>{try{fs.accessSync(p,fs.constants.X_OK);return true;}catch(e){return false;}});
+  if(!hit){console.error('크롬을 찾지 못했습니다. HW_CHROME=/경로/chrome 으로 알려 주세요.');process.exit(2);}
+  return hit;
+}

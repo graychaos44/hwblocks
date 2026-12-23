@@ -1,0 +1,45 @@
+{
+  "id": "board_start",
+  "category": "시작 틀",
+  "name": "빈 판 놀이 틀",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_group",
+        "fields": {
+          "NAME": "판",
+          "ROWS": 6,
+          "COLS": 7,
+          "MIN": -1,
+          "MAX": 1,
+          "INITIAL": 0,
+          "INTEGER": "TRUE"
+        },
+        "inputs": {},
+        "x": 24,
+        "y": 20
+      },
+      {
+        "type": "hw_output",
+        "fields": {
+          "NAME": "고른 열"
+        },
+        "inputs": {
+          "VALUE": {
+            "block": {
+              "type": "hw_number",
+              "fields": {
+                "VALUE": -1
+              },
+              "inputs": {}
+            }
+          }
+        },
+        "x": 24,
+        "y": 280
+      }
+    ]
+  },
+  "inputs": []
+}

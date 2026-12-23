@@ -1,0 +1,126 @@
+{
+  "id": "rising",
+  "category": "state",
+  "name": "상승 순간 잡기",
+  "description": "0에서 1로 바뀐 틱에만 1입니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "상승 순간 잡기",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "and",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x0"
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "not",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_memory",
+                      "fields": {
+                        "NAME": "이전",
+                        "MIN": 0,
+                        "MAX": 1,
+                        "INITIAL": 0,
+                        "INTEGER": "TRUE",
+                        "GRID": ""
+                      },
+                      "inputs": {
+                        "NEXT": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "not"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "and"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "rising",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 2,
+    "weights": 3,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 1
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "reglu": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

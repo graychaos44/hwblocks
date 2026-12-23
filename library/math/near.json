@@ -1,0 +1,194 @@
+{
+  "id": "near",
+  "category": "math",
+  "name": "가까운가",
+  "description": "두 값의 차이가 허용폭 이하인지 봅니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": -8,
+        "max": 8
+      },
+      {
+        "kind": "int",
+        "min": 0,
+        "max": 4,
+        "default": 1
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "가까운가",
+      "PARAMS": "x0,x1,x2"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": ">=",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_arg",
+                "fields": {
+                  "NAME": "x2"
+                },
+                "inputs": {}
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "abs"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arithmetic",
+                      "fields": {
+                        "MODE": "subtract"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x1"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "subtract"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "abs"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": ">="
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "near",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": -8,
+            "max": 8
+          },
+          {
+            "kind": "int",
+            "min": 0,
+            "max": 4,
+            "default": 1
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 6,
+    "weights": 12,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 2,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 4,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 5,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 2
+      },
+      {
+        "depth": 6,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      }
+    ]
+  }
+}

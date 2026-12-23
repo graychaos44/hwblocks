@@ -1,0 +1,268 @@
+{
+  "id": "sc_log",
+  "category": "sc_operators",
+  "name": "상용로그(log)",
+  "description": "1부터 16 정수의 밑 10 로그입니다. 소수 넷째 자리까지 반올림합니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "int",
+        "min": 1,
+        "max": 16
+      }
+    ],
+    "output": {
+      "kind": "real",
+      "min": 0,
+      "max": 1.21
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "상용로그(log)",
+      "PARAMS": "x0"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_table",
+          "fields": {},
+          "inputs": {
+            "INDEX": {
+              "block": {
+                "type": "hw_arithmetic",
+                "fields": {
+                  "MODE": "subtract"
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x0"
+                      },
+                      "inputs": {}
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_number",
+                      "fields": {
+                        "VALUE": 1
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "subtract"
+                }
+              }
+            },
+            "V0": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0
+                },
+                "inputs": {}
+              }
+            },
+            "V1": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.3009999990463257
+                },
+                "inputs": {}
+              }
+            },
+            "V2": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.4771000146865845
+                },
+                "inputs": {}
+              }
+            },
+            "V3": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.6021000146865845
+                },
+                "inputs": {}
+              }
+            },
+            "V4": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.6990000009536743
+                },
+                "inputs": {}
+              }
+            },
+            "V5": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.7781999707221985
+                },
+                "inputs": {}
+              }
+            },
+            "V6": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.8450999855995178
+                },
+                "inputs": {}
+              }
+            },
+            "V7": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.9031000137329102
+                },
+                "inputs": {}
+              }
+            },
+            "V8": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 0.954200029373169
+                },
+                "inputs": {}
+              }
+            },
+            "V9": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1
+                },
+                "inputs": {}
+              }
+            },
+            "V10": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1.0413999557495117
+                },
+                "inputs": {}
+              }
+            },
+            "V11": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1.079200029373169
+                },
+                "inputs": {}
+              }
+            },
+            "V12": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1.1138999462127686
+                },
+                "inputs": {}
+              }
+            },
+            "V13": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1.1461000442504883
+                },
+                "inputs": {}
+              }
+            },
+            "V14": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1.1761000156402588
+                },
+                "inputs": {}
+              }
+            },
+            "V15": {
+              "block": {
+                "type": "hw_number",
+                "fields": {
+                  "VALUE": 1.2041000127792358
+                },
+                "inputs": {}
+              }
+            }
+          },
+          "extraState": {
+            "count": 16
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "sc_log",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "int",
+            "min": 1,
+            "max": 16
+          }
+        ],
+        "output": {
+          "kind": "real",
+          "min": 0,
+          "max": 1.21
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 3,
+    "weights": 3,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 17,
+        "rows": 17,
+        "kinds": {
+          "affine": 17
+        },
+        "weights": 0
+      },
+      {
+        "depth": 2,
+        "neurons": 1,
+        "rows": 1,
+        "kinds": {
+          "affine": 1
+        },
+        "weights": 2
+      },
+      {
+        "depth": 3,
+        "neurons": 1,
+        "rows": 2,
+        "kinds": {
+          "index": 1
+        },
+        "weights": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "scene": "maze",
+  "seed": 22,
+  "noise": 0.05,
+  "kind": "cem",
+  "steps": 60,
+  "seconds": 1.1135374539881013,
+  "end": 0.8203125,
+  "selected": 0.876953125,
+  "validation": 0.8671875,
+  "selected_step": 0,
+  "trace": [
+    {
+      "step": 0,
+      "validation": 0.8671875
+    },
+    {
+      "step": 10,
+      "validation": 0.83984375
+    },
+    {
+      "step": 20,
+      "validation": 0.8203125
+    },
+    {
+      "step": 30,
+      "validation": 0.8046875
+    },
+    {
+      "step": 40,
+      "validation": 0.814453125
+    },
+    {
+      "step": 50,
+      "validation": 0.8046875
+    },
+    {
+      "step": 60,
+      "validation": 0.796875
+    }
+  ],
+  "rank": 8,
+  "population": 6,
+  "train_batch": 64
+}

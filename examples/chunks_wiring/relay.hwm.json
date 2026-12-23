@@ -1,0 +1,23 @@
+{
+  "format": "hwblocks-chunk-model/1",
+  "title": "합성 예제: 칸 값 모으기 -> 구역 합 알리기(같은 틱 이름 맞춤, 직전 틱 피드백)",
+  "sources": {"화면": {"w": 8, "h": 8, "min": 0, "max": 3}},
+  "kinds": {
+    "칸값": {"circuit": "cell_fb.hwt"},
+    "구역합": {"circuit": "region_sum.tpl.hwt"},
+    "칸비교": {"circuit": "cell_cmp.hwt"}
+  },
+  "groups": {
+    "칸": {"kind": "칸값", "over": "화면", "tile": [1, 1]},
+    "구역": {"kind": "구역합", "over": "화면", "tile": [4, 4]},
+    "비교": {"kind": "칸비교", "over": "화면", "tile": [1, 1]}
+  },
+  "wires": [
+    {"rule": "neighbor", "from": "화면", "to": "칸.x", "radius": 0, "pad": 0, "timing": "now"},
+    {"rule": "gather", "from": "칸.값", "to": "구역.c", "timing": "now"},
+    {"rule": "broadcast", "from": "구역.합", "to": "칸.fb", "timing": "prev"},
+    {"rule": "match", "from": "칸", "to": "비교", "timing": "now"},
+    {"rule": "match", "from": "구역", "to": "비교", "timing": "now"}
+  ],
+  "reset": {"on": "episode", "prev_value": 0}
+}

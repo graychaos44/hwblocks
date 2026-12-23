@@ -1,0 +1,15 @@
+'use strict';
+const store=require('./lib_store.js'),fs=require('node:fs'),assert=require('node:assert/strict'),B=require('./block_state.js'),H=require('../web/hwcore.js');
+const b=(type,fields={},kids={},extraState)=>({type,fields,inputs:Object.fromEntries(Object.entries(kids).map(([k,v])=>[k,{block:v}])),...(extraState?{extraState}:{})});
+const n=VALUE=>b('hw_number',{VALUE}),call=(NAME,v)=>b('hw_call',{NAME},{V0:v},{count:1});
+const toggle=store.readPart('state/toggle.json');
+const state={blocks:{blocks:[toggle.definition,b('hw_output',{NAME:'첫째'},{VALUE:call(toggle.name,n(1))}),b('hw_output',{NAME:'둘째'},{VALUE:call(toggle.name,n(0))})]}};
+const c=B.compileState(state);assert.equal(c.cells.length,2);assert.notEqual(c.cells[0].name,c.cells[1].name);
+const runner=H.createRunner(H.compile(c));for(let i=0;i<24;i++){const r=runner.step([]);assert.equal(r.outputs['첫째'],1-i%2);assert.equal(r.outputs['둘째'],0);}runner.reset();assert.equal(runner.step([]).outputs['첫째'],1);
+const direction=store.readPart('motion/direction_index.json');B.autoConnect=false;const w=B.libraryWorkspace(direction),net=B.compileState(w);assert.equal(net.adapters.length,0);assert.equal(H.createRunner(H.compile(net)).step([0,0,1,0]).outputs['결과'],2);B.autoConnect=true;
+const vector=b('hw_vector',{}, {V0:n(1),V1:n(1)},{count:2});assert.throws(()=>B.compileState({blocks:{blocks:[b('hw_port',{SPEC:'{"kind":"index","n":2}'},{VALUE:vector})]}}),/정확히/);
+assert.throws(()=>B.compileState({blocks:{blocks:[b('hw_port',{SPEC:'{"kind":"index","n":0}'},{VALUE:n(0)})]}}),/1..100/);
+const f=store.readPart('logic/first_true.json');assert.throws(()=>B.compileState({blocks:{blocks:[{...f.definition,extraState:{...f.definition.extraState,ports:{inputs:f.ports.inputs,output:{kind:'index',n:4}}}},b('hw_output',{NAME:'결과'},{VALUE:b('hw_call',{NAME:f.name},Object.fromEntries([0,1,2,3].map(i=>['V'+i,n(0)])),{count:4})})]}}),/출력 규격/);
+const bottom=store.readPart('board/bottom_empty.json'),board=store.readPart('board/connect4_move.json');assert.doesNotThrow(()=>B.compileState({blocks:{blocks:[bottom.definition,board.definition]}}));
+const conflict=JSON.parse(JSON.stringify(bottom.definition));conflict.fields.PARAMS='다른 매개';assert.throws(()=>B.compileState({blocks:{blocks:[conflict,board.definition]}}),/같은 내 블록/);
+console.log('상태 호출 격리와 초기화 24틱, 직접 변환과 자동 끄기, 원핫 증명, 잘못된 포트와 출력 선언 통과');

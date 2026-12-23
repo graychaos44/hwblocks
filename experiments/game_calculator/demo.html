@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 판단 보조망 · 실행 예제</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f6;margin:0;color:#162d37;font:16px/1.55 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(100% - 34px,940px);margin:clamp(18px,4vh,46px) auto}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-1.5px}h2{font-size:18px;letter-spacing:-.5px}
+header,.line,.barline,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}
+mark{border-radius:6px;background:#ceeae4;color:#0d665b;padding:3px 9px;font-weight:700;font-size:13px}
+.help{color:#506771;font-size:14px;margin-top:6px}.box{border:1px solid #d6e1e5;background:#fff;border-radius:18px;padding:clamp(15px,3vw,24px)}
+.panels{display:grid;grid-template-columns:1.21fr 1fr;gap:15px;margin:16px 0}
+#rec{background:#133645;color:#fff;border:0;display:flex;flex-direction:column;gap:13px}#rec h2{color:#a4ded1;font-size:15px}#advice{font-size:30px;font-weight:750;letter-spacing:-1px}#reason{min-height:3.3em;color:#e5f3f4;font-size:15px}
+button{font:inherit;font-weight:650;font-size:15px;color:#193745;cursor:pointer;border:1px solid #bdd1d7;background:white;padding:10px 16px;border-radius:11px;min-height:44px}
+button:hover:enabled{border-color:#127663;background:#effaf8}button:disabled{background:#f1f3f4;color:#74818b;cursor:default;border-color:#dfe5e6}button:focus-visible,input:focus-visible{outline:3px solid #efad35;outline-offset:3px}
+button[aria-pressed=true],button.main{background:#0b7466;color:white;border-color:#0b7466}
+button.main:hover:enabled,button[aria-pressed=true]:hover:enabled{background:#095647;color:white}
+label{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600}input{width:19px;height:19px;accent-color:#087160;margin:0}
+.tab{display:flex;gap:7px;flex-wrap:wrap}.tab button{flex:1;padding:7px 10px}
+.barline{margin-top:17px;font-size:14px}.barline b,.num{font-variant-numeric:tabular-nums}.barline b{font-size:16px}
+progress{display:block;appearance:none;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#edf1f3;margin-top:6px}progress::-webkit-progress-bar{background:#edf1f3}progress::-webkit-progress-value{background:#339a89}progress::-moz-progress-bar{background:#339a89}#health::-webkit-progress-value{background:#df8556}
+#switches{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#355967;border-radius:11px;overflow:hidden;margin-top:auto}
+.cell{padding:11px 14px;background:#214757;color:#c1d8df;font-size:13px}.cell b{display:block;color:#fff;font-size:20px}
+.commands{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}.commands>*{flex:auto}.badge{font-size:13px;font-weight:650;letter-spacing:.4px;color:#146855}
+#event{font-size:14px;color:#36535c;min-height:24px}
+footer{margin-top:15px;color:#526770;font-size:13px}small{font-size:13px}details{font-size:14px;color:#405e68;margin-top:14px}summary{cursor:pointer}
+@media(max-width:670px){.panels{grid-template-columns:1fr;gap:10px;margin:12px 0}.box{border-radius:14px}.grid{grid-template-columns:repeat(2,1fr)}.barline{margin-top:10px}#rec{gap:6px}#advice{font-size:25px}#reason{min-height:0;margin-bottom:8px}.tab button{min-width:44%}.cell{padding:8px 12px}#switches{margin-top:13px}header{margin-bottom:12px}.commands{margin-top:10px}}
+</style>
+<main>
+<header><div><h1>게임 판단 보조망</h1><p class="help">관측이 바뀌면 제안이 바뀝니다. 행동은 직접 선택하세요.</p></div>
+<label><input type="checkbox" id="on" checked>자동 보조</label></header>
+<nav class="tab" aria-label="상황 선택">
+<button data-s="base">기본 상황</button><button data-s="empty">탄약 부족</button>
+<button data-s="cover">표적 가림</button><button data-s="goal">아이템 수집</button>
+</nav>
+<div class="panels">
+<section class="box">
+<div class="line"><h2>현재 관측</h2><mark id="clock"></mark></div>
+<div class="barline"><span>표적 체력 · 한 발에 25</span><b id="hp"></b></div><progress id="health" max="101"></progress>
+<div class="barline"><span>탄창</span><b id="ammo"></b></div><progress id="load" max="6"></progress>
+<div class="barline"><span>목표량 · 한 개에 20</span><b id="bag"></b></div><progress id="amount" max="100"></progress>
+<div id="switches">
+<label><input type="checkbox" id="aim" checked>조준됨</label>
+<label><input type="checkbox" id="hold">재장전 제안 보류</label>
+</div>
+</section>
+<section class="box" id="rec" aria-live="polite">
+<h2 id="source">판단망의 제안</h2><div id="advice"></div><p id="reason"></p>
+<div class="grid">
+<div class="cell">필요 타격<b id="hits"></b></div>
+<div class="cell">부족한 탄약<b id="missing"></b></div>
+<div class="cell">필요 아이템<b id="items"></b></div>
+<div class="cell">남은 쿨다운<b id="time"></b></div>
+</div></section>
+</div>
+<section class="box">
+<div class="line"><h2>내가 선택할 행동</h2><label><input type="checkbox" id="auto" checked>시간 자동 진행</label></div>
+<div class="commands">
+<button id="fire">한 발 사용</button><button id="reload">재장전</button><button id="supply">예비탄 획득</button>
+<button id="pickup">아이템 줍기</button><button id="next">1틱 진행</button><button id="reset">처음부터</button>
+</div>
+<p id="event"></p></section>
+<details><summary>판단 근거와 실제 출력 보기</summary><p class="help">재장전 제안과 사격 가능 신호는 동시에 켜질 수 있습니다. 예제 판단망은 두 신호와 조준 여부를 보고 대기·사격·재장전 중 하나를 제안합니다. 탄약과 수집 안내는 보조망에서 따로 표시합니다. 정보가 없는 값은 —로 표시합니다.</p><p id="debug" class="help"></p></details>
+<footer><span>연결 회로를 이 기기에서 실행합니다.</span><span>모의 관측 · 한 틱 600밀리초</span></footer>
+</main>
+<script>/* Handwired 방식의 순서 보존 f32 회로. 외부 패키지와 Blockly에 의존하지 않는다. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.HWCore = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const f = Math.fround;
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  function need(ok, message) { if (!ok) throw new Error(message); }
+  function number(x) {
+    need(typeof x === 'number' && Number.isFinite(x) && Number.isFinite(f(x)), '유한한 f32 숫자가 필요합니다.');
+    return f(x);
+  }
+  // 비교 '<' '<=' '!=' 는 코어(자바스크립트·러스트·파이썬)에 없으므로 앞단에서 '>' '>=' '==' 로 바꾼다.
+  // '<' = 양쪽을 바꾼 '>', '<=' = 양쪽을 바꾼 '>=', '!=' = 아니다(같다). 이 관계가 없는 회로는 같은 객체를 그대로 돌려준다.
+  // compile 은 일부러 이 바꿈을 하지 않는다(코어 세 구현의 받아들임·거절이 같아야 하므로). 조립기·도구가 compile 앞에서 부른다.
+  const FLIPPED = {'<': '>', '<=': '>='};
+  function normalizeRelations(json) {
+    if (!json || !Array.isArray(json.parts) || !json.parts.some(p => p && p.op === 'compare' && (p.relation === '<' || p.relation === '<=' || p.relation === '!='))) return json;
+    const used = new Set(json.parts.map(p => p && p.id)), parts = []; let serial = 0;
+    const fresh = () => { let id; do { id = '__rel' + serial++; } while (used.has(id)); used.add(id); return id; };
+    for (const p of json.parts) {
+      if (p && p.op === 'compare' && own(FLIPPED, p.relation)) parts.push({...p, a: p.b, b: p.a, relation: FLIPPED[p.relation]});
+      else if (p && p.op === 'compare' && p.relation === '!=') {
+        const eq = fresh(), {relation, epsilon, a, b, ...rest} = p;
+        parts.push({id: eq, op: 'compare', a, b, relation: '==', ...(epsilon === undefined ? {} : {epsilon}), ...(p.blockId === undefined ? {} : {blockId: p.blockId})});
+        parts.push({...rest, op: 'not', a: eq});
+      } else parts.push(p);
+    }
+    return {...json, parts};
+  }
+  // 새 블록을 기존 부품으로 순서대로 펼친다. 생성 이름은 사용자 이름과 겹치지 않는다.
+  function lower(json) {
+    const used = new Set(json.parts.map(p => p.id)), parts = []; let serial = 0;
+    const add = p => { let id; do { id = '__lower' + serial++; } while (used.has(id)); used.add(id); parts.push({id, ...p}); return id; };
+    const expand = p => {
+      const {op, id} = p;
+      const pick = (a, b, maximum, target) => {
+        const c = add({op:'compare', a, b, relation:'>'});
+        parts.push({id:target, op:'index', index:c, candidates:maximum ? [b,a] : [a,b], blockId:p.blockId,rangeOperation:{a,b,maximum}});
+      };
+      if (op === 'min' || op === 'max') pick(p.a, p.b, op === 'max', id);
+      else if (op === 'abs') {
+        const a = add({op:'reglu', terms:[], bias:1, gate:[[p.value,1]], gateBias:0});
+        const b = add({op:'reglu', terms:[], bias:1, gate:[[p.value,-1]], gateBias:0});
+        parts.push({...p, op:'affine', terms:[[a,1],[b,1]], bias:0});
+      } else if (op === 'clamp') {
+        need(Number.isFinite(p.low) && Number.isFinite(p.high) && p.low <= p.high, '자르기의 아래 값은 위 값보다 클 수 없습니다.');
+        const lo = add({op:'constant',value:p.low}), hi = add({op:'constant',value:p.high});
+        const mid = add({op:'max',a:p.value,b:lo}); const saved = parts.pop(); expand(saved);
+        pick(mid, hi, false, id);
+      } else if (op === 'divide') {
+        const d = p.divisor;
+        need(Number.isFinite(d) && d > 0 && Number.isInteger(Math.log2(d)) && f(d) === d && Number.isFinite(f(1/d)), '나누기는 양수인 2의 거듭제곱 f32 상수만 됩니다. 다른 수는 반올림 오차가 있어 막습니다.');
+        parts.push({...p,op:'affine',terms:[[p.value,1/d]],bias:-0});
+      } else if (['and','or','not'].includes(op)) {
+        const checked = op === 'not' ? [p.a] : [p.a,p.b];
+        let q;
+        if (op === 'not') q = {op:'affine',terms:[[p.a,-1]],bias:1};
+        else {
+          const product = {op:'reglu',terms:[[p.a,1]],bias:0,gate:[[p.b,1]],gateBias:0};
+          q = op === 'and' ? product : {op:'affine',terms:[[p.a,1],[p.b,1],[add(product),-1]],bias:0};
+        }
+        parts.push({...p,...q,bitInputs:checked,resultBit:true});
+      } else { const {bitInputs, resultBit, rangeOperation, ...plain} = p; parts.push(plain); }
+    };
+    for (const p of json.parts) { try { expand(p); } catch(e) { e.blockId = p.blockId; throw e; } }
+    return {...json,parts};
+  }
+  function compile(json, disabled = new Set(), notes = new Map()) {
+    need(json && json.version === 1 && Array.isArray(json.parts) && Array.isArray(json.cells) && Array.isArray(json.outputs), '회로 JSON 판 또는 목록이 잘못됐습니다.');
+    const original = json;
+    json = lower(json);
+    const parts = new Map(), source = new Map(), wire = new Map(), visiting = new Set(), ops = [], depth = [], facts = [];
+    for (const p of json.parts) {
+      need(p && typeof p.id === 'string' && p.id.length && !parts.has(p.id), '부품 이름이 비었거나 겹칩니다.');
+      parts.set(p.id, p);
+    }
+    const names = new Set();
+    const cells = json.cells.map(c => {
+      need(c && typeof c.name === 'string' && c.name.length && !names.has(c.name), '칸 이름이 비었거나 겹칩니다.'); names.add(c.name);
+      need(c.policy === 1 || c.policy === 3, '칸 정책은 입력 1 또는 기억 3입니다.');
+      need(parts.has(c.id) && parts.get(c.id).op === 'source' && !source.has(c.id), '칸에는 고유한 원천 부품이 필요합니다.');
+      const min = c.min === undefined ? -3.4028234663852886e38 : number(c.min);
+      const max = c.max === undefined ? 3.4028234663852886e38 : number(c.max);
+      const initial = number(c.initial === undefined ? 0 : c.initial);
+      need(min <= initial && initial <= max, '칸 처음값 또는 범위가 잘못됐습니다.');
+      const i = source.size; source.set(c.id, i); wire.set(c.id, i); depth.push(0);
+      need(c.grid === undefined || (Number.isFinite(c.grid) && c.grid >= 2 ** -149 && c.grid <= 2 ** 127 && Number.isInteger(Math.log2(c.grid))), '칸 격자는 f32인 2의 거듭제곱 양수여야 합니다.');
+      need(c.grid === undefined || initial % c.grid === 0, '칸 처음값이 격자와 맞지 않습니다.');
+      facts.push(disabled.has(c.id) ? {min: -Infinity, max: Infinity, grid: null, constant: null} :
+        {min, max, grid: c.grid ?? null, constant: null});
+      return {...c, min, max, initial, wire: i};
+    });
+    const onehot = (json.onehot || []).map(group => {
+      need(typeof group.name === 'string' && Array.isArray(group.members) && group.members.length > 0 && new Set(group.members).size === group.members.length, '방향 입력 묶음이 잘못됐습니다.');
+      const members = group.members.map(id => { const c = cells.find(c => c.id === id); need(c && c.policy === 1 && c.min === 0 && c.max === 1 && c.grid === 1, '방향 입력은 0/1 정수 입력 칸이어야 합니다.'); return c.wire; });
+      need(members.reduce((n,w) => n + cells[w].initial,0) === 1, '방향 입력 처음값은 정확히 하나만 1이어야 합니다.');
+      return {name:group.name,members};
+    });
+    // 격자는 0을 원점으로 하는 2의 거듭제곱 걸음이다. 부분합도 정확할 때만 전파한다.
+    function lowPower(x) {
+      x = Math.abs(x);
+      if (x === 0) return Infinity;
+      let e = Math.floor(Math.log2(x));
+      let g = 2 ** e;
+      while (x % g !== 0) g /= 2;
+      return g;
+    }
+    function form(t, b) {
+      let min = b, max = b, grid = lowPower(b), size = Math.abs(b), exact = true;
+      for (const [w, k] of t) {
+        const q = facts[w];
+        const lo = f(k * (k > 0 ? q.min : q.max)), hi = f(k * (k > 0 ? q.max : q.min));
+        min = f(min + lo); max = f(max + hi);
+        if (q.grid === null) exact = false;
+        if (k !== 0) grid = Math.min(grid, (q.grid ?? 0) * lowPower(k));
+        size += Math.abs(k) * Math.max(Math.abs(q.min), Math.abs(q.max));
+      }
+      if (Number.isNaN(min) || Number.isNaN(max)) { min = -Infinity; max = Infinity; }
+      if (!exact || !Number.isFinite(size) || grid < 2 ** -149 || size > 16777216 * grid) grid = null;
+      if (grid === Infinity) grid = 2 ** 127; // 상수 0
+      return {min, max, grid, size};
+    }
+    const bit = w => facts[w].min >= 0 && facts[w].max <= 1 && facts[w].grid >= 1;
+    function rowValue(t, b) {
+      let v = b;
+      for (const [w, k] of t) {
+        if (facts[w].constant === null) return null;
+        v = f(v + f(k * facts[w].constant));
+      }
+      return v;
+    }
+    function emit(kind, terms = [], bias = 0, gate = [], gateBias = 0, candidates = [], optimize = false) {
+      terms = terms.map(([w, c]) => [w, number(c)]); bias = number(bias);
+      gate = gate.map(([w, c]) => [w, number(c)]); gateBias = number(gateBias);
+      if (kind === 'affine' && optimize) {
+        // 첫 항의 항등 가중합만 펼친다. 같은 편향과 같은 순서의 반올림을 보존한다.
+        // +0 시작은 -0을 +0으로 바꾼다. 편향이 -0인 경우는 건드리지 않는다.
+        while (terms.length && Object.is(bias, 0) && terms[0][1] === 1) {
+          const inner = ops[terms[0][0] - cells.length];
+          if (!inner || inner.kind !== 'affine' || !Object.is(inner.bias, 0) || inner.finite) break;
+          if (terms.length === 1) return inner.wire;
+          if (inner.terms.length > 1) break; // 남겨 둘 안쪽 행과 가중치를 중복하지 않는다.
+          terms = inner.terms.concat(terms.slice(1));
+        }
+        // 상수는 앞에서부터만 접어 누적 반올림 순서를 지킨다.
+        while (terms.length && facts[terms[0][0]].constant !== null) {
+          const [w, k] = terms[0], next = f(bias + f(k * facts[w].constant));
+          if (!Number.isFinite(next)) break;
+          bias = next; terms = terms.slice(1);
+        }
+      }
+      let constant = kind === 'index' ? null : rowValue(terms, bias);
+      if (constant !== null && kind === 'reglu') {
+        const g = rowValue(gate, gateBias);
+        constant = g === null ? null : f(constant * Math.max(0, g));
+      }
+      if (constant !== null && kind === 'boolean') constant = f(f(constant + 8388609) - 8388609);
+      if (constant !== null && Number.isFinite(constant)) {
+        kind = 'affine'; terms = []; gate = []; bias = constant; gateBias = 0;
+      } else constant = null;
+      if (kind === 'index') {
+        const same = ops.find(o => o.kind === 'index' && o.gate[0][0] === gate[0][0] &&
+          o.candidates.length === candidates.length && o.candidates.every((w, i) => w === candidates[i]));
+        if (same) return same.wire; // Handwired 표읽기와 같은 후보 공유
+      }
+      const deps = [...terms, ...gate].map(t => t[0]).concat(candidates);
+      const d = 1 + deps.reduce((m, w) => Math.max(m, depth[w]), 0);
+      const w = cells.length + ops.length;
+      const left = form(terms, bias), right = form(gate, gateBias);
+      let q = {...left, constant};
+      if (kind === 'reglu') {
+        const products = [left.min * Math.max(0, right.min), left.min * Math.max(0, right.max),
+          left.max * Math.max(0, right.min), left.max * Math.max(0, right.max)].map(f);
+        q.min = Math.min(...products); q.max = Math.max(...products);
+        if (Number.isNaN(q.min) || Number.isNaN(q.max)) { q.min = -Infinity; q.max = Infinity; }
+        const grid = left.grid * right.grid;
+        q.grid = left.grid !== null && right.grid !== null && grid >= 2 ** -149 &&
+          left.size * right.size <= 16777216 * grid ? Math.min(grid, 2 ** 127) : null;
+      } else if (kind === 'boolean') {
+        q.min = f(f(left.min + 8388609) - 8388609); q.max = f(f(left.max + 8388609) - 8388609); q.grid = null;
+        if (left.min >= 0 && left.max <= 1) { q.min = 0; q.max = 1; q.grid = 1; }
+      } else if (kind === 'index') {
+        q.min = Math.min(...candidates.map(w => facts[w].min)); q.max = Math.max(...candidates.map(w => facts[w].max));
+        q.grid = candidates.every(w => facts[w].grid !== null) ? Math.min(...candidates.map(w => facts[w].grid)) : null;
+      }
+      ops.push({kind, terms, bias, gate, gateBias, candidates, wire: w, depth: d});
+      facts.push(q); depth.push(d); return w;
+    }
+    const affine = (t, b = 0, optimize = false) => emit('affine', t, b, [], 0, [], optimize);
+    const relu = (t, b = 0) => emit('reglu', [], 1, t, b);
+    // 양수 부호를 비트로 만든다. 큰 값을 먼저 잘라 뺄셈 소실을 막는다.
+    function positive(d, sign) {
+      const bound = Math.max(Math.abs(facts[d].min), Math.abs(facts[d].max));
+      let x = d, exponent = Number.isFinite(bound) ? Math.max(0, Math.ceil(Math.log2(bound || 1))) : 128, gain = 0, first = true;
+      while (first || exponent > 0 || gain < 149) {
+        const next = Math.max(0, exponent - 24);
+        const power = Math.min(127, 24 + next - exponent, 149 - gain);
+        const scale = 2 ** power, limit = 2 ** next;
+        const t = [[x, scale * (first ? sign : 1)]];
+        const above = relu(t, -limit);
+        const positivePart = first ? relu(t) : null;
+        x = affine([[first ? positivePart : x, first ? 1 : scale], [above, -1]]);
+        exponent = next; gain += power; first = false;
+      }
+      return x;
+    }
+    function get(id) {
+      need(typeof id === 'string' && parts.has(id), '없는 부품 참조: ' + id);
+      if (wire.has(id)) return wire.get(id);
+      need(!visiting.has(id), '같은 틱 안의 순환 연결: ' + id); visiting.add(id);
+      const p = parts.get(id); let w;
+      const g = key => get(p[key]);
+      const terms = key => {
+        need(Array.isArray(p[key]), '항 목록이 필요합니다: ' + id);
+        return p[key].map(t => { need(Array.isArray(t) && t.length === 2, '항은 [부품, 계수]입니다.'); return [get(t[0]), number(t[1])]; });
+      };
+      switch (p.op) {
+        case 'source': throw new Error('칸에 등록되지 않은 원천: ' + id);
+        case 'constant': w = affine([], number(p.value)); break;
+        case 'affine': w = affine(terms('terms'), number(p.bias ?? 0), true); break;
+        case 'reglu': w = emit('reglu', terms('terms'), number(p.bias ?? 0), terms('gate'), number(p.gateBias ?? 0)); break;
+        case 'boolean': { const a = g('value'); w = bit(a) ? affine([[a, 1]]) : emit('boolean', [[a, 1]]); break; }
+        case 'multiply': {
+          const a = g('a'), b = g('b');
+          const pos = emit('reglu', [[a, 1]], 0, [[b, 1]]);
+          const neg = emit('reglu', [[a, 1]], 0, [[b, -1]]);
+          w = affine([[pos, 1], [neg, -1]]); break;
+        }
+        case 'select': {
+          const c = g('condition'), a = g('yes'), b = g('no');
+          const yes = emit('reglu', [[a, 1]], 0, [[c, 1]]);
+          if (!bit(c)) ops[yes - cells.length].bitCondition = c;
+          const no = emit('reglu', [[b, 1]], 0, [[c, -1]], 1);
+          w = affine([[yes, 1], [no, 1]]);
+          // 0/1 고르기는 선택한 분기의 범위만 갖는다. 비교가 직접 제한하는 분기도 좁힌다.
+          if (bit(c) && [a, b].every(v => Number.isFinite(facts[v].min) && Number.isFinite(facts[v].max))) {
+            const branch = (id, value, truth) => {
+              const q = {...facts[value]}, test = parts.get(p.condition);
+              if (test.op === 'compare' && test.epsilon === undefined && test.a === id && parts.get(test.b).op === 'constant') {
+                const k = number(parts.get(test.b).value), step = q.grid;
+                if (test.relation === '>=') {
+                  if (truth) q.min = Math.max(q.min, k);
+                  else q.max = Math.min(q.max, step && k % step === 0 ? k - step : k);
+                } else if (test.relation === '>') {
+                  if (truth) q.min = Math.max(q.min, step && k % step === 0 ? k + step : k);
+                  else q.max = Math.min(q.max, k);
+                } else if (truth) { q.min = Math.max(q.min, k); q.max = Math.min(q.max, k); }
+              }
+              return q;
+            };
+            const qa = branch(p.yes, a, true), qb = branch(p.no, b, false);
+            facts[w] = {min: Math.min(qa.min, qb.min), max: Math.max(qa.max, qb.max),
+              grid: qa.grid !== null && qb.grid !== null ? Math.min(qa.grid, qb.grid) : null, constant: facts[w].constant};
+          }
+          break;
+        }
+        case 'compare': {
+          need(['>', '>=', '=='].includes(p.relation), '지원하지 않는 비교입니다.');
+          const d = affine([[g('a'), 1], [g('b'), -1]]);
+          ops[d - cells.length].finite = true;
+          const q = facts[d], scale = q.grid === null ? Infinity : 1 / q.grid;
+          const short = Number.isFinite(scale) && scale <= 2 ** 127 && Math.max(Math.abs(q.min), Math.abs(q.max)) <= 16777216 * q.grid;
+          const epsilon = p.epsilon === undefined ? null : number(p.epsilon);
+          need(epsilon === null || (epsilon > 0 && Number.isFinite(f(1 / epsilon))), '허용 폭 e는 역수가 유한한 f32 양수여야 합니다.');
+          const approximate = !short && epsilon !== null;
+          if (approximate) {
+            const gain = f(1 / epsilon);
+            need(Number.isFinite(f(Math.max(Math.abs(q.min), Math.abs(q.max)) * gain)), '허용 폭에 비해 비교 범위가 너무 큽니다.');
+            // 1-relu(1-relu(d/e)): 큰 양수에서도 뺄셈 소실 없이 0..1로 자른다.
+            const clipped = sign => relu([[relu([[d, sign * gain]]), -1]], 1);
+            const t = p.relation === '>' ? [[clipped(1), -1]] : [[clipped(-1), 1]];
+            if (p.relation === '==') t.push([clipped(1), 1]);
+            w = emit('boolean', t, p.relation === '>' ? 1 : p.relation === '==' ? -1 : 0);
+          } else if (short) {
+            const pair = sign => [[relu([[d, sign * scale]]), 1], [relu([[d, sign * scale]], -1), -1]];
+            let t;
+            if (p.relation === '>') t = pair(1);
+            else {
+              t = pair(-1).map(([w, k]) => [w, -k]);
+              if (p.relation === '==') t.push(...pair(1).map(([w, k]) => [w, -k]));
+            }
+            // 각 쌍을 순서대로 빼고 더한다. 한 쌍만 양수여서 중간 정수도 2^24 이하다.
+            w = affine(t, p.relation === '>' ? 0 : 1);
+          } else {
+            let score;
+            if (p.relation === '>') score = positive(d, 1);
+            else {
+              const t = [[positive(d, -1), -1]];
+              if (p.relation === '==') t.push([positive(d, 1), -1]);
+              score = affine(t, 1);
+            }
+            w = emit('boolean', [[score, 1]]);
+          }
+          facts[w] = {min: 0, max: 1, grid: 1, constant: null};
+          ops[w - cells.length].shortCompare = short; ops[w - cells.length].approximateCompare = approximate; break;
+        }
+        case 'index': {
+          need(Array.isArray(p.candidates) && p.candidates.length > 0, '표 후보가 비었습니다.');
+          const index = g('index'), candidates = p.candidates.map(get);
+          w = emit('index', [], 0, [[index, 1]], 0, candidates); break;
+        }
+        default: throw new Error('모르는 연산: ' + p.op);
+      }
+      if(p.rangeOperation){const r=p.rangeOperation,qa=facts[get(r.a)],qb=facts[get(r.b)],fn=r.maximum?Math.max:Math.min;facts[w]={...facts[w],min:fn(qa.min,qb.min),max:fn(qa.max,qb.max)};}
+      if (p.bitInputs) {
+        need(p.bitInputs.every(id => bit(get(id))), '그리고, 또는, 아니다에는 0/1 정수 입력이나 비교 결과를 연결하세요.');
+        facts[w] = {min:0,max:1,grid:1,constant:facts[w].constant};
+      }
+      visiting.delete(id); wire.set(id, w); return w;
+    }
+    // 사용하지 않는 부품도 검사하고 망 보기에 포함한다.
+    for (const id of parts.keys()) { try { get(id); } catch(e) { e.blockId ||= parts.get(id).blockId; throw e; } }
+    for (const c of cells) c.nextWire = c.policy === 3 ? get(c.next) : c.wire;
+    // 기억 선언은 다음값으로 보존됨을 확인한 뒤에만 최적화에 쓴다.
+    const rejected = cells.filter(c => c.policy === 3 && !disabled.has(c.id) &&
+      (facts[c.nextWire].min < c.min || facts[c.nextWire].max > c.max ||
+       (c.grid !== undefined && !(facts[c.nextWire].grid >= c.grid))));
+    if (rejected.length) {
+      // 선언 범위가 다음값 범위보다 좁은 기억 칸: 컴파일은 되지만 이 칸의 범위 근거가 빠져 층·연산이 불어난다. 알림으로 남긴다.
+      for (const c of rejected) { const q = facts[c.nextWire]; notes.set(c.id, {id: c.id, cell: c.name, declared: [c.min, c.max], next: [q.min, q.max]}); }
+      return compile(original, new Set([...disabled, ...rejected.map(c => c.id)]), notes);
+    }
+    const outNames = new Set();
+    const outputs = json.outputs.map(o => {
+      need(o && typeof o.name === 'string' && o.name.length && !outNames.has(o.name), '출력 이름이 비었거나 겹칩니다.'); outNames.add(o.name);
+      return {name: o.name, wire: get(o.value)};
+    });
+    const layers = [];
+    let maxDepth = 0; for (const v of depth) if (v > maxDepth) maxDepth = v;   // 큰 회로에서 전개(...) 스택 넘침 방지
+    const byDepth = new Map();                                                // 겹별 목록을 한 번에 모은다 (필터 반복과 같은 결과)
+    ops.forEach((o, i) => { const g = byDepth.get(o.depth) || []; g.push(o); byDepth.set(o.depth, g); });
+    for (let d = 1; d <= maxDepth; d++) {
+      const group = byDepth.get(d);
+      if (!group || !group.length) continue;
+      const offsets = [0], columns = [], weights = [], biases = [], rows = [], kinds = {};
+      function row(t, b) {
+        const i = biases.length; biases.push(b);
+        for (const [w, c] of t) { columns.push(w); weights.push(c); }
+        offsets.push(columns.length); return i;
+      }
+      for (const op of group) {
+        const left = row(op.terms, op.bias);
+        const gate = ['reglu', 'index'].includes(op.kind) ? row(op.gate, op.gateBias) : -1;
+        rows.push({...op, left, gateRow: gate}); kinds[op.kind] = (kinds[op.kind] || 0) + 1;
+      }
+      layers.push({depth: d, offsets: Uint32Array.from(offsets), columns: Uint32Array.from(columns),
+        weights: Float32Array.from(weights), biases: Float32Array.from(biases), rows, kinds});
+    }
+    return {learnedConnections:original.learnedConnections||[],adapters:original.adapters||[],cells, outputs, ops, layers, onehot, width: depth.length, wire, facts, disabled: [...disabled], rangeNotes: [...notes.values()]};
+  }
+  function statistics(p) {
+    return {...((p.learnedConnections||[]).length?{learnedConnections:p.learnedConnections.length}:{}),automaticConnections:(p.adapters||[]).length,...((p.adapters||[]).some(v=>v.kind==='범위 자르기')?{clippedConnections:(p.adapters||[]).filter(v=>v.kind==='범위 자르기').length}:{}),connectionKinds:(p.adapters||[]).reduce((a,v)=>(a[v.kind]=(a[v.kind]||0)+1,a),{}),approximateComparisons: p.ops.filter(o => o.approximateCompare).length, layers: p.layers.length, weights: p.layers.reduce((s, l) => s + l.weights.length, 0),
+      byLayer: p.layers.map(l => ({depth: l.depth, neurons: l.rows.length, rows: l.biases.length, kinds: l.kinds, weights: l.weights.length}))};
+  }
+  function createRunner(program) {
+    const cells = program.cells, inputs = cells.filter(c => c.policy === 1);
+    const names = new Set(inputs.map(c => c.name));
+    let state = Float32Array.from(cells.map(c => c.initial)), next = new Float32Array(cells.length), tick = 0;
+    const values = new Float32Array(program.width);
+    const scratch = program.layers.map(l => new Float32Array(l.biases.length));
+    const emptyInput = Object.freeze({});
+    // 겹의 행 정보를 숫자 배열로 평탄화한다. 틱마다 행 객체의 프로퍼티를 더듬지 않아도 같은 값이 나온다.
+    const plans = program.layers.map(l => {
+      const n = l.rows.length;
+      const kind = new Uint8Array(n), left = new Int32Array(n), gate = new Int32Array(n),
+        wire = new Int32Array(n), bitCond = new Int32Array(n), finite = new Uint8Array(n),
+        candOff = new Uint32Array(n + 1), cand = [];
+      for (let j = 0; j < n; j++) {
+        const o = l.rows[j];
+        kind[j] = o.kind === 'affine' ? 0 : o.kind === 'reglu' ? 1 : o.kind === 'boolean' ? 2 : 3;
+        left[j] = o.left; gate[j] = o.gateRow; wire[j] = o.wire;
+        bitCond[j] = o.bitCondition === undefined ? -1 : o.bitCondition;
+        finite[j] = o.finite ? 1 : 0;
+        candOff[j] = cand.length;
+        if (o.kind === 'index') for (const w of o.candidates) cand.push(w);
+      }
+      candOff[n] = cand.length;
+      return {rows: n, kind, left, gate, wire, bitCond, finite, candOff, cand: Int32Array.from(cand),
+        offsets: l.offsets, columns: l.columns, weights: l.weights, biases: l.biases};
+    });
+    const onehot = program.onehot.map(g => ({name: g.name, members: Int32Array.from(g.members)}));
+    function advance(input = emptyInput) {
+      const array = Array.isArray(input);
+      if (array) need(input.length === inputs.length, '입력 목록 길이가 다릅니다.');
+      else {
+        need(input && typeof input === 'object', '입력 객체가 필요합니다.');
+        for (const k in input) if (own(input, k)) need(names.has(k), '모르는 입력 이름입니다.');
+      }
+      let i = 0;
+      for (let j = 0; j < cells.length; j++) {
+        const c = cells[j]; let v = state[j];
+        if (c.policy === 1) { if (array) v = number(input[i]); else if (own(input, c.name)) v = number(input[c.name]); i++; }
+        if (!(v >= c.min && v <= c.max)) throw new Error('칸 범위 밖: ' + c.name);
+        if (c.grid !== undefined && v % c.grid !== 0) throw new Error('칸 격자와 맞지 않습니다: ' + c.name);
+        values[j] = v;
+      }
+      for (const group of onehot) {
+        let total = 0;
+        for (let k = 0; k < group.members.length; k++) total += values[group.members[k]];
+        need(total === 1, '방향 입력은 정확히 하나만 1이어야 합니다: ' + group.name);
+      }
+      for (let li = 0; li < plans.length; li++) {
+        const l = plans[li], sums = scratch[li], off = l.offsets, w = l.weights, col = l.columns;
+        for (let r = 0; r < sums.length; r++) {
+          let v = l.biases[r];
+          for (let k = off[r]; k < off[r + 1]; k++) v = f(v + f(w[k] * values[col[k]]));
+          sums[r] = v;
+        }
+        for (let j = 0; j < l.rows; j++) {
+          let v = sums[l.left[j]];
+          if (l.finite[j]) need(Number.isFinite(v), '비교 차이가 f32 범위를 넘었습니다.');
+          const bc = l.bitCond[j];
+          if (bc >= 0) need(values[bc] === 0 || values[bc] === 1, '고르기 조건은 0 또는 1이어야 합니다.');
+          const k = l.kind[j];
+          if (k === 1) { const g = sums[l.gate[j]]; v = f(v * (g > 0 ? g : Number.isNaN(g) ? g : 0)); }
+          else if (k === 2) v = f(f(v + 8388609) - 8388609);
+          else if (k === 3) {
+            const n = Math.floor(sums[l.gate[j]]);
+            const a = l.candOff[j], size = l.candOff[j + 1] - a;
+            v = Number.isNaN(n) ? NaN : values[l.cand[a + Math.max(0, Math.min(size - 1, n))]];
+          }
+          values[l.wire[j]] = v;
+        }
+      }
+      for (let j = 0; j < cells.length; j++) {
+        const c = cells[j], v = values[c.nextWire];
+        if (!(Number.isFinite(v) && v >= c.min && v <= c.max)) throw new Error('다음 칸 범위 밖: ' + c.name);
+        if (c.grid === 1 && v % 1 !== 0) throw new Error('다음 정수 칸에 소수가 있습니다: ' + c.name);
+        next[j] = v;
+      }
+      const swap = state; state = next; next = swap;
+      return ++tick;
+    }
+    return {
+      // advance는 틱마다 객체나 배열을 만들지 않는다. values는 다음 틱에 덮어쓴다.
+      advance, values,
+      reset() { for (let j = 0; j < cells.length; j++) state[j] = cells[j].initial; tick = 0; },
+      step(input = emptyInput, result) {
+        advance(input);
+        if (!result) result = {tick: 0, cells: Object.create(null), nextCells: Object.create(null), outputs: Object.create(null)};
+        result.tick = tick;
+        for (let j = 0; j < cells.length; j++) {
+          const c = cells[j]; result.cells[c.name] = values[j]; result.nextCells[c.name] = state[j];
+        }
+        for (let j = 0; j < program.outputs.length; j++) {
+          const o = program.outputs[j]; result.outputs[o.name] = values[o.wire];
+        }
+        return result;
+      }
+    };
+  }
+  const buffer = new ArrayBuffer(4), view = new DataView(buffer);
+  function hex(x) { view.setFloat32(0, x, false); return '0x' + view.getUint32(0, false).toString(16).padStart(8, '0'); }
+  return {compile, lower, normalizeRelations, statistics, createRunner, hex};
+});
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), runner=HWCore.createRunner(HWCore.compile({"version":1,"parts":[{"id":"calc_p0","op":"source"},{"id":"calc_p1","op":"source"},{"id":"calc_p2","op":"source"},{"id":"calc_p3","op":"source"},{"id":"calc_p4","op":"source"},{"id":"calc_p5","op":"source"},{"id":"calc_p6","op":"source"},{"id":"calc_p7","op":"source"},{"id":"calc_p8","op":"source"},{"id":"calc_p9","op":"source"},{"id":"calc_p10","op":"source"},{"id":"calc_p11","op":"source"},{"id":"calc_p12","op":"source"},{"id":"calc_p13","op":"source"},{"id":"calc_p14","op":"source"},{"id":"calc_p15","op":"source"},{"id":"calc_p16","op":"source"},{"id":"calc_p17","op":"and","a":"calc_p16","b":"calc_p13"},{"id":"calc_p18","op":"constant","value":0},{"id":"calc_p19","op":"compare","relation":">=","a":"calc_p0","b":"calc_p18"},{"id":"calc_p20","op":"and","a":"calc_p17","b":"calc_p19"},{"id":"calc_p21","op":"constant","value":0},{"id":"calc_p22","op":"compare","relation":"==","a":"calc_p0","b":"calc_p21"},{"id":"calc_p23","op":"constant","value":0},{"id":"calc_p24","op":"compare","relation":">","a":"calc_p1","b":"calc_p23"},{"id":"calc_p25","op":"or","a":"calc_p22","b":"calc_p24"},{"id":"calc_p26","op":"and","a":"calc_p20","b":"calc_p25"},{"id":"calc_p27","op":"constant","value":0},{"id":"calc_p28","op":"select","condition":"calc_p26","yes":"calc_p0","no":"calc_p27"},{"id":"calc_p29","op":"constant","value":0},{"id":"calc_p30","op":"compare","relation":">","a":"calc_p28","b":"calc_p29"},{"id":"calc_p31","op":"constant","value":0},{"id":"calc_p32","op":"constant","value":1},{"id":"calc_p33","op":"affine","terms":[["calc_p28",1],["calc_p32",-1]],"bias":0},{"id":"calc_p34","op":"max","a":"calc_p31","b":"calc_p33"},{"id":"calc_p35","op":"constant","value":1},{"id":"calc_p36","op":"max","a":"calc_p35","b":"calc_p1"},{"id":"calc_p37","op":"affine","terms":[["calc_p36",2048]],"bias":0},{"id":"calc_p38","op":"compare","relation":">=","a":"calc_p34","b":"calc_p37"},{"id":"calc_p39","op":"affine","terms":[["calc_p34",1],["calc_p37",-1]],"bias":0},{"id":"calc_p40","op":"select","condition":"calc_p38","yes":"calc_p39","no":"calc_p34"},{"id":"calc_p41","op":"affine","terms":[["calc_p36",1024]],"bias":0},{"id":"calc_p42","op":"compare","relation":">=","a":"calc_p40","b":"calc_p41"},{"id":"calc_p43","op":"affine","terms":[["calc_p40",1],["calc_p41",-1]],"bias":0},{"id":"calc_p44","op":"select","condition":"calc_p42","yes":"calc_p43","no":"calc_p40"},{"id":"calc_p45","op":"affine","terms":[["calc_p36",512]],"bias":0},{"id":"calc_p46","op":"compare","relation":">=","a":"calc_p44","b":"calc_p45"},{"id":"calc_p47","op":"affine","terms":[["calc_p44",1],["calc_p45",-1]],"bias":0},{"id":"calc_p48","op":"select","condition":"calc_p46","yes":"calc_p47","no":"calc_p44"},{"id":"calc_p49","op":"affine","terms":[["calc_p36",256]],"bias":0},{"id":"calc_p50","op":"compare","relation":">=","a":"calc_p48","b":"calc_p49"},{"id":"calc_p51","op":"affine","terms":[["calc_p48",1],["calc_p49",-1]],"bias":0},{"id":"calc_p52","op":"select","condition":"calc_p50","yes":"calc_p51","no":"calc_p48"},{"id":"calc_p53","op":"affine","terms":[["calc_p36",128]],"bias":0},{"id":"calc_p54","op":"compare","relation":">=","a":"calc_p52","b":"calc_p53"},{"id":"calc_p55","op":"affine","terms":[["calc_p52",1],["calc_p53",-1]],"bias":0},{"id":"calc_p56","op":"select","condition":"calc_p54","yes":"calc_p55","no":"calc_p52"},{"id":"calc_p57","op":"affine","terms":[["calc_p36",64]],"bias":0},{"id":"calc_p58","op":"compare","relation":">=","a":"calc_p56","b":"calc_p57"},{"id":"calc_p59","op":"affine","terms":[["calc_p56",1],["calc_p57",-1]],"bias":0},{"id":"calc_p60","op":"select","condition":"calc_p58","yes":"calc_p59","no":"calc_p56"},{"id":"calc_p61","op":"affine","terms":[["calc_p36",32]],"bias":0},{"id":"calc_p62","op":"compare","relation":">=","a":"calc_p60","b":"calc_p61"},{"id":"calc_p63","op":"affine","terms":[["calc_p60",1],["calc_p61",-1]],"bias":0},{"id":"calc_p64","op":"select","condition":"calc_p62","yes":"calc_p63","no":"calc_p60"},{"id":"calc_p65","op":"affine","terms":[["calc_p36",16]],"bias":0},{"id":"calc_p66","op":"compare","relation":">=","a":"calc_p64","b":"calc_p65"},{"id":"calc_p67","op":"affine","terms":[["calc_p64",1],["calc_p65",-1]],"bias":0},{"id":"calc_p68","op":"select","condition":"calc_p66","yes":"calc_p67","no":"calc_p64"},{"id":"calc_p69","op":"affine","terms":[["calc_p36",8]],"bias":0},{"id":"calc_p70","op":"compare","relation":">=","a":"calc_p68","b":"calc_p69"},{"id":"calc_p71","op":"affine","terms":[["calc_p68",1],["calc_p69",-1]],"bias":0},{"id":"calc_p72","op":"select","condition":"calc_p70","yes":"calc_p71","no":"calc_p68"},{"id":"calc_p73","op":"affine","terms":[["calc_p36",4]],"bias":0},{"id":"calc_p74","op":"compare","relation":">=","a":"calc_p72","b":"calc_p73"},{"id":"calc_p75","op":"affine","terms":[["calc_p72",1],["calc_p73",-1]],"bias":0},{"id":"calc_p76","op":"select","condition":"calc_p74","yes":"calc_p75","no":"calc_p72"},{"id":"calc_p77","op":"affine","terms":[["calc_p36",2]],"bias":0},{"id":"calc_p78","op":"compare","relation":">=","a":"calc_p76","b":"calc_p77"},{"id":"calc_p79","op":"affine","terms":[["calc_p76",1],["calc_p77",-1]],"bias":0},{"id":"calc_p80","op":"select","condition":"calc_p78","yes":"calc_p79","no":"calc_p76"},{"id":"calc_p81","op":"affine","terms":[["calc_p36",1]],"bias":0},{"id":"calc_p82","op":"compare","relation":">=","a":"calc_p80","b":"calc_p81"},{"id":"calc_p83","op":"affine","terms":[["calc_p38",2048],["calc_p42",1024],["calc_p46",512],["calc_p50",256],["calc_p54",128],["calc_p58",64],["calc_p62",32],["calc_p66",16],["calc_p70",8],["calc_p74",4],["calc_p78",2],["calc_p82",1]],"bias":1},{"id":"calc_p84","op":"constant","value":0},{"id":"calc_p85","op":"select","condition":"calc_p30","yes":"calc_p83","no":"calc_p84"},{"id":"calc_p86","op":"constant","value":-1},{"id":"calc_p87","op":"select","condition":"calc_p26","yes":"calc_p85","no":"calc_p86"},{"id":"calc_p88","op":"constant","value":0},{"id":"calc_p89","op":"compare","relation":">=","a":"calc_p2","b":"calc_p88"},{"id":"calc_p90","op":"and","a":"calc_p26","b":"calc_p89"},{"id":"calc_p91","op":"constant","value":0},{"id":"calc_p92","op":"compare","relation":">","a":"calc_p4","b":"calc_p91"},{"id":"calc_p93","op":"and","a":"calc_p90","b":"calc_p92"},{"id":"calc_p94","op":"compare","relation":">=","a":"calc_p4","b":"calc_p2"},{"id":"calc_p95","op":"and","a":"calc_p93","b":"calc_p94"},{"id":"calc_p96","op":"constant","value":0},{"id":"calc_p97","op":"compare","relation":">=","a":"calc_p3","b":"calc_p96"},{"id":"calc_p98","op":"and","a":"calc_p95","b":"calc_p97"},{"id":"calc_p99","op":"constant","value":0},{"id":"calc_p100","op":"affine","terms":[["calc_p87",1],["calc_p2",-1],["calc_p3",-1]],"bias":0},{"id":"calc_p101","op":"max","a":"calc_p99","b":"calc_p100"},{"id":"calc_p102","op":"constant","value":-1},{"id":"calc_p103","op":"select","condition":"calc_p98","yes":"calc_p101","no":"calc_p102"},{"id":"calc_p104","op":"compare","relation":">","a":"calc_p87","b":"calc_p2"},{"id":"calc_p105","op":"affine","terms":[["calc_p4",1],["calc_p2",-1]],"bias":0},{"id":"calc_p106","op":"min","a":"calc_p3","b":"calc_p105"},{"id":"calc_p107","op":"constant","value":0},{"id":"calc_p108","op":"select","condition":"calc_p104","yes":"calc_p106","no":"calc_p107"},{"id":"calc_p109","op":"constant","value":-1},{"id":"calc_p110","op":"select","condition":"calc_p98","yes":"calc_p108","no":"calc_p109"},{"id":"calc_p111","op":"constant","value":0},{"id":"calc_p112","op":"compare","relation":">=","a":"calc_p5","b":"calc_p111"},{"id":"calc_p113","op":"constant","value":0},{"id":"calc_p114","op":"compare","relation":">=","a":"calc_p6","b":"calc_p113"},{"id":"calc_p115","op":"and","a":"calc_p112","b":"calc_p114"},{"id":"calc_p116","op":"and","a":"calc_p16","b":"calc_p115"},{"id":"calc_p117","op":"constant","value":0},{"id":"calc_p118","op":"compare","relation":">","a":"calc_p7","b":"calc_p117"},{"id":"calc_p119","op":"and","a":"calc_p116","b":"calc_p118"},{"id":"calc_p120","op":"constant","value":0},{"id":"calc_p121","op":"affine","terms":[["calc_p6",1],["calc_p5",-1]],"bias":0},{"id":"calc_p122","op":"max","a":"calc_p120","b":"calc_p121"},{"id":"calc_p123","op":"constant","value":0},{"id":"calc_p124","op":"select","condition":"calc_p119","yes":"calc_p122","no":"calc_p123"},{"id":"calc_p125","op":"constant","value":0},{"id":"calc_p126","op":"compare","relation":">","a":"calc_p124","b":"calc_p125"},{"id":"calc_p127","op":"constant","value":0},{"id":"calc_p128","op":"constant","value":1},{"id":"calc_p129","op":"affine","terms":[["calc_p124",1],["calc_p128",-1]],"bias":0},{"id":"calc_p130","op":"max","a":"calc_p127","b":"calc_p129"},{"id":"calc_p131","op":"constant","value":1},{"id":"calc_p132","op":"max","a":"calc_p7","b":"calc_p131"},{"id":"calc_p133","op":"affine","terms":[["calc_p132",2048]],"bias":0},{"id":"calc_p134","op":"compare","relation":">=","a":"calc_p130","b":"calc_p133"},{"id":"calc_p135","op":"affine","terms":[["calc_p130",1],["calc_p133",-1]],"bias":0},{"id":"calc_p136","op":"select","condition":"calc_p134","yes":"calc_p135","no":"calc_p130"},{"id":"calc_p137","op":"affine","terms":[["calc_p132",1024]],"bias":0},{"id":"calc_p138","op":"compare","relation":">=","a":"calc_p136","b":"calc_p137"},{"id":"calc_p139","op":"affine","terms":[["calc_p136",1],["calc_p137",-1]],"bias":0},{"id":"calc_p140","op":"select","condition":"calc_p138","yes":"calc_p139","no":"calc_p136"},{"id":"calc_p141","op":"affine","terms":[["calc_p132",512]],"bias":0},{"id":"calc_p142","op":"compare","relation":">=","a":"calc_p140","b":"calc_p141"},{"id":"calc_p143","op":"affine","terms":[["calc_p140",1],["calc_p141",-1]],"bias":0},{"id":"calc_p144","op":"select","condition":"calc_p142","yes":"calc_p143","no":"calc_p140"},{"id":"calc_p145","op":"affine","terms":[["calc_p132",256]],"bias":0},{"id":"calc_p146","op":"compare","relation":">=","a":"calc_p144","b":"calc_p145"},{"id":"calc_p147","op":"affine","terms":[["calc_p144",1],["calc_p145",-1]],"bias":0},{"id":"calc_p148","op":"select","condition":"calc_p146","yes":"calc_p147","no":"calc_p144"},{"id":"calc_p149","op":"affine","terms":[["calc_p132",128]],"bias":0},{"id":"calc_p150","op":"compare","relation":">=","a":"calc_p148","b":"calc_p149"},{"id":"calc_p151","op":"affine","terms":[["calc_p148",1],["calc_p149",-1]],"bias":0},{"id":"calc_p152","op":"select","condition":"calc_p150","yes":"calc_p151","no":"calc_p148"},{"id":"calc_p153","op":"affine","terms":[["calc_p132",64]],"bias":0},{"id":"calc_p154","op":"compare","relation":">=","a":"calc_p152","b":"calc_p153"},{"id":"calc_p155","op":"affine","terms":[["calc_p152",1],["calc_p153",-1]],"bias":0},{"id":"calc_p156","op":"select","condition":"calc_p154","yes":"calc_p155","no":"calc_p152"},{"id":"calc_p157","op":"affine","terms":[["calc_p132",32]],"bias":0},{"id":"calc_p158","op":"compare","relation":">=","a":"calc_p156","b":"calc_p157"},{"id":"calc_p159","op":"affine","terms":[["calc_p156",1],["calc_p157",-1]],"bias":0},{"id":"calc_p160","op":"select","condition":"calc_p158","yes":"calc_p159","no":"calc_p156"},{"id":"calc_p161","op":"affine","terms":[["calc_p132",16]],"bias":0},{"id":"calc_p162","op":"compare","relation":">=","a":"calc_p160","b":"calc_p161"},{"id":"calc_p163","op":"affine","terms":[["calc_p160",1],["calc_p161",-1]],"bias":0},{"id":"calc_p164","op":"select","condition":"calc_p162","yes":"calc_p163","no":"calc_p160"},{"id":"calc_p165","op":"affine","terms":[["calc_p132",8]],"bias":0},{"id":"calc_p166","op":"compare","relation":">=","a":"calc_p164","b":"calc_p165"},{"id":"calc_p167","op":"affine","terms":[["calc_p164",1],["calc_p165",-1]],"bias":0},{"id":"calc_p168","op":"select","condition":"calc_p166","yes":"calc_p167","no":"calc_p164"},{"id":"calc_p169","op":"affine","terms":[["calc_p132",4]],"bias":0},{"id":"calc_p170","op":"compare","relation":">=","a":"calc_p168","b":"calc_p169"},{"id":"calc_p171","op":"affine","terms":[["calc_p168",1],["calc_p169",-1]],"bias":0},{"id":"calc_p172","op":"select","condition":"calc_p170","yes":"calc_p171","no":"calc_p168"},{"id":"calc_p173","op":"affine","terms":[["calc_p132",2]],"bias":0},{"id":"calc_p174","op":"compare","relation":">=","a":"calc_p172","b":"calc_p173"},{"id":"calc_p175","op":"affine","terms":[["calc_p172",1],["calc_p173",-1]],"bias":0},{"id":"calc_p176","op":"select","condition":"calc_p174","yes":"calc_p175","no":"calc_p172"},{"id":"calc_p177","op":"affine","terms":[["calc_p132",1]],"bias":0},{"id":"calc_p178","op":"compare","relation":">=","a":"calc_p176","b":"calc_p177"},{"id":"calc_p179","op":"affine","terms":[["calc_p134",2048],["calc_p138",1024],["calc_p142",512],["calc_p146",256],["calc_p150",128],["calc_p154",64],["calc_p158",32],["calc_p162",16],["calc_p166",8],["calc_p170",4],["calc_p174",2],["calc_p178",1]],"bias":1},{"id":"calc_p180","op":"constant","value":0},{"id":"calc_p181","op":"select","condition":"calc_p126","yes":"calc_p179","no":"calc_p180"},{"id":"calc_p182","op":"constant","value":-1},{"id":"calc_p183","op":"select","condition":"calc_p119","yes":"calc_p181","no":"calc_p182"},{"id":"calc_p184","op":"constant","value":0},{"id":"calc_p185","op":"compare","relation":">=","a":"calc_p12","b":"calc_p184"},{"id":"calc_p186","op":"constant","value":0},{"id":"calc_p187","op":"compare","relation":">=","a":"calc_p8","b":"calc_p186"},{"id":"calc_p188","op":"constant","value":0},{"id":"calc_p189","op":"compare","relation":">=","a":"calc_p9","b":"calc_p188"},{"id":"calc_p190","op":"and","a":"calc_p187","b":"calc_p189"},{"id":"calc_p191","op":"or","a":"calc_p185","b":"calc_p190"},{"id":"calc_p192","op":"constant","value":0},{"id":"calc_p193","op":"compare","relation":">=","a":"calc_p8","b":"calc_p192"},{"id":"calc_p194","op":"constant","value":0},{"id":"calc_p195","op":"compare","relation":">=","a":"calc_p10","b":"calc_p194"},{"id":"calc_p196","op":"and","a":"calc_p193","b":"calc_p195"},{"id":"calc_p197","op":"constant","value":0},{"id":"calc_p198","op":"compare","relation":">=","a":"calc_p11","b":"calc_p197"},{"id":"calc_p199","op":"and","a":"calc_p196","b":"calc_p198"},{"id":"calc_p200","op":"or","a":"calc_p191","b":"calc_p199"},{"id":"calc_p201","op":"and","a":"calc_p16","b":"calc_p200"},{"id":"calc_p202","op":"not","a":"calc_p190"},{"id":"calc_p203","op":"constant","value":0},{"id":"calc_p204","op":"affine","terms":[["calc_p9",1],["calc_p8",-1]],"bias":0},{"id":"calc_p205","op":"max","a":"calc_p203","b":"calc_p204"},{"id":"calc_p206","op":"constant","value":0},{"id":"calc_p207","op":"affine","terms":[["calc_p8",1],["calc_p10",-1]],"bias":0},{"id":"calc_p208","op":"affine","terms":[["calc_p11",1],["calc_p207",-1]],"bias":0},{"id":"calc_p209","op":"max","a":"calc_p206","b":"calc_p208"},{"id":"calc_p210","op":"select","condition":"calc_p190","yes":"calc_p205","no":"calc_p209"},{"id":"calc_p211","op":"select","condition":"calc_p185","yes":"calc_p12","no":"calc_p210"},{"id":"calc_p212","op":"compare","relation":"==","a":"calc_p211","b":"calc_p205"},{"id":"calc_p213","op":"or","a":"calc_p202","b":"calc_p212"},{"id":"calc_p214","op":"and","a":"calc_p201","b":"calc_p213"},{"id":"calc_p215","op":"not","a":"calc_p199"},{"id":"calc_p216","op":"compare","relation":">=","a":"calc_p8","b":"calc_p10"},{"id":"calc_p217","op":"compare","relation":"==","a":"calc_p211","b":"calc_p209"},{"id":"calc_p218","op":"and","a":"calc_p216","b":"calc_p217"},{"id":"calc_p219","op":"or","a":"calc_p215","b":"calc_p218"},{"id":"calc_p220","op":"and","a":"calc_p214","b":"calc_p219"},{"id":"calc_p221","op":"constant","value":-1},{"id":"calc_p222","op":"select","condition":"calc_p220","yes":"calc_p211","no":"calc_p221"},{"id":"calc_p223","op":"constant","value":0},{"id":"calc_p224","op":"compare","relation":">","a":"calc_p87","b":"calc_p223"},{"id":"calc_p225","op":"and","a":"calc_p95","b":"calc_p224"},{"id":"calc_p226","op":"constant","value":0},{"id":"calc_p227","op":"compare","relation":">","a":"calc_p2","b":"calc_p226"},{"id":"calc_p228","op":"and","a":"calc_p225","b":"calc_p227"},{"id":"calc_p229","op":"constant","value":0},{"id":"calc_p230","op":"compare","relation":"==","a":"calc_p222","b":"calc_p229"},{"id":"calc_p231","op":"and","a":"calc_p228","b":"calc_p230"},{"id":"calc_p232","op":"not","a":"calc_p14"},{"id":"calc_p233","op":"and","a":"calc_p231","b":"calc_p232"},{"id":"calc_p234","op":"constant","value":0},{"id":"calc_p235","op":"compare","relation":">","a":"calc_p110","b":"calc_p234"},{"id":"calc_p236","op":"not","a":"calc_p14"},{"id":"calc_p237","op":"and","a":"calc_p235","b":"calc_p236"},{"id":"calc_p238","op":"not","a":"calc_p15"},{"id":"calc_p239","op":"and","a":"calc_p237","b":"calc_p238"},{"id":"calc_p240","op":"constant","value":0},{"id":"calc_p241","op":"compare","relation":">","a":"calc_p103","b":"calc_p240"},{"id":"calc_p242","op":"constant","value":0},{"id":"calc_p243","op":"compare","relation":">","a":"calc_p183","b":"calc_p242"},{"id":"p0","op":"source"},{"id":"p1","op":"affine","bias":0,"terms":[["calc_p239",1]]},{"id":"p2","op":"affine","bias":0,"terms":[["calc_p233",1]]},{"id":"p3","op":"constant","value":2},{"id":"p4","op":"and","a":"p0","b":"p2"},{"id":"p5","op":"constant","value":1},{"id":"p6","op":"constant","value":0},{"id":"p7","op":"select","condition":"p4","yes":"p5","no":"p6"},{"id":"p8","op":"select","condition":"p1","yes":"p3","no":"p7"}],"cells":[{"name":"x0","policy":1,"initial":0,"min":0,"max":1,"grid":1,"id":"p0"},{"name":"calc_enemy_hp","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p0"},{"name":"calc_damage","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p1"},{"name":"calc_loaded","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p2"},{"name":"calc_reserve","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p3"},{"name":"calc_capacity","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p4"},{"name":"calc_current","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p5"},{"name":"calc_target","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p6"},{"name":"calc_gain","policy":1,"initial":-1,"min":-1,"max":4095,"grid":1,"id":"calc_p7"},{"name":"calc_now","policy":1,"initial":-1,"min":-1,"max":16777215,"grid":1,"id":"calc_p8"},{"name":"calc_ready_at","policy":1,"initial":-1,"min":-1,"max":16777215,"grid":1,"id":"calc_p9"},{"name":"calc_last_used","policy":1,"initial":-1,"min":-1,"max":16777215,"grid":1,"id":"calc_p10"},{"name":"calc_period","policy":1,"initial":-1,"min":-1,"max":16777215,"grid":1,"id":"calc_p11"},{"name":"calc_remaining","policy":1,"initial":-1,"min":-1,"max":16777215,"grid":1,"id":"calc_p12"},{"name":"calc_visible","policy":1,"initial":1,"min":0,"max":1,"grid":1,"id":"calc_p13"},{"name":"calc_busy","policy":1,"initial":0,"min":0,"max":1,"grid":1,"id":"calc_p14"},{"name":"calc_hold","policy":1,"initial":0,"min":0,"max":1,"grid":1,"id":"calc_p15"},{"name":"calc_enabled","policy":1,"initial":1,"min":0,"max":1,"grid":1,"id":"calc_p16"}],"outputs":[{"name":"종류","value":"p8"},{"name":"calc_hits","value":"calc_p87"},{"name":"calc_missing_ammo","value":"calc_p103"},{"name":"calc_load_amount","value":"calc_p110"},{"name":"calc_items","value":"calc_p183"},{"name":"calc_cooldown","value":"calc_p222"},{"name":"calc_can_fire","value":"calc_p233"},{"name":"calc_suggest_reload","value":"calc_p239"},{"name":"calc_seek_ammo","value":"calc_p241"},{"name":"calc_collect","value":"calc_p243"},{"name":"calc_ready","value":"calc_p230"}],"inputs":[],"adapters":[]}));
+let game;
+function start(mode){
+ game={mode,hp:101,loaded:3,reserve:12,amount:35,now:120,ready:120,finish:0,visible:mode!=='cover'&&mode!=='goal'};
+ if(mode==='empty'){game.loaded=0;game.reserve=0}
+ if(mode==='goal')game.amount=67;
+ $('hold').checked=false;$('aim').checked=game.visible;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===mode));
+ $('event').textContent='상황을 바꾸거나 원하는 행동을 골라 보세요.';
+ runner.reset();render();
+}
+function step(){
+ game.now++;
+ if(game.finish && game.now>=game.finish){
+  const n=Math.min(6-game.loaded,game.reserve);
+  game.loaded+=n;game.reserve-=n;game.finish=0;
+  $('event').textContent=n+'발을 채웠습니다.';
+ }
+ render();
+}
+function show(id,n,unit){$(id).textContent=n<0?'—':n+unit}
+function render(){
+ const g=game, combat=g.mode!=='goal', seen=g.visible, on=$('on').checked, busy=!!g.finish;
+ const raw=[+($('aim').checked&&seen),seen?g.hp:-1,combat?25:-1,combat?g.loaded:-1,combat?g.reserve:-1,combat?6:-1,
+  g.amount,100,20,g.now,combat?g.ready:-1,-1,-1,-1,+seen,+busy,+$('hold').checked,+on];
+ const output=runner.step(raw).outputs, v=k=>output['calc_'+k];
+ $('clock').textContent=g.now+'틱';
+ $('hp').textContent=seen?g.hp+' / 101':'관측 없음';$('health').value=seen?g.hp:0;
+ $('ammo').textContent=!combat?'관측 없음':busy?'장전 중 · '+(g.finish-g.now)+'틱':g.loaded+' / 6발 · 예비 '+g.reserve+'발';
+ $('load').value=combat?g.loaded:0;
+ $('bag').textContent=g.amount+' / 100';$('amount').value=g.amount;
+ $('aim').disabled=!seen;$('hold').disabled=!combat||!on;
+ show('hits',v('hits'),'회');show('missing',v('missing_ammo'),'발');show('items',v('items'),'개');show('time',v('cooldown'),'틱');
+ let source='판단망의 제안',rec='대기',reason='다음 행동을 선택하세요.';
+ if(!on){source='직접 조작';rec='보조 꺼짐';reason='제안을 멈췄습니다. 모든 행동은 직접 선택할 수 있습니다.'}
+ else if(busy){rec='장전 중';reason='장전이 끝나면 현재 관측으로 다시 판단합니다.'}
+ else if(v('seek_ammo') && g.loaded===0 && g.reserve===0){source='보조망의 안내';rec='탄약 확보';reason='탄창과 예비탄이 모두 비었습니다. 재장전을 제안하지 않습니다.'}
+ else if(output['종류']===2){rec='재장전';reason='지금 '+v('load_amount')+'발을 채울 수 있습니다.'+(v('can_fire')?' 바로 쏘려면 재장전 제안을 보류하세요.':'')}
+ else if(output['종류']===1){rec='사격';reason='조준됐고 지금 발사할 수 있습니다.'}
+ else if(!seen||g.hp===0){source='보조망의 안내';rec=v('collect')?'아이템 수집':'목표 달성';reason=(!seen?'표적 정보는 사용하지 않습니다. ':'표적의 체력이 0입니다. ')+(v('collect')?'목표까지 '+v('items')+'개 남았습니다.':'수집이 끝났습니다.')}
+ else if(v('cooldown')>0){reason='쿨다운이 끝나면 사격 가능 여부를 다시 확인합니다.'}
+ else if(!$('aim').checked){reason='조준이 풀렸습니다. 조준되면 다시 판단합니다.'}
+ else if($('hold').checked&&!g.loaded){reason='장전을 보류했습니다. 직접 장전할 수 있습니다.'}
+ else if(v('hits')<0){reason='표적 정보가 충분하지 않습니다.'}
+ if(on && v('seek_ammo') && rec!=='탄약 확보')reason+=' 총 '+v('missing_ammo')+'발이 더 필요합니다.';
+ $('source').textContent=source;$('advice').textContent=rec;$('reason').textContent=reason;
+ $('debug').textContent=on?'재장전 제안 '+v('suggest_reload')+' · 사격 가능 '+v('can_fire')+' · 탄약 필요 '+v('seek_ammo')+' · 수집 필요 '+v('collect')+' · 판단망 '+['대기','사격','재장전'][output['종류']]:'보조 중지';
+ $('fire').disabled=!seen||!g.hp||busy||!g.loaded||g.ready>g.now||!$('aim').checked;
+ $('reload').disabled=!combat||busy||!g.reserve||g.loaded===6;
+ $('pickup').disabled=g.amount>=100;$('supply').disabled=!combat||g.reserve>=48;
+ for(const id of ['fire','reload','supply','pickup'])$(id).classList.toggle('main',rec===({fire:'사격',reload:'재장전',supply:'탄약 확보',pickup:'아이템 수집'})[id]&&!$(id).disabled);
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));
+$('fire').onclick=()=>{game.loaded--;game.hp=Math.max(0,game.hp-25);game.ready=game.now+4;$('event').textContent='한 발 사용했습니다. 4틱 뒤 다시 쏠 수 있습니다.';render()};
+$('reload').onclick=()=>{game.finish=game.now+3;$('event').textContent='재장전을 시작했습니다. 3틱이 걸립니다.';render()};
+$('pickup').onclick=()=>{game.amount=Math.min(100,game.amount+20);$('event').textContent='아이템을 주웠습니다.';render()};
+$('supply').onclick=()=>{game.reserve+=6;$('event').textContent='예비탄 6발을 획득했습니다.';render()};
+$('on').onchange=$('aim').onchange=$('hold').onchange=render;
+$('next').onclick=step;$('reset').onclick=()=>start('base');
+start('base');setInterval(()=>{if($('auto').checked&&(game.finish||game.ready>game.now))step()},600);
+</script></html>

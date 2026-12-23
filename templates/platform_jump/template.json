@@ -1,0 +1,108 @@
+{
+  "genre": "platform_jump",
+  "game": "ninja",
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "channels": "RGB",
+    "dtype": "uint8",
+    "screen_only": true
+  },
+  "action_count": 15,
+  "pieces": {
+    "perceive": [
+      "classify",
+      "player",
+      "in_corner",
+      "stars",
+      "tiles",
+      "platforms",
+      "find_goal"
+    ],
+    "new_cards": [
+      "supported",
+      "blocked",
+      "advance",
+      "air_steer",
+      "shot_time",
+      "crossing_x"
+    ]
+  },
+  "score": {
+    "metric": "win_rate_pct",
+    "macro": 99.4,
+    "random": 23.2,
+    "levels": [
+      100000,
+      100499
+    ],
+    "shake": [
+      0,
+      10
+    ],
+    "mode": "easy",
+    "episodes": 500,
+    "max_steps": 1000,
+    "seed": "level",
+    "note": "누적 보상이 양수인 판의 비율을 백분율로 잰다."
+  },
+  "macro_share": 1.0,
+  "learner": {
+    "method": "act(rgb, feats)",
+    "features": [
+      "player",
+      "charged",
+      "walls",
+      "danger",
+      "goal",
+      "unit",
+      "facing",
+      "verified",
+      "bottom",
+      "visible",
+      "progress",
+      "jump",
+      "mix",
+      "breakable"
+    ],
+    "output": "0~14 정수",
+    "extra": [
+      "labels"
+    ]
+  },
+  "source": {
+    "directory": "fastgames_c2_1220/ninja",
+    "files": [
+      "perceive.py",
+      "new_cards.py",
+      "rule_policy.py"
+    ],
+    "measurement": "팀장 판정용 실측",
+    "harness": "fastgames_c2_1220/pg_harness.py"
+  },
+  "games": {
+    "climber": {
+      "metric": "win_rate_pct",
+      "random": 38.0,
+      "levels": [
+        100000,
+        100199
+      ],
+      "episodes": 200,
+      "macro": 57.5
+    },
+    "coinrun": {
+      "metric": "win_rate_pct",
+      "random": 27.0,
+      "levels": [
+        100000,
+        100199
+      ],
+      "episodes": 200,
+      "macro": 56.0
+    }
+  }
+}

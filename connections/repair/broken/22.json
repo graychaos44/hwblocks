@@ -1,0 +1,623 @@
+{
+ "번호": 22,
+ "장면": "counter",
+ "종류": "숫자 틀림",
+ "프로그램": {
+  "title": "카운터와 비교와 고르기 블록판",
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "hw_let",
+     "fields": {
+      "NAME": "공유1",
+      "DIM": "0",
+      "I": "0",
+      "J": "0"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_input",
+        "fields": {
+         "NAME": "증가량",
+         "MIN": -2,
+         "MAX": 3,
+         "INITIAL": 1,
+         "INTEGER": "FALSE",
+         "GRID": ""
+        },
+        "inputs": {}
+       }
+      }
+     },
+     "x": 24,
+     "y": 20
+    },
+    {
+     "type": "hw_let",
+     "fields": {
+      "NAME": "공유0",
+      "DIM": "0",
+      "I": "0",
+      "J": "0"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_memory",
+        "fields": {
+         "NAME": "횟수",
+         "MIN": -3.4028234663852886e+38,
+         "MAX": 3.4028234663852886e+38,
+         "INITIAL": 0,
+         "INTEGER": "FALSE",
+         "GRID": ""
+        },
+        "inputs": {}
+       }
+      }
+     },
+     "x": 24,
+     "y": 280
+    },
+    {
+     "type": "hw_let",
+     "fields": {
+      "NAME": "공유3",
+      "DIM": "0",
+      "I": "0",
+      "J": "0"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_number",
+        "fields": {
+         "VALUE": 0
+        },
+        "inputs": {}
+       }
+      }
+     },
+     "x": 24,
+     "y": 540
+    },
+    {
+     "type": "hw_let",
+     "fields": {
+      "NAME": "공유2",
+      "DIM": "0",
+      "I": "0",
+      "J": "0"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_arithmetic",
+        "fields": {
+         "MODE": "affine",
+         "BIAS": 0,
+         "W0": 1,
+         "W1": 1
+        },
+        "inputs": {
+         "A0": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유0",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         },
+         "A1": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유1",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         }
+        },
+        "extraState": {
+         "mode": "affine",
+         "count": 2,
+         "gateCount": 0
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 800
+    },
+    {
+     "type": "hw_let",
+     "fields": {
+      "NAME": "공유4",
+      "DIM": "0",
+      "I": "0",
+      "J": "0"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_decision",
+        "fields": {
+         "MODE": ">=",
+         "EPSILON": ""
+        },
+        "inputs": {
+         "A": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유2",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         },
+         "B": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유3",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         }
+        },
+        "extraState": {
+         "mode": ">="
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 1060
+    },
+    {
+     "type": "hw_let",
+     "fields": {
+      "NAME": "공유5",
+      "DIM": "0",
+      "I": "0",
+      "J": "0"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_decision",
+        "fields": {
+         "MODE": "select"
+        },
+        "inputs": {
+         "C": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유4",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         },
+         "A": {
+          "block": {
+           "type": "hw_number",
+           "fields": {
+            "VALUE": 0
+           },
+           "inputs": {}
+          }
+         },
+         "B": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유2",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         }
+        },
+        "extraState": {
+         "mode": "select"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 1320
+    },
+    {
+     "type": "hw_memory",
+     "fields": {
+      "NAME": "횟수",
+      "MIN": -3.4028234663852886e+38,
+      "MAX": 3.4028234663852886e+38,
+      "INITIAL": 0,
+      "INTEGER": "FALSE",
+      "GRID": ""
+     },
+     "inputs": {
+      "NEXT": {
+       "block": {
+        "type": "hw_get",
+        "fields": {
+         "NAME": "공유5",
+         "DIM": "0",
+         "I": "0",
+         "J": "0"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 1580
+    },
+    {
+     "type": "hw_output",
+     "fields": {
+      "NAME": "현재 횟수"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_get",
+        "fields": {
+         "NAME": "공유0",
+         "DIM": "0",
+         "I": "0",
+         "J": "0"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 1840
+    },
+    {
+     "type": "hw_output",
+     "fields": {
+      "NAME": "다음 횟수"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_get",
+        "fields": {
+         "NAME": "공유5",
+         "DIM": "0",
+         "I": "0",
+         "J": "0"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 2100
+    },
+    {
+     "type": "hw_output",
+     "fields": {
+      "NAME": ">= 5"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_get",
+        "fields": {
+         "NAME": "공유4",
+         "DIM": "0",
+         "I": "0",
+         "J": "0"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 2360
+    },
+    {
+     "type": "hw_output",
+     "fields": {
+      "NAME": "== 5"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_decision",
+        "fields": {
+         "MODE": "==",
+         "EPSILON": ""
+        },
+        "inputs": {
+         "A": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유2",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         },
+         "B": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유3",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         }
+        },
+        "extraState": {
+         "mode": "=="
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 2620
+    },
+    {
+     "type": "hw_output",
+     "fields": {
+      "NAME": "> 5"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_decision",
+        "fields": {
+         "MODE": ">",
+         "EPSILON": ""
+        },
+        "inputs": {
+         "A": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유2",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         },
+         "B": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유3",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         }
+        },
+        "extraState": {
+         "mode": ">"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 2880
+    },
+    {
+     "type": "hw_output",
+     "fields": {
+      "NAME": "횟수 곱 증가량"
+     },
+     "inputs": {
+      "VALUE": {
+       "block": {
+        "type": "hw_arithmetic",
+        "fields": {
+         "MODE": "multiply"
+        },
+        "inputs": {
+         "A": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유0",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         },
+         "B": {
+          "block": {
+           "type": "hw_get",
+           "fields": {
+            "NAME": "공유1",
+            "DIM": "0",
+            "I": "0",
+            "J": "0"
+           }
+          }
+         }
+        },
+        "extraState": {
+         "mode": "multiply"
+        }
+       }
+      }
+     },
+     "x": 24,
+     "y": 3140
+    }
+   ]
+  },
+  "inputs": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0.25
+   ],
+   [
+    0.5
+   ],
+   [
+    2
+   ],
+   [
+    -1
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0.25
+   ],
+   [
+    0.5
+   ],
+   [
+    2
+   ],
+   [
+    -1
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0.25
+   ],
+   [
+    0.5
+   ],
+   [
+    2
+   ],
+   [
+    -1
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0.25
+   ],
+   [
+    0.5
+   ],
+   [
+    2
+   ],
+   [
+    -1
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "망가뜨린_명령": [
+  {
+   "op": "replace",
+   "path": [
+    "2",
+    "inputs",
+    "VALUE",
+    "block"
+   ],
+   "field": "VALUE",
+   "value": 0
+  }
+ ],
+ "정답_복구_명령": [
+  {
+   "op": "replace",
+   "path": [
+    "2",
+    "inputs",
+    "VALUE",
+    "block"
+   ],
+   "field": "VALUE",
+   "value": 5
+  }
+ ],
+ "폐기_시도": 0
+}

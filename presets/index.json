@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "board6x7",
+      "category": "입력 칸 묶음",
+      "name": "판 6x7 사목",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_group",
+            "fields": {
+              "NAME": "판",
+              "ROWS": 6,
+              "COLS": 7,
+              "MIN": -1,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "TRUE"
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "board3x3",
+      "category": "입력 칸 묶음",
+      "name": "판 3x3",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_group",
+            "fields": {
+              "NAME": "판",
+              "ROWS": 3,
+              "COLS": 3,
+              "MIN": -1,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "TRUE"
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "direction4",
+      "category": "입력 칸 묶음",
+      "name": "방향 4 원핫",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_direction",
+            "fields": {
+              "NAME": "방향",
+              "N": 4,
+              "INDEX": 0
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "direction8",
+      "category": "입력 칸 묶음",
+      "name": "방향 8 원핫",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_direction",
+            "fields": {
+              "NAME": "방향",
+              "N": 8,
+              "INDEX": 0
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "duel_inputs",
+      "category": "입력 칸 묶음",
+      "name": "듀얼 관측",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "거리",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          },
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "내 체력",
+              "MIN": 0,
+              "MAX": 2,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 280
+          },
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "상대 체력",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 540
+          },
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "쿨다운",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 800
+          },
+          {
+            "type": "hw_direction",
+            "fields": {
+              "NAME": "상대",
+              "N": 4,
+              "INDEX": 0
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 1060
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "board_start",
+      "category": "시작 틀",
+      "name": "빈 판 놀이 틀",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_group",
+            "fields": {
+              "NAME": "판",
+              "ROWS": 6,
+              "COLS": 7,
+              "MIN": -1,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "TRUE"
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          },
+          {
+            "type": "hw_output",
+            "fields": {
+              "NAME": "고른 열"
+            },
+            "inputs": {
+              "VALUE": {
+                "block": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": -1
+                  },
+                  "inputs": {}
+                }
+              }
+            },
+            "x": 24,
+            "y": 280
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "duel_start",
+      "category": "시작 틀",
+      "name": "빈 격투 틀",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "거리",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          },
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "내 체력",
+              "MIN": 0,
+              "MAX": 2,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 280
+          },
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "상대 체력",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 540
+          },
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "쿨다운",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "FALSE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 800
+          },
+          {
+            "type": "hw_direction",
+            "fields": {
+              "NAME": "상대",
+              "N": 4,
+              "INDEX": 0
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 1060
+          },
+          {
+            "type": "hw_output",
+            "fields": {
+              "NAME": "행동"
+            },
+            "inputs": {
+              "VALUE": {
+                "block": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": -1
+                  },
+                  "inputs": {}
+                }
+              }
+            },
+            "x": 24,
+            "y": 1320
+          }
+        ]
+      },
+      "inputs": []
+    },
+    {
+      "id": "state_start",
+      "category": "시작 틀",
+      "name": "빈 상태기계 틀",
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "hw_input",
+            "fields": {
+              "NAME": "신호",
+              "MIN": 0,
+              "MAX": 1,
+              "INITIAL": 0,
+              "INTEGER": "TRUE",
+              "GRID": ""
+            },
+            "inputs": {},
+            "x": 24,
+            "y": 20
+          },
+          {
+            "type": "hw_memory",
+            "fields": {
+              "NAME": "상태",
+              "MIN": 0,
+              "MAX": 3,
+              "INITIAL": 0,
+              "INTEGER": "TRUE",
+              "GRID": ""
+            },
+            "inputs": {
+              "NEXT": {
+                "block": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": 0
+                  },
+                  "inputs": {}
+                }
+              }
+            },
+            "x": 24,
+            "y": 280
+          },
+          {
+            "type": "hw_output",
+            "fields": {
+              "NAME": "결과"
+            },
+            "inputs": {
+              "VALUE": {
+                "block": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": -1
+                  },
+                  "inputs": {}
+                }
+              }
+            },
+            "x": 24,
+            "y": 540
+          }
+        ]
+      },
+      "inputs": []
+    }
+  ]
+}

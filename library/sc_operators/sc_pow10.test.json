@@ -1,0 +1,182 @@
+{
+  "rule": "sc_pow10",
+  "sequential": true,
+  "pairs": [
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        100
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        1000
+      ]
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": [
+        10000
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        100000
+      ]
+    },
+    {
+      "input": [
+        6
+      ],
+      "expected": [
+        1000000
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        1000
+      ]
+    },
+    {
+      "input": [
+        6
+      ],
+      "expected": [
+        1000000
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        100
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        100000
+      ]
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": [
+        10000
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        1000
+      ]
+    },
+    {
+      "input": [
+        6
+      ],
+      "expected": [
+        1000000
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        100
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        100000
+      ]
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": [
+        10000
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

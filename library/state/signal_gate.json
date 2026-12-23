@@ -1,0 +1,1480 @@
+{
+  "id": "signal_gate",
+  "category": "state",
+  "name": "신호 거르기",
+  "description": "켜기: 센 신호(첫 입력)가 N(세 번째 입력, 1..16)틱 연속이면 그 틱에 바로 1. 끄기: 켜진 뒤 유지 신호가 거짓인 틱이 M(네 번째 입력, 1..16)번 연속이면 0 (M=1 이면 바로). 유지 신호는 유지(다섯 번째 입력)가 1 이면 약한 신호(두 번째 입력), 0 이면 센 신호. 한 틱 번쩍이는 오인(불덩이)을 N>=2 로 거르고, 켜진 뒤 센 조건이 잠깐 깨져도 약한 조건이 이어지면 유지합니다.",
+  "ports": {
+    "inputs": [
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "bool"
+      },
+      {
+        "kind": "int",
+        "min": 1,
+        "max": 16,
+        "default": 2
+      },
+      {
+        "kind": "int",
+        "min": 1,
+        "max": 16,
+        "default": 1
+      },
+      {
+        "kind": "bool"
+      }
+    ],
+    "output": {
+      "kind": "bool"
+    }
+  },
+  "definition": {
+    "type": "hw_function",
+    "fields": {
+      "NAME": "신호 거르기",
+      "PARAMS": "x0,x1,x2,x3,x4"
+    },
+    "inputs": {
+      "VALUE": {
+        "block": {
+          "type": "hw_decision",
+          "fields": {
+            "MODE": "or",
+            "EPSILON": ""
+          },
+          "inputs": {
+            "A": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": ">=",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": "select",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arithmetic",
+                            "fields": {
+                              "MODE": "min"
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_arithmetic",
+                                  "fields": {
+                                    "MODE": "add"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_memory",
+                                        "fields": {
+                                          "NAME": "센 틱",
+                                          "MIN": 0,
+                                          "MAX": 16,
+                                          "INITIAL": 0,
+                                          "INTEGER": "TRUE",
+                                          "GRID": ""
+                                        },
+                                        "inputs": {
+                                          "NEXT": {
+                                            "block": {
+                                              "type": "hw_decision",
+                                              "fields": {
+                                                "MODE": "select",
+                                                "EPSILON": ""
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arithmetic",
+                                                    "fields": {
+                                                      "MODE": "min"
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "hw_arithmetic",
+                                                          "fields": {
+                                                            "MODE": "add"
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "hw_memory",
+                                                                "fields": {
+                                                                  "NAME": "센 틱",
+                                                                  "MIN": 0,
+                                                                  "MAX": 16,
+                                                                  "INITIAL": 0,
+                                                                  "INTEGER": "TRUE",
+                                                                  "GRID": ""
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "hw_number",
+                                                                "fields": {
+                                                                  "VALUE": 1
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          "extraState": {
+                                                            "mode": "add"
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "hw_number",
+                                                          "fields": {
+                                                            "VALUE": 16
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "mode": "min"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 0
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "C": {
+                                                  "block": {
+                                                    "type": "hw_arg",
+                                                    "fields": {
+                                                      "NAME": "x0"
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "select"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 1
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "add"
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 16
+                                  },
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "min"
+                            }
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 0
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "C": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x0"
+                            },
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": "select"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_arg",
+                      "fields": {
+                        "NAME": "x2"
+                      },
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": ">="
+                }
+              }
+            },
+            "B": {
+              "block": {
+                "type": "hw_decision",
+                "fields": {
+                  "MODE": "and",
+                  "EPSILON": ""
+                },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "hw_memory",
+                      "fields": {
+                        "NAME": "켜짐",
+                        "MIN": 0,
+                        "MAX": 1,
+                        "INITIAL": 0,
+                        "INTEGER": "TRUE",
+                        "GRID": ""
+                      },
+                      "inputs": {
+                        "NEXT": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "or",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": ">=",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": "select",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arithmetic",
+                                              "fields": {
+                                                "MODE": "min"
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arithmetic",
+                                                    "fields": {
+                                                      "MODE": "add"
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "hw_memory",
+                                                          "fields": {
+                                                            "NAME": "센 틱",
+                                                            "MIN": 0,
+                                                            "MAX": 16,
+                                                            "INITIAL": 0,
+                                                            "INTEGER": "TRUE",
+                                                            "GRID": ""
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "hw_number",
+                                                          "fields": {
+                                                            "VALUE": 1
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "mode": "add"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 16
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "min"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 0
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "C": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x0"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "select"
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x2"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": ">="
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "and",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_memory",
+                                        "fields": {
+                                          "NAME": "켜짐",
+                                          "MIN": 0,
+                                          "MAX": 1,
+                                          "INITIAL": 0,
+                                          "INTEGER": "TRUE",
+                                          "GRID": ""
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": ">",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x3"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_decision",
+                                              "fields": {
+                                                "MODE": "select",
+                                                "EPSILON": ""
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 0
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_decision",
+                                                    "fields": {
+                                                      "MODE": "select",
+                                                      "EPSILON": ""
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "hw_number",
+                                                          "fields": {
+                                                            "VALUE": 0
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "hw_arithmetic",
+                                                          "fields": {
+                                                            "MODE": "min"
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "hw_arithmetic",
+                                                                "fields": {
+                                                                  "MODE": "add"
+                                                                },
+                                                                "inputs": {
+                                                                  "A": {
+                                                                    "block": {
+                                                                      "type": "hw_memory",
+                                                                      "fields": {
+                                                                        "NAME": "빈 틱",
+                                                                        "MIN": 0,
+                                                                        "MAX": 16,
+                                                                        "INITIAL": 0,
+                                                                        "INTEGER": "TRUE",
+                                                                        "GRID": ""
+                                                                      },
+                                                                      "inputs": {}
+                                                                    }
+                                                                  },
+                                                                  "B": {
+                                                                    "block": {
+                                                                      "type": "hw_number",
+                                                                      "fields": {
+                                                                        "VALUE": 1
+                                                                      },
+                                                                      "inputs": {}
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "extraState": {
+                                                                  "mode": "add"
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "hw_number",
+                                                                "fields": {
+                                                                  "VALUE": 16
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          "extraState": {
+                                                            "mode": "min"
+                                                          }
+                                                        }
+                                                      },
+                                                      "C": {
+                                                        "block": {
+                                                          "type": "hw_decision",
+                                                          "fields": {
+                                                            "MODE": "select",
+                                                            "EPSILON": ""
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "hw_arg",
+                                                                "fields": {
+                                                                  "NAME": "x1"
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "hw_arg",
+                                                                "fields": {
+                                                                  "NAME": "x0"
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "C": {
+                                                              "block": {
+                                                                "type": "hw_arg",
+                                                                "fields": {
+                                                                  "NAME": "x4"
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          "extraState": {
+                                                            "mode": "select"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "mode": "select"
+                                                    }
+                                                  }
+                                                },
+                                                "C": {
+                                                  "block": {
+                                                    "type": "hw_decision",
+                                                    "fields": {
+                                                      "MODE": ">=",
+                                                      "EPSILON": ""
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "hw_decision",
+                                                          "fields": {
+                                                            "MODE": "select",
+                                                            "EPSILON": ""
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "hw_arithmetic",
+                                                                "fields": {
+                                                                  "MODE": "min"
+                                                                },
+                                                                "inputs": {
+                                                                  "A": {
+                                                                    "block": {
+                                                                      "type": "hw_arithmetic",
+                                                                      "fields": {
+                                                                        "MODE": "add"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "A": {
+                                                                          "block": {
+                                                                            "type": "hw_memory",
+                                                                            "fields": {
+                                                                              "NAME": "센 틱",
+                                                                              "MIN": 0,
+                                                                              "MAX": 16,
+                                                                              "INITIAL": 0,
+                                                                              "INTEGER": "TRUE",
+                                                                              "GRID": ""
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "B": {
+                                                                          "block": {
+                                                                            "type": "hw_number",
+                                                                            "fields": {
+                                                                              "VALUE": 1
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "extraState": {
+                                                                        "mode": "add"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "B": {
+                                                                    "block": {
+                                                                      "type": "hw_number",
+                                                                      "fields": {
+                                                                        "VALUE": 16
+                                                                      },
+                                                                      "inputs": {}
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "extraState": {
+                                                                  "mode": "min"
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "hw_number",
+                                                                "fields": {
+                                                                  "VALUE": 0
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "C": {
+                                                              "block": {
+                                                                "type": "hw_arg",
+                                                                "fields": {
+                                                                  "NAME": "x0"
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          "extraState": {
+                                                            "mode": "select"
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "hw_arg",
+                                                          "fields": {
+                                                            "NAME": "x2"
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "mode": ">="
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "select"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": ">"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "and"
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "or"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "hw_decision",
+                      "fields": {
+                        "MODE": ">",
+                        "EPSILON": ""
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "hw_arg",
+                            "fields": {
+                              "NAME": "x3"
+                            },
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "hw_decision",
+                            "fields": {
+                              "MODE": "select",
+                              "EPSILON": ""
+                            },
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "hw_number",
+                                  "fields": {
+                                    "VALUE": 0
+                                  },
+                                  "inputs": {}
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": "select",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_number",
+                                        "fields": {
+                                          "VALUE": 0
+                                        },
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_arithmetic",
+                                        "fields": {
+                                          "MODE": "min"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arithmetic",
+                                              "fields": {
+                                                "MODE": "add"
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_memory",
+                                                    "fields": {
+                                                      "NAME": "빈 틱",
+                                                      "MIN": 0,
+                                                      "MAX": 16,
+                                                      "INITIAL": 0,
+                                                      "INTEGER": "TRUE",
+                                                      "GRID": ""
+                                                    },
+                                                    "inputs": {
+                                                      "NEXT": {
+                                                        "block": {
+                                                          "type": "hw_decision",
+                                                          "fields": {
+                                                            "MODE": "select",
+                                                            "EPSILON": ""
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "hw_number",
+                                                                "fields": {
+                                                                  "VALUE": 0
+                                                                },
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "hw_decision",
+                                                                "fields": {
+                                                                  "MODE": "select",
+                                                                  "EPSILON": ""
+                                                                },
+                                                                "inputs": {
+                                                                  "A": {
+                                                                    "block": {
+                                                                      "type": "hw_number",
+                                                                      "fields": {
+                                                                        "VALUE": 0
+                                                                      },
+                                                                      "inputs": {}
+                                                                    }
+                                                                  },
+                                                                  "B": {
+                                                                    "block": {
+                                                                      "type": "hw_arithmetic",
+                                                                      "fields": {
+                                                                        "MODE": "min"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "A": {
+                                                                          "block": {
+                                                                            "type": "hw_arithmetic",
+                                                                            "fields": {
+                                                                              "MODE": "add"
+                                                                            },
+                                                                            "inputs": {
+                                                                              "A": {
+                                                                                "block": {
+                                                                                  "type": "hw_memory",
+                                                                                  "fields": {
+                                                                                    "NAME": "빈 틱",
+                                                                                    "MIN": 0,
+                                                                                    "MAX": 16,
+                                                                                    "INITIAL": 0,
+                                                                                    "INTEGER": "TRUE",
+                                                                                    "GRID": ""
+                                                                                  },
+                                                                                  "inputs": {}
+                                                                                }
+                                                                              },
+                                                                              "B": {
+                                                                                "block": {
+                                                                                  "type": "hw_number",
+                                                                                  "fields": {
+                                                                                    "VALUE": 1
+                                                                                  },
+                                                                                  "inputs": {}
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "extraState": {
+                                                                              "mode": "add"
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "B": {
+                                                                          "block": {
+                                                                            "type": "hw_number",
+                                                                            "fields": {
+                                                                              "VALUE": 16
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "extraState": {
+                                                                        "mode": "min"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "C": {
+                                                                    "block": {
+                                                                      "type": "hw_decision",
+                                                                      "fields": {
+                                                                        "MODE": "select",
+                                                                        "EPSILON": ""
+                                                                      },
+                                                                      "inputs": {
+                                                                        "A": {
+                                                                          "block": {
+                                                                            "type": "hw_arg",
+                                                                            "fields": {
+                                                                              "NAME": "x1"
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "B": {
+                                                                          "block": {
+                                                                            "type": "hw_arg",
+                                                                            "fields": {
+                                                                              "NAME": "x0"
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "C": {
+                                                                          "block": {
+                                                                            "type": "hw_arg",
+                                                                            "fields": {
+                                                                              "NAME": "x4"
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "extraState": {
+                                                                        "mode": "select"
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "extraState": {
+                                                                  "mode": "select"
+                                                                }
+                                                              }
+                                                            },
+                                                            "C": {
+                                                              "block": {
+                                                                "type": "hw_decision",
+                                                                "fields": {
+                                                                  "MODE": ">=",
+                                                                  "EPSILON": ""
+                                                                },
+                                                                "inputs": {
+                                                                  "A": {
+                                                                    "block": {
+                                                                      "type": "hw_decision",
+                                                                      "fields": {
+                                                                        "MODE": "select",
+                                                                        "EPSILON": ""
+                                                                      },
+                                                                      "inputs": {
+                                                                        "A": {
+                                                                          "block": {
+                                                                            "type": "hw_arithmetic",
+                                                                            "fields": {
+                                                                              "MODE": "min"
+                                                                            },
+                                                                            "inputs": {
+                                                                              "A": {
+                                                                                "block": {
+                                                                                  "type": "hw_arithmetic",
+                                                                                  "fields": {
+                                                                                    "MODE": "add"
+                                                                                  },
+                                                                                  "inputs": {
+                                                                                    "A": {
+                                                                                      "block": {
+                                                                                        "type": "hw_memory",
+                                                                                        "fields": {
+                                                                                          "NAME": "센 틱",
+                                                                                          "MIN": 0,
+                                                                                          "MAX": 16,
+                                                                                          "INITIAL": 0,
+                                                                                          "INTEGER": "TRUE",
+                                                                                          "GRID": ""
+                                                                                        },
+                                                                                        "inputs": {}
+                                                                                      }
+                                                                                    },
+                                                                                    "B": {
+                                                                                      "block": {
+                                                                                        "type": "hw_number",
+                                                                                        "fields": {
+                                                                                          "VALUE": 1
+                                                                                        },
+                                                                                        "inputs": {}
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "extraState": {
+                                                                                    "mode": "add"
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "B": {
+                                                                                "block": {
+                                                                                  "type": "hw_number",
+                                                                                  "fields": {
+                                                                                    "VALUE": 16
+                                                                                  },
+                                                                                  "inputs": {}
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "extraState": {
+                                                                              "mode": "min"
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "B": {
+                                                                          "block": {
+                                                                            "type": "hw_number",
+                                                                            "fields": {
+                                                                              "VALUE": 0
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "C": {
+                                                                          "block": {
+                                                                            "type": "hw_arg",
+                                                                            "fields": {
+                                                                              "NAME": "x0"
+                                                                            },
+                                                                            "inputs": {}
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "extraState": {
+                                                                        "mode": "select"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "B": {
+                                                                    "block": {
+                                                                      "type": "hw_arg",
+                                                                      "fields": {
+                                                                        "NAME": "x2"
+                                                                      },
+                                                                      "inputs": {}
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "extraState": {
+                                                                  "mode": ">="
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "extraState": {
+                                                            "mode": "select"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 1
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "add"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 16
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "min"
+                                        }
+                                      }
+                                    },
+                                    "C": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": "select",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x1"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x0"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "C": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x4"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "select"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": "select"
+                                  }
+                                }
+                              },
+                              "C": {
+                                "block": {
+                                  "type": "hw_decision",
+                                  "fields": {
+                                    "MODE": ">=",
+                                    "EPSILON": ""
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "hw_decision",
+                                        "fields": {
+                                          "MODE": "select",
+                                          "EPSILON": ""
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "hw_arithmetic",
+                                              "fields": {
+                                                "MODE": "min"
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "hw_arithmetic",
+                                                    "fields": {
+                                                      "MODE": "add"
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "hw_memory",
+                                                          "fields": {
+                                                            "NAME": "센 틱",
+                                                            "MIN": 0,
+                                                            "MAX": 16,
+                                                            "INITIAL": 0,
+                                                            "INTEGER": "TRUE",
+                                                            "GRID": ""
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "hw_number",
+                                                          "fields": {
+                                                            "VALUE": 1
+                                                          },
+                                                          "inputs": {}
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "mode": "add"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "hw_number",
+                                                    "fields": {
+                                                      "VALUE": 16
+                                                    },
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "mode": "min"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "hw_number",
+                                              "fields": {
+                                                "VALUE": 0
+                                              },
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "C": {
+                                            "block": {
+                                              "type": "hw_arg",
+                                              "fields": {
+                                                "NAME": "x0"
+                                              },
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "mode": "select"
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "hw_arg",
+                                        "fields": {
+                                          "NAME": "x2"
+                                        },
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "mode": ">="
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "mode": "select"
+                            }
+                          }
+                        }
+                      },
+                      "extraState": {
+                        "mode": ">"
+                      }
+                    }
+                  }
+                },
+                "extraState": {
+                  "mode": "and"
+                }
+              }
+            }
+          },
+          "extraState": {
+            "mode": "or"
+          }
+        }
+      }
+    },
+    "extraState": {
+      "libraryId": "signal_gate",
+      "ports": {
+        "inputs": [
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "bool"
+          },
+          {
+            "kind": "int",
+            "min": 1,
+            "max": 16,
+            "default": 2
+          },
+          {
+            "kind": "int",
+            "min": 1,
+            "max": 16,
+            "default": 1
+          },
+          {
+            "kind": "bool"
+          }
+        ],
+        "output": {
+          "kind": "bool"
+        }
+      }
+    }
+  },
+  "network": {
+    "automaticConnections": 0,
+    "connectionKinds": {},
+    "approximateComparisons": 0,
+    "layers": 19,
+    "weights": 227,
+    "byLayer": [
+      {
+        "depth": 1,
+        "neurons": 36,
+        "rows": 42,
+        "kinds": {
+          "affine": 30,
+          "reglu": 6
+        },
+        "weights": 12
+      },
+      {
+        "depth": 2,
+        "neurons": 18,
+        "rows": 24,
+        "kinds": {
+          "affine": 12,
+          "reglu": 6
+        },
+        "weights": 36
+      },
+      {
+        "depth": 3,
+        "neurons": 12,
+        "rows": 15,
+        "kinds": {
+          "affine": 9,
+          "reglu": 3
+        },
+        "weights": 24
+      },
+      {
+        "depth": 4,
+        "neurons": 18,
+        "rows": 36,
+        "kinds": {
+          "reglu": 18
+        },
+        "weights": 18
+      },
+      {
+        "depth": 5,
+        "neurons": 9,
+        "rows": 9,
+        "kinds": {
+          "affine": 9
+        },
+        "weights": 18
+      },
+      {
+        "depth": 6,
+        "neurons": 9,
+        "rows": 18,
+        "kinds": {
+          "index": 9
+        },
+        "weights": 9
+      },
+      {
+        "depth": 7,
+        "neurons": 9,
+        "rows": 18,
+        "kinds": {
+          "reglu": 9
+        },
+        "weights": 18
+      },
+      {
+        "depth": 8,
+        "neurons": 9,
+        "rows": 9,
+        "kinds": {
+          "affine": 9
+        },
+        "weights": 18
+      },
+      {
+        "depth": 9,
+        "neurons": 5,
+        "rows": 5,
+        "kinds": {
+          "affine": 5
+        },
+        "weights": 10
+      },
+      {
+        "depth": 10,
+        "neurons": 10,
+        "rows": 20,
+        "kinds": {
+          "reglu": 10
+        },
+        "weights": 10
+      },
+      {
+        "depth": 11,
+        "neurons": 5,
+        "rows": 5,
+        "kinds": {
+          "affine": 5
+        },
+        "weights": 10
+      },
+      {
+        "depth": 12,
+        "neurons": 6,
+        "rows": 12,
+        "kinds": {
+          "reglu": 6
+        },
+        "weights": 12
+      },
+      {
+        "depth": 13,
+        "neurons": 3,
+        "rows": 3,
+        "kinds": {
+          "affine": 3
+        },
+        "weights": 6
+      },
+      {
+        "depth": 14,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 15,
+        "neurons": 4,
+        "rows": 8,
+        "kinds": {
+          "reglu": 4
+        },
+        "weights": 4
+      },
+      {
+        "depth": 16,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 17,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 18,
+        "neurons": 2,
+        "rows": 4,
+        "kinds": {
+          "reglu": 2
+        },
+        "weights": 4
+      },
+      {
+        "depth": 19,
+        "neurons": 2,
+        "rows": 2,
+        "kinds": {
+          "affine": 2
+        },
+        "weights": 6
+      }
+    ]
+  }
+}

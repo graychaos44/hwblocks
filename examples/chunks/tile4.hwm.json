@@ -1,0 +1,18 @@
+{
+  "format": "hwblocks-chunk-model/1",
+  "title": "탄 위협 칸 감지 + 4x4 구역 모으기",
+  "sources": {"화면": {"w": 64, "h": 64, "min": 0, "max": 1}},
+  "kinds": {
+    "칸감지": {"circuit": "cell.hwt"},
+    "구역합": {"circuit": "region.tpl.hwt"}
+  },
+  "groups": {
+    "칸": {"kind": "칸감지", "over": "화면", "tile": [1, 1]},
+    "구역": {"kind": "구역합", "over": "화면", "tile": [4, 4]}
+  },
+  "wires": [
+    {"rule": "neighbor", "from": "화면", "to": "칸.n", "radius": 1, "pad": 0, "timing": "now"},
+    {"rule": "gather", "from": "칸.위협", "to": "구역.c", "timing": "prev"}
+  ],
+  "reset": {"on": "episode", "prev_value": 0}
+}

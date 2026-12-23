@@ -1,0 +1,7 @@
+{"enemy":{"visible":true,"hp":101},"weapon":{"damage":25,"loaded":3,"reserve":12,"capacity":6,"ready_at":128},"tick":120,"aimed":true}
+{"enemy":{"visible":true,"hp":101},"weapon":{"damage":25,"loaded":3,"reserve":12,"capacity":6,"ready_at":128},"tick":121,"aimed":true}
+{"enemy_hp":101,"damage":25,"loaded":3,"reserve":12,"capacity":6,"cooldown_remaining":0,"aimed":true,"hold_reload":true}
+{"enemy_hp":76,"damage":25,"loaded":2,"reserve":0,"capacity":6,"last_used_tick":128,"cooldown_ticks":4,"tick":129}
+{"target_visible":false,"objective":{"current":35,"target":100,"gain":20}}
+{"목표량":100,"보유량":100,"개당획득량":20}
+"reset"

@@ -1,0 +1,7 @@
+제목 "반자동 보조 예제"
+# 공개된 관측으로 제안만 계산합니다. 0 대기, 1 사격, 2 재장전
+정하기 x0 = 입력(x0, 최소=0, 최대=1, 처음=0, 정수=참)
+정하기 assist_suggest_reload = 입력(assist_suggest_reload, 최소=0, 최대=1, 처음=0, 정수=참)
+정하기 assist_can_fire = 입력(assist_can_fire, 최소=0, 최대=1, 처음=0, 정수=참)
+정하기 조준사격 = 그리고(x0, assist_can_fire)
+출력 종류 = 고르기(assist_suggest_reload, 2, 고르기(조준사격, 1, 0))
