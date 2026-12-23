@@ -2,7 +2,26 @@
 (function (root) {
   'use strict';
   const B = root.Blockly;
-  function value(block, name, label) { block.appendValueInput(name).setCheck('Number').appendField(label); }
+  // 값 칸. hint는 모바일·설명용 이름(input.hwLabel_)이고 shown은 블록 위에 보이는 짧은 글자다.
+  // shown이 문자열이면 빈 글자라도 라벨 필드를 둬서 나중에 바꿀 수 있게 한다.
+  function slot(block, name, hint, shown) {
+    const input = block.appendValueInput(name).setCheck('Number');
+    if (typeof shown === 'string') input.appendField(new B.FieldLabel(shown));
+    input.hwLabel_ = hint; return input;
+  }
+  function value(block, name, label) { return slot(block, name, label, label); }
+  // 인라인 블록 안에서 줄을 바꾼다(Blockly 10.2+ EndRowInput). 없으면 같은 줄에 둔다.
+  function row(block, name = '') { return block.appendEndRowInput ? block.appendEndRowInput(name) : block.appendDummyInput(name); }
+  // 보조 설명 라벨. 글자 크기는 그대로 두고 흐리게만 그린다(측정이 어긋나지 않게).
+  function soft(label) { return new B.FieldLabel(label, 'hwDim'); }
+  // 메뉴에는 원래 이름을, 블록 위에는 짧은 기호를 보인다. getText()와 저장값은 그대로다.
+  function pick(options, shown, validator) {
+    const field = new B.FieldDropdown(options, validator), display = field.getDisplayText_.bind(field);
+    field.getDisplayText_ = () => shown[field.getValue()] ?? display();
+    return field;
+  }
+  // 1 육각형(0/1 판단), 2 둥근 값.
+  function outline(block, hex) { block.setOutputShape(hex ? 1 : 2); }
   function num(x = 0) { return new B.FieldNumber(x); }
   // Keep the f32 sentinel exact in the editor and in saved JSON.
   function bound(value) {
@@ -13,42 +32,50 @@
   function text(x) { return new B.FieldTextInput(x); }
   function finish(block, color, tip) { block.setOutput(true, 'Number'); block.setColour(color); block.setTooltip('망에서: ' + tip); }
   B.Blocks.hw_input = {init() {
-    this.appendDummyInput().appendField('입력 칸').appendField(text('입력'), 'NAME');
-    this.appendDummyInput().appendField('최소').appendField(num(0), 'MIN').appendField('최대').appendField(num(1), 'MAX');
-    this.appendDummyInput().appendField('처음값').appendField(num(0), 'INITIAL').appendField('정수').appendField(new B.FieldCheckbox('FALSE'), 'INTEGER');
-    this.appendDummyInput().appendField('격자 걸음 선택').appendField(text(''), 'GRID');
-    finish(this, 205, '입력 원천 칸이 됩니다. 같은 이름은 같은 값을 읽습니다.');
+    // 핵심 줄: 이름과 범위. 둘째 줄: 흐린 상세 설정(처음값·정수·격자 걸음).
+    this.appendDummyInput().appendField('입력').appendField(text('입력'), 'NAME').appendField(num(0), 'MIN').appendField(soft('~')).appendField(num(1), 'MAX');
+    this.appendDummyInput().appendField(soft('처음')).appendField(num(0), 'INITIAL').appendField(soft('정수')).appendField(new B.FieldCheckbox('FALSE'), 'INTEGER').appendField(soft('격자')).appendField(text(''), 'GRID');
+    this.getField('GRID').setTooltip('격자 걸음 (선택)');
+    finish(this, 205, '입력 원천 칸이 됩니다. 같은 이름은 같은 값을 읽습니다. 첫 줄은 이름과 최소 ~ 최대입니다.');
   }};
   B.Blocks.hw_number = {init() {
-    this.appendDummyInput().appendField('숫자').appendField(num(0), 'VALUE'); finish(this, 240, 'f32 상수입니다.');
+    this.appendDummyInput().appendField(num(0), 'VALUE'); outline(this, false); finish(this, 240, 'f32 상수입니다.');
   }};
   B.Blocks.hw_arithmetic = {
     init() {
-      this.count_ = 2; this.gateCount_ = 1;
-      this.appendDummyInput('HEADER').appendField('계산').appendField(new B.FieldDropdown([
+      this.count_ = 2; this.gateCount_ = 1; this.setInputsInline(true);
+      this.appendDummyInput('HEADER').appendField(pick([
         ['더하기', 'add'], ['빼기', 'subtract'], ['수 곱하기', 'scale'], ['곱하기 두 값', 'multiply'],
         ['가중합', 'affine'], ['곱렐루', 'reglu'], ['최소', 'min'], ['최대', 'max'], ['절댓값', 'abs'], ['자르기', 'clamp'], ['나누기 상수', 'divide']
-      ], mode => { this.shape(mode); return mode; }), 'MODE');
-      this.shape('add'); finish(this, 260, '가중합 행이 됩니다.');
+      ], {add:'+', subtract:'−', scale:'× 수', multiply:'×', affine:'Σ 가중합', reglu:'곱렐루', min:'최소', max:'최대', abs:'절댓값', clamp:'자르기', divide:'÷'},
+      mode => { this.shape(mode); return mode; }), 'MODE');
+      this.shape('add'); outline(this, false); finish(this, 260, '가중합 행이 됩니다.');
       this.setTooltip(() => '망에서: ' + ({add:'가중합 한 행입니다.',subtract:'음수 계수를 가진 가중합 한 행입니다.',scale:'상수 계수의 가중합 한 행입니다.',multiply:'곱렐루 두 개와 가중합입니다.',affine:'항 순서를 보존하는 가중합 한 행입니다.',reglu:'가중합에 문 값의 양수 부분을 곱합니다.',min:'비교 망과 표읽기로 작은 값을 복사합니다.',max:'비교 망과 표읽기로 큰 값을 복사합니다.',abs:'양수와 음수 렐루를 더합니다.',clamp:'최대와 최소 망으로 아래와 위 사이를 고릅니다.',divide:'2의 거듭제곱 역수를 가진 가중합입니다.'}[this.getFieldValue('MODE')]));
     },
     shape(mode) {
       // 드롭다운을 제외한 입력을 바꾼다. 사용자가 모드를 바꿀 때 연결은 분리된다.
       for (const input of [...this.inputList]) if (input.name !== 'HEADER') this.removeInput(input.name);
+      // 가중합·곱렐루: 첫 줄 "Σ 가중합▾ 편향 [0]", 항마다 "+ [w] × ( )" 한 줄.
+      // 나머지: "( ) 연산▾ ( )" 한 줄 타원. 값 칸 이름 순서(A, B / A0.., G0..)는 그대로다.
+      const term = (input, weight, i, hint) => {
+        const line = slot(this, input + i, hint + ' ' + (i + 1)).appendField(soft('+')).appendField(num(1), weight + i).appendField('×');
+        row(this, 'ROW_' + input + i); return line;
+      };
       if (mode === 'affine' || mode === 'reglu') {
-        this.appendDummyInput('BIAS_LINE').appendField('편향').appendField(num(0), 'BIAS');
-        for (let i = 0; i < this.count_; i++) this.appendValueInput('A' + i).setCheck('Number').appendField('항 ' + (i + 1) + ' 계수').appendField(num(1), 'W' + i);
+        row(this, 'BIAS_LINE').appendField(soft('편향')).appendField(num(0), 'BIAS');
+        for (let i = 0; i < this.count_; i++) term('A', 'W', i, '항');
         if (mode === 'reglu') {
-          this.appendDummyInput('GATE_LINE').appendField('문 편향').appendField(num(0), 'GATE_BIAS');
-          for (let i = 0; i < this.gateCount_; i++) this.appendValueInput('G' + i).setCheck('Number').appendField('문항 ' + (i + 1) + ' 계수').appendField(num(1), 'GW' + i);
+          row(this, 'GATE_LINE').appendField('× 문 양수부').appendField(soft('편향')).appendField(num(0), 'GATE_BIAS');
+          for (let i = 0; i < this.gateCount_; i++) term('G', 'GW', i, '문항');
         }
       } else {
-        value(this, 'A', '값 A');
-        if (mode === 'abs') return;
-        if (mode === 'clamp') { this.appendDummyInput('BOUNDS').appendField('아래').appendField(num(0),'LOW').appendField('위').appendField(num(1),'HIGH'); return; }
-        if (mode === 'divide') { this.appendDummyInput('DIVISOR_LINE').appendField('나눌 수').appendField(num(2),'DIVISOR'); return; }
-        if (mode === 'scale') this.appendDummyInput('SCALE_LINE').appendField('곱할 수').appendField(num(1), 'SCALE');
-        else value(this, 'B', '값 B');
+        slot(this, 'A', '값 A');
+        if (mode === 'abs') return; // "절댓값▾ ( )"
+        this.moveInputBefore('HEADER', null);
+        if (mode === 'clamp') { this.appendDummyInput('BOUNDS').appendField(num(0),'LOW').appendField(soft('~')).appendField(num(1),'HIGH'); return; }
+        if (mode === 'divide') { this.appendDummyInput('DIVISOR_LINE').appendField(num(2),'DIVISOR'); return; }
+        if (mode === 'scale') this.appendDummyInput('SCALE_LINE').appendField(num(1), 'SCALE');
+        else slot(this, 'B', '값 B');
       }
     },
     saveExtraState() { return {mode: this.getFieldValue('MODE'), count: this.count_, gateCount: this.gateCount_}; },
@@ -77,30 +104,48 @@
   };
   B.Blocks.hw_decision = {
     init() {
-      this.appendDummyInput('HEADER').appendField('판단').appendField(new B.FieldDropdown([
+      this.setInputsInline(true);
+      this.appendDummyInput('HEADER').appendField(pick([
         ['크다 >', '>'], ['크거나 같다 >=', '>='], ['같다 ==', '=='], ['그리고 0/1', 'and'], ['또는 0/1', 'or'], ['아니다 0/1', 'not'], ['만약이면 고르기', 'select'], ['비트반올림', 'boolean'], ['사이 아래<=값<=위 0/1', 'between'], ['사이미만 아래<=값<위 0/1', 'between_lt']
-      ], mode => { this.shape(mode); return mode; }), 'MODE');
+      ], {'>':'>', '>=':'≥', '==':'=', and:'그리고', or:'또는', not:'아니다', select:'만약', boolean:'반올림 0/1', between:'사이 ≤', between_lt:'사이 <'},
+      mode => { this.shape(mode); return mode; }), 'MODE');
       this.shape('>'); finish(this, 290, '비교 결과는 0 또는 1입니다.');
       this.setTooltip(() => '망에서: ' + ({between_lt:'크거나같다와 크다 하나씩과 그리고 하나입니다. 아래 <= 값 이고 값 < 위 이면 1.',between:'크거나같다 두 개와 그리고 하나입니다. 아래 <= 값 이고 값 <= 위 이면 1.',and:'0/1 곱렐루입니다. 결과도 0/1입니다.',or:'두 비트의 합에서 곱을 뺍니다. 결과도 0/1입니다.',not:'1에서 비트를 뺍니다. 결과도 0/1입니다.',select:'곱렐루 두 개와 가중합으로 분기를 고릅니다.',boolean:'f32 비트반올림 행입니다.'}[this.getFieldValue('MODE')] || '차이와 렐루로 비교합니다. 허용 폭 e를 비워 두면 정확합니다. 넣으면 아주 가까운 두 값은 정확한 답과 다를 수 있습니다. 결과는 0/1입니다.'));
     },
     shape(mode) {
+      // 판단은 한 줄 육각형 "< ( ) >▾ ( ) ± [ ] >", 고르기만 값을 돌려주는 둥근 모양이다.
       for (const input of [...this.inputList]) if (input.name !== 'HEADER') this.removeInput(input.name);
-      if (['>', '>=', '=='].includes(mode)) this.appendDummyInput('EPSILON_LINE').appendField('허용 폭 e 선택').appendField(text(''), 'EPSILON');
-      if (mode === 'select') { value(this, 'C', '조건 0/1'); value(this, 'A', '참이면'); value(this, 'B', '아니면'); }
-      else if (mode === 'between' || mode === 'between_lt') { value(this, 'A', '값 x'); value(this, 'B', '아래 (x 가 이 값 이상)'); value(this, 'C', mode === 'between' ? '위 (x 가 이 값 이하)' : '위 (x 가 이 값 미만)'); }
-      else { value(this, 'A', mode === 'boolean' ? '반올림할 값 0..1' : '값 A'); if (!['boolean','not'].includes(mode)) value(this, 'B', '값 B'); }
+      outline(this, mode !== 'select');
+      if (mode === 'select') { slot(this, 'C', '조건 0/1'); slot(this, 'A', '참이면', '이면'); slot(this, 'B', '아니면', '아니면'); return; }
+      if (mode === 'not' || mode === 'boolean') { slot(this, 'A', mode === 'boolean' ? '반올림할 값 0..1' : '값 A'); return; }
+      if (mode === 'between' || mode === 'between_lt') {
+        slot(this, 'A', '값 x'); this.moveInputBefore('HEADER', null);
+        slot(this, 'B', '아래 (x 가 이 값 이상)');
+        slot(this, 'C', mode === 'between' ? '위 (x 가 이 값 이하)' : '위 (x 가 이 값 미만)', '~'); return;
+      }
+      slot(this, 'A', '값 A'); this.moveInputBefore('HEADER', null); slot(this, 'B', '값 B');
+      if (['>', '>=', '=='].includes(mode)) {
+        const epsilon = text('');
+        epsilon.setTooltip('허용 폭 e (선택). 비우면 정확히 비교합니다.');
+        this.appendDummyInput('EPSILON_LINE').appendField(soft('±')).appendField(epsilon, 'EPSILON');
+      }
     },
     saveExtraState() { return {mode: this.getFieldValue('MODE')}; },
     loadExtraState(s) { this.setFieldValue(s.mode, 'MODE'); this.shape(s.mode); }
   };
   B.Blocks.hw_table = {
     init() {
-      this.count_ = 3; value(this, 'INDEX', '목록에서 0부터 n번째'); this.shape();
-      finish(this, 170, 'floor(번호)로 읽습니다. 범위 밖이면 가까운 끝값입니다. 후보 수는 오른쪽 버튼 메뉴에서 바꿉니다.');
+      // "목록에서 ( ) 번째" 다음 줄에 "0( ) 1( ) 2( )" 후보, 넷마다 줄을 바꾼다.
+      this.count_ = 3; this.setInputsInline(true); slot(this, 'INDEX', '목록에서 0부터 n번째', '목록에서'); this.shape();
+      outline(this, false); finish(this, 170, 'floor(번호)로 읽습니다. 범위 밖이면 가까운 끝값입니다. 후보 수는 오른쪽 버튼 메뉴에서 바꿉니다.');
     },
     shape() {
       for (const i of [...this.inputList]) if (i.name !== 'INDEX') this.removeInput(i.name);
-      for (let i = 0; i < this.count_; i++) value(this, 'V' + i, '후보 ' + i);
+      row(this, 'PICK').appendField('번째');
+      for (let i = 0; i < this.count_; i++) {
+        slot(this, 'V' + i, '후보 ' + i, String(i));
+        if ((i + 1) % 4 === 0 && i + 1 < this.count_) row(this, 'ROW_V' + i);
+      }
     },
     saveExtraState() { return {count: this.count_}; },
     loadExtraState(s) { this.count_ = Math.max(1, Math.min(100, s.count)); this.shape(); },
@@ -113,63 +158,85 @@
     }
   };
   B.Blocks.hw_memory = {init() {
-    this.appendDummyInput().appendField('기억 칸').appendField(text('기억'), 'NAME').appendField('처음값').appendField(num(0), 'INITIAL');
-    this.appendDummyInput().appendField('최소').appendField(bound(-3.4028234663852886e38), 'MIN').appendField('최대').appendField(bound(3.4028234663852886e38), 'MAX');
-    this.appendDummyInput().appendField('정수').appendField(new B.FieldCheckbox('FALSE'), 'INTEGER');
-    this.appendDummyInput().appendField('격자 걸음 선택').appendField(text(''), 'GRID');
-    value(this, 'NEXT', '다음 값'); value(this, 'WHEN', '조건 (선택)'); finish(this, 35, '읽기만 할 때는 다음 값을 비웁니다. 같은 이름의 조건이 여럿이면 먼저 맞는 줄을 쓰고, 모두 맞지 않으면 값을 유지합니다.');
+    // 1줄 이름·처음값, 2줄 흐린 상세(범위·정수·격자), 3줄 "다음 ( ) 조건 ( )" 값 칸.
+    this.setInputsInline(true);
+    row(this).appendField('기억').appendField(text('기억'), 'NAME').appendField(soft('처음')).appendField(num(0), 'INITIAL');
+    row(this).appendField(soft('범위')).appendField(bound(-3.4028234663852886e38), 'MIN').appendField(soft('~')).appendField(bound(3.4028234663852886e38), 'MAX')
+      .appendField(soft('정수')).appendField(new B.FieldCheckbox('FALSE'), 'INTEGER').appendField(soft('격자')).appendField(text(''), 'GRID');
+    this.getField('GRID').setTooltip('격자 걸음 (선택)');
+    slot(this, 'NEXT', '다음 값', '다음'); slot(this, 'WHEN', '조건 (선택)', '조건');
+    outline(this, false); finish(this, 35, '읽기만 할 때는 다음 값을 비웁니다. 같은 이름의 조건이 여럿이면 먼저 맞는 줄을 쓰고, 모두 맞지 않으면 값을 유지합니다.');
   }};
   B.Blocks.hw_output = {init() {
-    this.appendDummyInput().appendField('출력').appendField(text('결과'), 'NAME'); value(this, 'VALUE', '값');
+    // 연결이 없는 종단 블록: "출력 [결과] = ( )" 한 줄.
+    this.setInputsInline(true);
+    this.appendDummyInput().appendField('출력').appendField(text('결과'), 'NAME'); slot(this, 'VALUE', '값', '=');
     this.setColour(120); this.setTooltip('망에서: 밖으로 내보내는 출력 wire가 됩니다.');
   }};
 
   B.Blocks.hw_direction = {init() {
-    this.appendDummyInput().appendField('방향 입력 원핫').appendField(text('방향'),'NAME');
-    this.appendDummyInput().appendField('칸 개수').appendField(new B.FieldNumber(4,1,100,1),'N').appendField('읽을 칸 0부터').appendField(new B.FieldNumber(0,0,99,1),'INDEX');
-    finish(this,205,'원핫으로 선언한 입력 원천 묶음입니다. 정확히 하나만 1이며 고른 칸을 읽습니다.');
+    this.appendDummyInput().appendField('방향').appendField(text('방향'),'NAME')
+      .appendField(soft('칸')).appendField(new B.FieldNumber(4,1,100,1),'N').appendField(soft('중')).appendField(new B.FieldNumber(0,0,99,1),'INDEX').appendField(soft('번'));
+    outline(this,false);finish(this,205,'원핫으로 선언한 입력 원천 묶음입니다. 칸 개수 중 정확히 하나만 1이며 0부터 센 고른 칸을 읽습니다.');
   }};
   function statement(b, tip) {
     b.setPreviousStatement(true); b.setNextStatement(true); b.setColour(65); b.setTooltip('망에서: ' + tip);
   }
-  function address(b) {
-    b.appendDummyInput().appendField('이름').appendField(text('값'),'NAME')
-      .appendField('번호 개수').appendField(new B.FieldDropdown([['없음','0'],['하나','1'],['둘','2']]),'DIM');
-    b.appendDummyInput().appendField('첫 번호').appendField(text('0'),'I').appendField('둘째 번호').appendField(text('0'),'J');
+  // 한 줄 "이름 [값] 번호[없음▾] [i] [j]". 번호 칸은 번호 개수만큼만 보인다(숨겨도 값과 저장은 유지).
+  function address(b, lead) {
+    const show = dim => { b.getField('I')?.setVisible(dim !== '0'); b.getField('J')?.setVisible(dim === '2'); };
+    b.appendDummyInput().appendField(lead).appendField(text('값'),'NAME')
+      .appendField(soft('번호')).appendField(new B.FieldDropdown([['없음','0'],['하나','1'],['둘','2']], dim => { show(dim); return dim; }),'DIM')
+      .appendField(text('0'),'I').appendField(text('0'),'J');
+    show('0');
   }
-  B.Blocks.hw_let={init(){address(this);value(this,'VALUE','=');statement(this,'식을 한 번 만들고 이름으로 같은 부품을 나눠 씁니다.');}};
-  B.Blocks.hw_get={init(){address(this);this.appendDummyInput().appendField('꺼내기');finish(this,65,'이름에 붙인 같은 부품 wire를 읽습니다. 복사하지 않습니다.');}};
+  B.Blocks.hw_let={init(){this.setInputsInline(true);address(this,'이름');slot(this,'VALUE','값','=');statement(this,'식을 한 번 만들고 이름으로 같은 부품을 나눠 씁니다.');}};
+  B.Blocks.hw_get={init(){address(this,'꺼내기');outline(this,false);finish(this,65,'이름에 붙인 같은 부품 wire를 읽습니다. 복사하지 않습니다.');}};
   B.Blocks.hw_loop={init(){
-    this.appendDummyInput().appendField(text('i'),'VAR').appendField('를').appendField(num(0),'A').appendField('부터').appendField(num(3),'B').appendField('까지 반복');
-    this.appendStatementInput('DO').appendField('할 일');statement(this,'양 끝을 포함해 정수마다 안의 블록을 컴파일 때 펼칩니다.');
+    // 홈·돌기와 C자 입. 머리 "반복 [i] [0] ~ [3]".
+    this.appendDummyInput().appendField('반복').appendField(text('i'),'VAR').appendField(soft('=')).appendField(num(0),'A').appendField(soft('~')).appendField(num(3),'B');
+    this.appendStatementInput('DO').hwLabel_='할 일';statement(this,'양 끝을 포함해 정수마다 안의 블록을 컴파일 때 펼칩니다.');
   }};
   B.Blocks.hw_integer={init(){this.appendDummyInput().appendField('컴파일 정수 식').appendField(text('i'),'EXPR');finish(this,65,'반복 번호와 상수의 덧셈, 곱셈을 컴파일 때 계산한 상수입니다.');}};
   B.Blocks.hw_group={init(){
     this.appendDummyInput().appendField('입력 칸 묶음').appendField(text('판'),'NAME').appendField('행').appendField(num(6),'ROWS').appendField('열').appendField(num(7),'COLS');
-    this.appendDummyInput().appendField('최소').appendField(num(-1),'MIN').appendField('최대').appendField(num(1),'MAX').appendField('처음값').appendField(num(0),'INITIAL').appendField('정수').appendField(new B.FieldCheckbox('TRUE'),'INTEGER');
+    this.appendDummyInput().appendField(soft('범위')).appendField(num(-1),'MIN').appendField(soft('~')).appendField(num(1),'MAX').appendField(soft('처음')).appendField(num(0),'INITIAL').appendField(soft('정수')).appendField(new B.FieldCheckbox('TRUE'),'INTEGER');
     statement(this,'행과 열 순서로 입력 원천 칸을 만듭니다. 번호는 0부터입니다.');
   }};
   // 글 회로에서 불러온 칸별 대신 목록을 블록판을 다시 저장할 때도 남긴다.
   B.Blocks.hw_group.saveExtraState=function(){return this.sentinel_ ? {sentinel:this.sentinel_} : null;};
   B.Blocks.hw_group.loadExtraState=function(s){this.sentinel_=s?.sentinel;};
   B.Blocks.hw_cell={init(){this.appendDummyInput().appendField('입력 묶음').appendField(text('판'),'NAME').appendField('행').appendField(text('r'),'I').appendField('열').appendField(text('c'),'J');finish(this,205,'컴파일 때 정한 좌표의 입력 원천 wire를 읽습니다.');}};
-  B.Blocks.hw_function={init(){this.appendDummyInput().appendField('내 블록').appendField(text('계산'),'NAME').appendField('매개 쉼표로').appendField(text('a,b'),'PARAMS');value(this,'VALUE','결과');this.setColour(330);this.setTooltip('망에서: 부르는 곳마다 결과 식을 펼칩니다. 재귀는 오류입니다.');}};
+  B.Blocks.hw_function={init(){this.setInputsInline(true);this.appendDummyInput().appendField('내 블록').appendField(text('계산'),'NAME').appendField(soft('매개')).appendField(text('a,b'),'PARAMS');this.getField('PARAMS').setTooltip('매개 이름을 쉼표로 나눠 적습니다.');slot(this,'VALUE','결과','=');this.setColour(330);this.setTooltip('망에서: 부르는 곳마다 결과 식을 펼칩니다. 재귀는 오류입니다.');}};
   B.Blocks.hw_function.customContextMenu=function(options){options.push({text:'입력과 출력 포트 규격 정하기',enabled:true,callback:()=>{const current=this.libraryMeta_?.ports||{inputs:String(this.getFieldValue('PARAMS')||'').split(',').filter(Boolean).map(()=>({kind:'int',min:0,max:1})),output:{kind:'bool'}};const raw=prompt('포트 규격 JSON',JSON.stringify(current));if(raw===null)return;try{const ports=JSON.parse(raw);this.libraryMeta_={...this.libraryMeta_,ports};this.workspace.fireChangeListener(new B.Events.BlockChange(this,'mutation',null,null,raw));}catch(e){alert('포트 규격 JSON을 확인하세요.');}}});};
   B.Blocks.hw_function.saveExtraState=function(){return this.libraryMeta_||{};};
   B.Blocks.hw_function.loadExtraState=function(s){this.libraryMeta_=s;if(s&&s.libraryRef){this.setColour(210);this.setTooltip('라이브러리 참조(압축 조립): '+s.libraryRef.id+' 해시 '+String(s.libraryRef.hash).slice(0,12)+' / 몸체는 컴파일할 때 풀어 해시를 검사합니다');}};
   B.Blocks.hw_arg={init(){this.appendDummyInput().appendField('매개').appendField(text('a'),'NAME');finish(this,330,'부르는 곳에서 연결한 식의 wire입니다.');}};
-  B.Blocks.hw_call={init(){this.appendDummyInput().appendField('내 블록 부르기').appendField(text('계산'),'NAME');this.count_=2;this.shape();finish(this,330,'내 블록 결과 식을 컴파일 때 펼칩니다.');this.setTooltip(()=>{const item=root.HWLibraryCatalog?.[this.getFieldValue('NAME')];return item?item.description+' / 층 '+item.network.layers+' / 가중치 '+item.network.weights:'망에서: 내 블록 결과 식을 컴파일 때 펼칩니다.';});},
-    shape(){for(const i of [...this.inputList])if(i.name.startsWith('V'))this.removeInput(i.name);for(let i=0;i<this.count_;i++)value(this,'V'+i,'매개 '+(i+1));},
+  B.Blocks.hw_call={init(){this.setInputsInline(true);this.appendDummyInput().appendField('부르기').appendField(text('계산'),'NAME');this.count_=2;this.shape();outline(this,false);finish(this,330,'내 블록 결과 식을 컴파일 때 펼칩니다.');this.setTooltip(()=>{const item=root.HWLibraryCatalog?.[this.getFieldValue('NAME')];return item?item.description+' / 층 '+item.network.layers+' / 가중치 '+item.network.weights:'망에서: 내 블록 결과 식을 컴파일 때 펼칩니다.';});},
+    // 값 칸을 한 줄에 넷씩 둔다. 칸 사이 글자는 블록별 slotText_로 정한다(없으면 칸만).
+    shape(){for(const i of [...this.inputList])if(/^(V|ROW_V)/.test(i.name))this.removeInput(i.name);
+      for(let i=0;i<this.count_;i++){slot(this,'V'+i,'매개 '+(i+1),this.slotText_?.(i));if((i+1)%4===0&&i+1<this.count_)row(this,'ROW_V'+i);}},
     saveExtraState(){return {count:this.count_};},loadExtraState(s){this.count_=Math.max(0,Math.min(100,s.count));this.shape();},
     customContextMenu(options){resizeMenu(this,options);}};
-  B.Blocks.hw_many={init(){this.appendDummyInput().appendField(new B.FieldDropdown([['여러 입력 그리고','and'],['여러 입력 또는','or'],['처음 참인 번호','first'],['우선순위: 조건0 값0 조건1 값1 ... 기본','priority']]),'MODE');this.count_=3;this.shape();finish(this,290,'그리고와 또는은 균형 이진 망, 처음 참인 번호는 고르기 망입니다. 없으면 -1입니다. 우선순위는 입력을 (조건, 값) 짝으로 읽고 마지막 하나가 기본값입니다(입력 수는 홀수, 고르기를 겹쳐 쓴 것과 같은 망).');},
+  B.Blocks.hw_many={init(){this.setInputsInline(true);this.appendDummyInput().appendField(pick([['여러 입력 그리고','and'],['여러 입력 또는','or'],['처음 참인 번호','first'],['우선순위: 조건0 값0 조건1 값1 ... 기본','priority']],{and:'모두',or:'하나라도',first:'처음 참 번호',priority:'우선순위'},mode=>{this.relabel_(mode);return mode;}),'MODE');this.count_=3;this.shape();outline(this,true);finish(this,290,'그리고와 또는은 균형 이진 망, 처음 참인 번호는 고르기 망입니다. 없으면 -1입니다. 우선순위는 입력을 (조건, 값) 짝으로 읽고 마지막 하나가 기본값입니다(입력 수는 홀수, 고르기를 겹쳐 쓴 것과 같은 망).');},
+    // 그리고·또는은 0/1 육각형, 번호·우선순위는 값을 돌려주는 둥근 모양. 칸 사이 글자도 연산에 맞춘다.
+    slotText_(i,mode=this.getFieldValue('MODE')){
+      if(mode==='and'||mode==='or')return i?(mode==='and'?'그리고':'또는'):'';
+      if(mode==='priority')return i%2?'이면':i===0?'':i===this.count_-1?'아니면':'아니고';
+      return i?',':'';
+    },
+    relabel_(mode){
+      outline(this,mode==='and'||mode==='or');
+      for(const input of this.inputList){const m=/^V(\d+)$/.exec(input.name);if(m&&input.fieldRow[0])input.fieldRow[0].setValue(this.slotText_(+m[1],mode));}
+    },
     shape:B.Blocks.hw_call.shape,saveExtraState:B.Blocks.hw_call.saveExtraState,loadExtraState:B.Blocks.hw_call.loadExtraState,customContextMenu:B.Blocks.hw_call.customContextMenu};
-  B.Blocks.hw_fold={init(){this.appendDummyInput().appendField('번호 목록').appendField(text('i'),'VAR').appendField('를').appendField(text('0'),'A').appendField('부터').appendField(text('6'),'B').appendField('까지');this.appendDummyInput().appendField(new B.FieldDropdown([['모두 참','and'],['하나라도 참','or'],['처음 참인 번호','first']]),'MODE');value(this,'VALUE','각 조건');finish(this,290,'번호마다 조건을 펼쳐 균형 논리 망 또는 고르기 망으로 만듭니다. 빈 범위의 처음 참은 -1입니다.');}};
+  // 한 줄 "번호 [i] [0] ~ [6] 모두 참▾ < 각 조건 >". 0/1을 내면 육각형, 번호를 내면 둥근 모양.
+  B.Blocks.hw_fold={init(){this.setInputsInline(true);this.appendDummyInput().appendField('번호').appendField(text('i'),'VAR').appendField(soft('=')).appendField(text('0'),'A').appendField(soft('~')).appendField(text('6'),'B');this.appendDummyInput().appendField(new B.FieldDropdown([['모두 참','and'],['하나라도 참','or'],['처음 참인 번호','first']],mode=>{outline(this,mode!=='first');return mode;}),'MODE');slot(this,'VALUE','각 조건','각');outline(this,true);finish(this,290,'번호마다 조건을 펼쳐 균형 논리 망 또는 고르기 망으로 만듭니다. 빈 범위의 처음 참은 -1입니다.');}};
   function resizeMenu(b,options){for(const d of [1,-1])options.push({text:d>0?'입력 추가':'입력 지우기',enabled:d>0?b.count_<100:b.count_>0,callback(){const children=b.inputList.filter(i=>i.connection).map(i=>[i.name,i.connection.targetBlock()]);b.count_+=d;b.shape();for(const [n,c]of children)if(c&&b.getInput(n))b.getInput(n).connection.connect(c.outputConnection);}});}
 
-  B.Blocks.hw_port={init(){this.appendDummyInput().appendField('포트 규격').appendField(text('{"kind":"bool"}'),'SPEC');this.appendDummyInput().appendField('직접 넣은 변환').appendField(new B.FieldCheckbox('FALSE'),'MANUAL');value(this,'VALUE','값');finish(this,190,'규격이 다르면 증명 가능한 정확 변환만 자동으로 넣습니다.');}};
-  B.Blocks.hw_vector={init(){this.appendDummyInput().appendField('값 묶음');this.count_=4;this.shape();finish(this,190,'여러 선을 하나의 포트 묶음으로 전달합니다.');},shape:B.Blocks.hw_call.shape,saveExtraState:B.Blocks.hw_call.saveExtraState,loadExtraState:B.Blocks.hw_call.loadExtraState,customContextMenu:B.Blocks.hw_call.customContextMenu};
-  B.Blocks.hw_lane={init(){this.appendDummyInput().appendField('묶음의 칸').appendField(num(0),'INDEX');value(this,'VALUE','묶음');finish(this,190,'포트 묶음에서 0부터 시작하는 칸을 읽습니다.');}};
+  B.Blocks.hw_port={init(){this.setInputsInline(true);this.appendDummyInput().appendField('포트').appendField(text('{"kind":"bool"}'),'SPEC').appendField(soft('직접 변환')).appendField(new B.FieldCheckbox('FALSE'),'MANUAL');slot(this,'VALUE','값','=');outline(this,false);finish(this,190,'규격이 다르면 증명 가능한 정확 변환만 자동으로 넣습니다.');}};
+  B.Blocks.hw_vector={init(){this.setInputsInline(true);this.appendDummyInput().appendField('값 묶음');this.count_=4;this.shape();outline(this,false);finish(this,190,'여러 선을 하나의 포트 묶음으로 전달합니다.');},slotText_:i=>String(i),shape:B.Blocks.hw_call.shape,saveExtraState:B.Blocks.hw_call.saveExtraState,loadExtraState:B.Blocks.hw_call.loadExtraState,customContextMenu:B.Blocks.hw_call.customContextMenu};
+  B.Blocks.hw_lane={init(){this.setInputsInline(true);this.appendDummyInput().appendField('묶음의 칸').appendField(num(0),'INDEX');slot(this,'VALUE','묶음','←');outline(this,false);finish(this,190,'포트 묶음에서 0부터 시작하는 칸을 읽습니다.');}};
   // 편집기 저장 형식에서 매크로를 펼친다. 가상 블록 객체 공유가 wire 공유를 보존한다.
   // opts.sourceMap 을 넣으면 각 가상 블록에 원래 블록판 위치(sourcePath)를 적고 펼친 목록 전체(sourceNodes)를 함께 돌려준다.
   function expand(state,opts={}) {

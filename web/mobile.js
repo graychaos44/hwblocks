@@ -143,7 +143,19 @@
     });
   }
   const fieldNames={NAME:'이름',VALUE:'값',MODE:'연산',DIM:'번호 개수',I:'첫 번호',J:'둘째 번호',
-    MIN:'최소',MAX:'최대',INITIAL:'처음값',GRID:'격자 걸음',INTEGER:'정수',INDEX:'번호',N:'칸 개수',BIAS:'편향'};
+    MIN:'최소',MAX:'최대',INITIAL:'처음값',GRID:'격자 걸음 (선택)',INTEGER:'정수',INDEX:'번호',N:'칸 개수',BIAS:'편향',
+    EPSILON:'허용 폭 e (선택, 비우면 정확)',SCALE:'곱할 수',DIVISOR:'나눌 수',LOW:'아래',HIGH:'위',GATE_BIAS:'문 편향',
+    VAR:'번호 이름',A:'시작',B:'끝',ROWS:'행',COLS:'열',PARAMS:'매개 (쉼표로)',SPEC:'포트 규격',MANUAL:'직접 넣은 변환',EXPR:'컴파일 정수 식'};
+  // 블록 위 글자는 짧은 기호라서, 편집 창에서는 원래 설명을 보인다.
+  function fieldLabel(name,hint) {
+    const term=/^(G?)W(\d+)$/.exec(name);
+    if(term) return (term[1]?'문항 ':'항 ')+(Number(term[2])+1)+' 계수';
+    return fieldNames[name] || hint || name;
+  }
+  function socketTitle(input) {
+    const prompt=(input.hwLabel_ || input.fieldRow.map(f=>f.getText()).join(' ')).replace(/\s*\(.*$/,'');
+    return (!prompt||prompt==='=')?'값':prompt;
+  }
   function inspect(block) {
     if (block.isDisposed()) return;
     const {label,name,kind}=describe(block);
@@ -157,7 +169,7 @@
         if(!field.name) {hint=field.getText();continue;}
         if(!field.isCurrentlyEditable() || !(field instanceof Blockly.FieldTextInput || field instanceof Blockly.FieldNumber ||
           field instanceof Blockly.FieldDropdown || field instanceof Blockly.FieldCheckbox)) continue;
-        const wrap=el('label','row-field',fieldNames[field.name] || hint || field.name);
+        const wrap=el('label','row-field',fieldLabel(field.name,hint));
         const check=field instanceof Blockly.FieldCheckbox;
         const control=el(field instanceof Blockly.FieldDropdown?'select':'input');
         if(control.localName==='select') {
@@ -197,8 +209,7 @@
     if(sockets.length)content.append(el('h3','','연결'));
     for (const input of sockets) {
       const target=input.connection.targetBlock();
-      const prompt=input.fieldRow.map(f=>f.getText()).join(' ').replace(/\s*\(.*$/,'');
-      const title=(!prompt||prompt==='=')?'값':prompt;
+      const title=socketTitle(input);
       if(target) {
         const d=describe(target);
         content.append(choice(d.name,title+' · '+d.label,()=>follow(()=>inspect(target)),d.kind,d.kind));
@@ -309,6 +320,33 @@
   }
 
   $('mobile-toolbox-btn').onclick=()=>picker();
+  // Small samples drawn like the real blocks: oval values, hexagonal 0/1,
+  // notched stack, C-shaped loop and flat end blocks. "()" is a round empty
+  // slot, "<>" a hexagonal one, "[x]" a field and "{x}" a dropdown.
+  const minis={
+    input:['round','입력','[입력]','[0]','~','[1]'], number:['round','[0]'],
+    output:['end','출력','[결과]','=','()'], direction:['round','방향','[방향]','[4]','칸'],
+    arithmetic:['round','()','{+}','()'], integer:['round','정수 식','[i]'], table:['round','목록에서','()','번째'],
+    decision:['hex','()','{>}','()'], many:['hex','{모두}','<>','그리고','<>'],
+    memory:['round','기억','[기억]','다음','()'], let:['stack','이름','[값]','=','()'], get:['round','꺼내기','[값]'],
+    loop:['c','반복','[i]','[0]','~','[3]'], fold:['hex','번호','[i]','{모두 참}','<>'],
+    vector:['round','값 묶음','()','()','()'], lane:['round','묶음의 칸','[0]','()'],
+    group:['stack','입력 묶음','[판]','[6]','[7]'], cell:['round','묶음','[판]','[r]','[c]'],
+    function:['end','내 블록','[계산]','=','()'], arg:['round','매개','[a]'],
+    call:['round','부르기','[계산]','()','()'], port:['round','포트','[bool]','=','()']
+  };
+  function mini(key) {
+    const [shape,...parts]=minis[key]||['round',names[key]||key];
+    const block=el('span','mini');
+    block.dataset.shape=shape; block.setAttribute('aria-hidden','true');
+    for(const part of parts) {
+      if(part==='()'||part==='<>') block.append(el('span',part==='<>'?'slot hex':'slot'));
+      else if(/^\[.*\]$/.test(part)) block.append(el('span','field',part.slice(1,-1)));
+      else if(/^\{.*\}$/.test(part)) block.append(el('span','menu',part.slice(1,-1)));
+      else block.append(el('span','word',part));
+    }
+    return block;
+  }
   function picker(socket) {
     const finder=el('div','finder'), search=el('input'), items=el('div');
     search.type='search';search.placeholder='블록 또는 라이브러리 검색';
@@ -319,7 +357,8 @@
       : !stacks.includes(type) && !['hw_output','hw_function'].includes(type));
     const pane=el('div','chooser'), nav=el('div','picker-rail');
     const frequent=['input','number','arithmetic','decision','memory','output'];
-    const examples={number:'0',input:'0 ~ 1',output:'결과',arithmetic:'더하기',decision:'크다 >',memory:'처음값 0'};
+    const examples={number:'0',input:'0 ~ 1',output:'결과',arithmetic:'더하기',decision:'크다 >',memory:'처음값 0',
+      many:'그리고 또는',fold:'모두 참',table:'후보 고르기',loop:'i 0 ~ 3',let:'이름 정의',get:'이름 꺼내기'};
     const blocks=categories.flatMap(([group,color,types])=>types.filter(t=>allowed('hw_'+t)).map(key=>({
       key,group,title:names[key],color:app.palette[key]||color
     })));
@@ -348,8 +387,8 @@
           const b=button('choice',()=>addBlock({type:'hw_'+key},socket));
           b.dataset.kind=kinds[key]||'variable'; b.dataset.block=key;
           b.style.setProperty('--color',color);
-          b.append(icon(key==='decision'?'decide':b.dataset.kind),el('strong','',title));
-          if(examples[key])b.append(el('span','sample',examples[key]));
+          b.setAttribute('aria-label',title+' 블록 추가'+(examples[key]?' · '+examples[key]:''));
+          b.append(mini(key),el('strong','',title));
           grid.append(b);
         }
         items.append(grid);

@@ -11,9 +11,11 @@ function prepare(blockly, out = path.join(root, 'out/offline')) {
   const url = source.match(/https:\/\/unpkg\.com\/blockly@([\d.]+)\//);
   if (!url || pkg.name !== 'blockly' || pkg.version !== url[1])
     throw Error('편집기와 같은 Blockly 배포본이 필요합니다. 필요한 판 ' + url?.[1]);
+  // Offline assets are local files. Keep cache keys only on the hosted page.
   const html = source.replaceAll(url[0], 'blockly/')
+    .replace(/(<(?:script src|link rel="stylesheet" href)="[^"?]+)\?v=[^"]*"/g, '$1"')
     .replace('인터넷 연결과 CDN 접근을 확인하고', '로컬 Blockly 파일을 확인하고');
-  const assets = [...html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g)].map(m => m[1].split('?')[0]);
+  const assets = [...html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g)].map(m => m[1]);
   const files = assets.map(name => [path.join(name.startsWith('blockly/') ? blockly : web,
     name.replace(/^blockly\//, '')), path.join(out, name)]);
   for (const [src] of files) {

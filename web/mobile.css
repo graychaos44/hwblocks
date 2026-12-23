@@ -166,14 +166,40 @@ main {display:flex;flex:1;min-height:0}
 .options details {padding:0 10px}
 .options summary {font-size:13px;line-height:1.4;padding:13px 0;cursor:pointer}
 .options .end {display:none}
-.quick-blocks {display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.quick-blocks {display:flex;flex-direction:column;align-items:stretch;gap:6px}
+/* Each choice is a miniature of the real block plus its name, so the outline
+   (oval value, hexagonal 0/1, notched stack, C loop, flat end) reads at a glance. */
 #m-sheet .quick-blocks button.choice {
-  background:var(--color);color:white;border:0;border-radius:25px;padding:9px 15px;
-  gap:9px;width:auto;max-width:100%;min-height:48px;box-shadow:inset 0 -2px #0e153329;
+  background:none;color:var(--text);border:0;border-radius:12px;padding:6px 8px 6px 4px;
+  gap:10px;width:100%;min-height:48px;box-shadow:none;justify-content:space-between;
 }
-#m-sheet .quick-blocks button.choice:hover {filter:brightness(1.12)}
-#m-sheet .quick-blocks :is([data-block=output],[data-block=loop],[data-block=let],[data-block=function],[data-block=group]).choice {border-radius:10px}
-.quick-blocks .sample {font-size:13px;color:#203252;background:white;padding:4px 10px;border-radius:20px}
+#m-sheet .quick-blocks button.choice + button.choice {border-top:0;border-radius:12px}
+#m-sheet .quick-blocks button.choice:not(:disabled):hover {background:#eaf0fa}
+#m-sheet .quick-blocks button.choice strong {flex:none;font-size:12.5px;font-weight:650;color:var(--muted);line-height:1.3;text-align:right}
+.mini {
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;
+  min-height:32px;padding:5px 12px;color:#fff;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;
+}
+.mini::before {content:'';position:absolute;inset:0;z-index:-1;background:var(--color);border-radius:999px;box-shadow:inset 0 -2px #0b14302e}
+.mini .word {flex:none}
+.mini .field {flex:none;background:#fff;color:#1c2a45;border-radius:5px;padding:2px 6px;font-weight:650;min-width:12px;text-align:center}
+.mini .menu {flex:none;border:1px solid #ffffff8c;border-radius:6px;padding:2px 5px;background:#ffffff1f}
+.mini .menu:after {content:'▾';margin-left:3px;font-size:9px}
+.mini .slot {flex:none;width:26px;height:18px;background:#fff;border-radius:9px;box-shadow:inset 0 0 0 1.5px #0b143038}
+.mini .slot.hex {width:28px;border-radius:0;clip-path:polygon(0 50%,7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%)}
+.mini[data-shape=hex] {padding-inline:16px}
+.mini[data-shape=hex]::before {border-radius:0;clip-path:polygon(0 50%,13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%)}
+.mini[data-shape=end]::before {border-radius:6px;box-shadow:inset -5px 0 #0b143042,inset 0 -2px #0b14302e}
+.mini[data-shape=end] {padding-right:15px}
+/* Notch on top, tab below: it stacks between statements. */
+.mini[data-shape=stack] {padding:9px 12px 10px;min-height:40px}
+.mini[data-shape=stack]::before {border-radius:0;clip-path:polygon(0 0,10px 0,14px 4px,26px 4px,30px 0,100% 0,100% calc(100% - 5px),30px calc(100% - 5px),26px calc(100% - 1px),14px calc(100% - 1px),10px calc(100% - 5px),0 calc(100% - 5px))}
+/* C-shaped loop: the inner mouth takes the stack notch, the outer edges stack too. */
+.mini[data-shape=c] {align-items:flex-start;min-height:62px;min-width:136px;padding:9px 12px 0}
+.mini[data-shape=c]::before {border-radius:0;clip-path:polygon(0 0,10px 0,14px 4px,26px 4px,30px 0,100% 0,100% 32px,42px 32px,38px 36px,26px 36px,22px 32px,12px 32px,12px 45px,100% 45px,100% 57px,30px 57px,26px 61px,14px 61px,10px 57px,0 57px)}
+@media (max-height:510px) {
+  #m-sheet .quick-blocks button.choice {width:auto}
+}
 #result-bar {position:relative;justify-content:center;margin:10px auto 4px;min-height:46px;width:min(100%,700px)}
 #result-title {font-size:18px;outline:0}
 #back {position:absolute;left:6px;padding:0 9px;color:var(--accent)}
@@ -218,6 +244,11 @@ main {display:flex;flex:1;min-height:0}
 #editor .blocklySelected>.blocklyPath {stroke:#233b85!important;stroke-width:2.5px!important}
 #editor .blocklyEditableText>rect {rx:6px}
 #editor .blocklyText {letter-spacing:0}
+/* Empty value sockets: bright with a soft rim so the drop target is obvious
+   (zelos fills them with the darker tertiary colour by default). */
+#editor .blocklyOutlinePath {fill:#fff;fill-opacity:.96;stroke:#0b1430;stroke-opacity:.24;stroke-width:1px}
+#editor .blocklyDisabled > .blocklyOutlinePath {fill:#eef1f6}
+#editor .blocklyText.hwDim {fill-opacity:.72}
 #editor .blocklySelected {filter:drop-shadow(0 2px 3px #2547862b)}
 #editor button:disabled {pointer-events:none}
 @media(max-height:510px) {
@@ -254,9 +285,24 @@ main {display:flex;flex:1;min-height:0}
 @media (max-width:360px) {
   .picker-rail {width:72px}
   .options {padding:12px 9px}
-  #m-sheet .quick-blocks button.choice {padding:8px 12px;gap:6px}
+  #m-sheet .quick-blocks button.choice {padding:6px 2px;gap:5px}
 }
 @media (max-height:510px) {
   .chooser {height:60dvh}
   .quick-blocks {flex-flow:row wrap;gap:10px}
+}
+/* An unpositioned flyout scrollbar otherwise intercepts the first few blocks. */
+#editor .blocklyFlyoutScrollbar:not([style*="transform"]) {pointer-events:none}
+
+/* Keep both the outline and its label visible on narrow phones. */
+.options {container-type:inline-size}
+@container (max-width:252px) {
+  #m-sheet .quick-blocks button.choice {gap:5px;padding-inline:2px}
+  #m-sheet .quick-blocks button.choice strong {font-size:12px}
+  .mini {font-size:12px;gap:3px;padding-inline:9px}
+  .mini .field,.mini .menu {padding-inline:4px}
+  .mini .slot {width:21px}
+  .mini .slot.hex {width:23px}
+  .mini[data-shape=hex] {padding-inline:13px}
+  .mini[data-shape=c] {min-width:125px}
 }

@@ -12,6 +12,9 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const record=(name,ok,detail='')=>{rows.push({name,ok,detail});console.log((ok===null?'미실행 ':ok?'통과 ':'실패 ')+name+(detail?' '+detail:''));};
 function send(method,params={}) {return new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error('CDP 시간 초과: '+method));},30000);pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v);},reject});ws.send(JSON.stringify({id,method,params}));});}
 async function evaluate(expression) {const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text+' '+JSON.stringify(r.exceptionDetails.exception));return r.result.value;}
+async function afterPaint(){
+  await evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))');
+}
 async function click(selector){const p=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView();const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...p});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...p});}
 async function until(expression,timeout=30000){const start=Date.now();while(Date.now()-start<timeout){if(await evaluate(expression))return;await pause(100);}throw Error('화면 준비 시간 초과: '+await evaluate('document.getElementById("status")?.textContent'));}
 function bits(r){return Object.fromEntries(['cells','nextCells','outputs'].map(g=>[g,Object.fromEntries(Object.entries(r[g]).map(([k,v])=>[k,HWCore.hex(v)]))]));}
@@ -42,6 +45,19 @@ try{
  await click('[data-first="hw_input"]');
  assert.equal(await evaluate('HWApp.workspace.getFlyout().isVisible()'),true);
  record('분류 이동과 접기, 빈 작업판 유지',true);
+ // Measure the actual sockets in the palette, independent of zoom or language.
+ const shapes=await evaluate(`(()=>{
+   const w=HWApp.workspace, all=w.getFlyout().getWorkspace().getTopBlocks(false);
+   const pair=type=>{
+     const b=all.find(t=>t.type===type);
+     const a=b.getInput('A').connection, z=b.getInput('B').connection;
+     return {inLine:a.x<z.x && Math.abs(a.y-z.y)<1,hexagon:b.getOutputShape()===w.getRenderer().getConstants().SHAPES.HEXAGONAL};
+   };
+   const loop=all.find(t=>t.type==='hw_loop');
+   return [pair('hw_arithmetic'),pair('hw_decision'),Boolean(loop.getInput('DO').connection && loop.previousConnection && loop.nextConnection)];
+ })()`);
+ assert.deepEqual(shapes,[{inLine:true,hexagon:false},{inLine:true,hexagon:true},true]);
+ record('계산과 비교의 가로 입력, 비교 육각형과 반복 연결',true);
  const source=await evaluate("(function(){const b=HWApp.workspace.getFlyout().getWorkspace().getTopBlocks(false).find(b=>b.type==='hw_output');const r=b.getSvgRoot().getBoundingClientRect();return {x:r.x+14,y:r.y+16}})()");
  await dragBlock({...source,endX:700,endY:300});
  await until('HWApp.workspace.getAllBlocks(false).length===1 && !HWApp.compilePending && !document.getElementById("compile").disabled');
@@ -54,11 +70,31 @@ try{
  await click('#m-undo');
  await until('HWApp.workspace.getAllBlocks(false).length===0 && !document.getElementById("m-redo").disabled');
  await click('#m-redo');
- await until('HWApp.workspace.getAllBlocks(false).length===1');
+ await until('HWApp.workspace.getAllBlocks(false).length===1 && !HWApp.compilePending && document.getElementById("tick").disabled');
  await evaluate('HWApp.blank()');
  record('첫 블록 드래그 위치, 연결 안내, 마지막 블록 취소와 복원',true);
+ // Round-trip existing workspaces, including fields hidden in the compact layout.
+ await evaluate(`(()=>{
+   const n=VALUE=>({type:'hw_number',fields:{VALUE}});
+   const sum={type:'hw_arithmetic',fields:{MODE:'add'},extraState:{mode:'add'},inputs:{A:{block:n(7)},B:{block:n(5)}}};
+   const cond={type:'hw_decision',fields:{MODE:'>',EPSILON:'0.125'},extraState:{mode:'>'},inputs:{A:{block:sum},B:{block:n(10)}}};
+   const output={type:'hw_output',fields:{NAME:'검사'},inputs:{VALUE:{block:cond}}};
+   HWApp.load({blocks:{languageVersion:0,blocks:[output]}});
+   HWApp.load(Blockly.serialization.workspaces.save(HWApp.workspace));
+ })()`);
+ await afterPaint();
+ await until('!HWApp.compilePending && !document.getElementById("run").disabled && !document.getElementById("tick").disabled');
+ await click('#run');
+ await until('HWApp.position===1 && !!HWApp.lastResult',3000);
+ assert.equal(await evaluate('HWApp.lastResult.outputs["검사"]'),1);
+ assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).find(b=>b.type==="hw_decision").getFieldValue("EPSILON")'),'0.125');
+ await click('#back');
+ await evaluate('HWApp.blank()');
+ record('기존 중첩 수식과 비교 허용 폭 저장 및 재실행',true);
  async function example(name){
+   await afterPaint();
    await click('#m-project');
+   await afterPaint();
    await click('[data-load="'+name+'"]');
    await until('HWApp.workspace.getTopBlocks(false).length>0 && !document.getElementById("compile").disabled');
  }
@@ -113,7 +149,9 @@ try{
  await send('Emulation.setTouchEmulationEnabled',{enabled:true});
  const viewport=async(width,height)=>{
    await send('Emulation.setDeviceMetricsOverride',{width,height,mobile:true,deviceScaleFactor:1});
-   await until('innerWidth==='+width);
+   // Viewport metrics change before matchMedia retires the desktop flyout.
+   await until('innerWidth==='+width+' && innerHeight==='+height+' && document.getElementById("categories").hidden');
+   await afterPaint();
  };
  async function tap(selector) {
    const point=await evaluate(`(()=>{
@@ -131,6 +169,7 @@ try{
    if(await evaluate('!document.querySelector("#m-board").hidden'))await tap('#m-board');
    await tap('#mobile-toolbox-btn');
    await until('document.querySelector("#m-sheet[open] input[type=search]") !== null');
+   assert.equal(await evaluate('document.querySelectorAll(".quick-blocks .mini").length===6 && [...document.querySelectorAll(".quick-blocks .mini")].every(e=>e.scrollWidth<=e.clientWidth+1)'),true);
    await tap('#m-close');
    await tap('#m-list');
    await tap('[data-tab="1"]');
