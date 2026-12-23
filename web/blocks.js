@@ -4,6 +4,12 @@
   const B = root.Blockly;
   function value(block, name, label) { block.appendValueInput(name).setCheck('Number').appendField(label); }
   function num(x = 0) { return new B.FieldNumber(x); }
+  // Keep the f32 sentinel exact in the editor and in saved JSON.
+  function bound(value) {
+    const field=num(value), display=field.getDisplayText_.bind(field);
+    field.getDisplayText_=()=>field.getValue()===value ? (value<0?'−':'')+'3.4e38' : display();
+    return field;
+  }
   function text(x) { return new B.FieldTextInput(x); }
   function finish(block, color, tip) { block.setOutput(true, 'Number'); block.setColour(color); block.setTooltip('망에서: ' + tip); }
   B.Blocks.hw_input = {init() {
@@ -108,10 +114,10 @@
   };
   B.Blocks.hw_memory = {init() {
     this.appendDummyInput().appendField('기억 칸').appendField(text('기억'), 'NAME').appendField('처음값').appendField(num(0), 'INITIAL');
-    this.appendDummyInput().appendField('최소').appendField(num(-3.4028234663852886e38), 'MIN').appendField('최대').appendField(num(3.4028234663852886e38), 'MAX');
+    this.appendDummyInput().appendField('최소').appendField(bound(-3.4028234663852886e38), 'MIN').appendField('최대').appendField(bound(3.4028234663852886e38), 'MAX');
     this.appendDummyInput().appendField('정수').appendField(new B.FieldCheckbox('FALSE'), 'INTEGER');
     this.appendDummyInput().appendField('격자 걸음 선택').appendField(text(''), 'GRID');
-    value(this, 'NEXT', '다음 틱에 (읽기만 할 때는 비움)'); value(this, 'WHEN', '이 조건이 참일 때만 (선택. 같은 이름을 여러 줄 쓸 때 먼저 쓴 줄이 우선, 하나도 안 맞으면 값 유지)'); finish(this, 35, '기억 원천과 다음값 선이 됩니다. 이름마다 다음값은 한 곳에서 연결합니다. 조건을 단 줄은 같은 이름으로 여러 줄 쓸 수 있습니다.');
+    value(this, 'NEXT', '다음 값'); value(this, 'WHEN', '조건 (선택)'); finish(this, 35, '읽기만 할 때는 다음 값을 비웁니다. 같은 이름의 조건이 여럿이면 먼저 맞는 줄을 쓰고, 모두 맞지 않으면 값을 유지합니다.');
   }};
   B.Blocks.hw_output = {init() {
     this.appendDummyInput().appendField('출력').appendField(text('결과'), 'NAME'); value(this, 'VALUE', '값');
@@ -128,8 +134,8 @@
   }
   function address(b) {
     b.appendDummyInput().appendField('이름').appendField(text('값'),'NAME')
-      .appendField('번호 개수').appendField(new B.FieldDropdown([['없음','0'],['하나','1'],['둘','2']]),'DIM')
-      .appendField('번호').appendField(text('0'),'I').appendField('번호 둘').appendField(text('0'),'J');
+      .appendField('번호 개수').appendField(new B.FieldDropdown([['없음','0'],['하나','1'],['둘','2']]),'DIM');
+    b.appendDummyInput().appendField('첫 번호').appendField(text('0'),'I').appendField('둘째 번호').appendField(text('0'),'J');
   }
   B.Blocks.hw_let={init(){address(this);value(this,'VALUE','=');statement(this,'식을 한 번 만들고 이름으로 같은 부품을 나눠 씁니다.');}};
   B.Blocks.hw_get={init(){address(this);this.appendDummyInput().appendField('꺼내기');finish(this,65,'이름에 붙인 같은 부품 wire를 읽습니다. 복사하지 않습니다.');}};
@@ -158,7 +164,7 @@
     customContextMenu(options){resizeMenu(this,options);}};
   B.Blocks.hw_many={init(){this.appendDummyInput().appendField(new B.FieldDropdown([['여러 입력 그리고','and'],['여러 입력 또는','or'],['처음 참인 번호','first'],['우선순위: 조건0 값0 조건1 값1 ... 기본','priority']]),'MODE');this.count_=3;this.shape();finish(this,290,'그리고와 또는은 균형 이진 망, 처음 참인 번호는 고르기 망입니다. 없으면 -1입니다. 우선순위는 입력을 (조건, 값) 짝으로 읽고 마지막 하나가 기본값입니다(입력 수는 홀수, 고르기를 겹쳐 쓴 것과 같은 망).');},
     shape:B.Blocks.hw_call.shape,saveExtraState:B.Blocks.hw_call.saveExtraState,loadExtraState:B.Blocks.hw_call.loadExtraState,customContextMenu:B.Blocks.hw_call.customContextMenu};
-  B.Blocks.hw_fold={init(){this.appendDummyInput().appendField('번호 목록').appendField(text('i'),'VAR').appendField('를').appendField(text('0'),'A').appendField('부터').appendField(text('6'),'B').appendField('까지').appendField(new B.FieldDropdown([['모두 참','and'],['하나라도 참','or'],['처음 참인 번호','first']]),'MODE');value(this,'VALUE','각 조건');finish(this,290,'번호마다 조건을 펼쳐 균형 논리 망 또는 고르기 망으로 만듭니다. 빈 범위의 처음 참은 -1입니다.');}};
+  B.Blocks.hw_fold={init(){this.appendDummyInput().appendField('번호 목록').appendField(text('i'),'VAR').appendField('를').appendField(text('0'),'A').appendField('부터').appendField(text('6'),'B').appendField('까지');this.appendDummyInput().appendField(new B.FieldDropdown([['모두 참','and'],['하나라도 참','or'],['처음 참인 번호','first']]),'MODE');value(this,'VALUE','각 조건');finish(this,290,'번호마다 조건을 펼쳐 균형 논리 망 또는 고르기 망으로 만듭니다. 빈 범위의 처음 참은 -1입니다.');}};
   function resizeMenu(b,options){for(const d of [1,-1])options.push({text:d>0?'입력 추가':'입력 지우기',enabled:d>0?b.count_<100:b.count_>0,callback(){const children=b.inputList.filter(i=>i.connection).map(i=>[i.name,i.connection.targetBlock()]);b.count_+=d;b.shape();for(const [n,c]of children)if(c&&b.getInput(n))b.getInput(n).connection.connect(c.outputConnection);}});}
 
   B.Blocks.hw_port={init(){this.appendDummyInput().appendField('포트 규격').appendField(text('{"kind":"bool"}'),'SPEC');this.appendDummyInput().appendField('직접 넣은 변환').appendField(new B.FieldCheckbox('FALSE'),'MANUAL');value(this,'VALUE','값');finish(this,190,'규격이 다르면 증명 가능한 정확 변환만 자동으로 넣습니다.');}};

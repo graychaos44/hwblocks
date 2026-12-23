@@ -26,15 +26,55 @@ try{
  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);};
  await send('Runtime.enable');await send('Page.enable');await send('Page.navigate',{url:require('node:url').pathToFileURL(page).href});
  await until('!!globalThis.HWApp');record('크롬에서 편집기 시작',true);
+ assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).length===0 && !HWApp.program && document.querySelectorAll(".result:not([hidden])").length===0 && document.getElementById("run").disabled'),true);
+ record('첫 화면은 예제 없이 빈 작업공간',true);
+ async function dragBlock({x,y,endX,endY}){
+   await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x,y});
+   for(let i=1;i<=16;i++)await send('Input.dispatchMouseEvent',{
+     type:'mouseMoved',button:'left',buttons:1,x:x+(endX-x)*i/16,y:y+(endY-y)*i/16
+   });
+   await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',x:endX,y:endY});
+ }
+ await click('[data-first="hw_memory"]');
+ assert.equal(await evaluate('HWApp.workspace.getFlyout().getWorkspace().getMetrics().viewTop>0 && HWApp.workspace.getAllBlocks(false).length===0'),true);
+ await click('#categories .collapse');
+ assert.equal(await evaluate('HWApp.workspace.getFlyout().isVisible()'),false);
+ await click('[data-first="hw_input"]');
+ assert.equal(await evaluate('HWApp.workspace.getFlyout().isVisible()'),true);
+ record('분류 이동과 접기, 빈 작업판 유지',true);
+ const source=await evaluate("(function(){const b=HWApp.workspace.getFlyout().getWorkspace().getTopBlocks(false).find(b=>b.type==='hw_output');const r=b.getSvgRoot().getBoundingClientRect();return {x:r.x+14,y:r.y+16}})()");
+ await dragBlock({...source,endX:700,endY:300});
+ await until('HWApp.workspace.getAllBlocks(false).length===1 && !HWApp.compilePending && !document.getElementById("compile").disabled');
+ await pause(200);
+ const drop=await evaluate('HWApp.workspace.getTopBlocks(false)[0].getSvgRoot().getBoundingClientRect().x');
+ assert.ok(Math.abs(drop-686)<25,'첫 블록 위치 '+drop);
+ assert.equal(await evaluate('document.getElementById("status").hidden'),true);
+ await click('#compile');
+ assert.equal(await evaluate('!document.getElementById("status").hidden && document.querySelectorAll(".result:not([hidden])").length===0'),true);
+ await click('#m-undo');
+ await until('HWApp.workspace.getAllBlocks(false).length===0 && !document.getElementById("m-redo").disabled');
+ await click('#m-redo');
+ await until('HWApp.workspace.getAllBlocks(false).length===1');
+ await evaluate('HWApp.blank()');
+ record('첫 블록 드래그 위치, 연결 안내, 마지막 블록 취소와 복원',true);
+ async function example(name){
+   await click('#m-project');
+   await click('[data-load="'+name+'"]');
+   await until('HWApp.workspace.getTopBlocks(false).length>0 && !document.getElementById("compile").disabled');
+ }
  for(const name of ['toggle','counter','table','duel','duel_approx','connect4']){
-   await click('[data-example="'+name+'"]');
+   await example(name);
+   assert.equal(await evaluate('document.querySelectorAll(".result:not([hidden])").length'),0);
+   await click('#compile');
+   assert.equal(await evaluate('!document.getElementById("compiled").hidden && document.getElementById("executed").hidden && HWApp.position===0'),true);
+   record(name+' 컴파일 결과만 보기',true);
    const data=name==='connect4'?require('./block_state.js').compileState(JSON.parse(fs.readFileSync(path.join(root,'examples/connect4_blocks.json'),'utf8')),JSON.parse(fs.readFileSync(path.join(root,'examples/connect4.json'),'utf8')).inputs):JSON.parse(fs.readFileSync(path.join(root,'examples',name+'.json'),'utf8')),expected=run(data);
    assert.deepEqual(await evaluate('HWCore.statistics(HWApp.program)'),expected.statistics);record(name+' 예제 버튼과 망 통계',true);if(name==='connect4'){assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).length'),require('./count_blocks.js')(JSON.parse(fs.readFileSync(path.join(root,'examples/connect4_blocks.json')))));assert.equal(await evaluate('JSON.stringify(HWCore.statistics(HWCore.compile(HWBlocks.toCircuit(HWApp.workspace)))) === JSON.stringify(HWCore.statistics(HWApp.program))'),true);record('사목 블록판 열기 -> 망 통계가 node 결과와 같음',true);}
-   await click('#tick');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[0].bits);record(name+' 한 틱 비트',true);
+   await click('#run');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[0].bits);record(name+' 한 틱 비트',true);
    await evaluate('document.getElementById("n").value=9');await click('#ticks');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[9].bits);record(name+' N틱 비트',true);
    await click('#reset');assert.equal(await evaluate('HWApp.position'),0);await click('#tick');assert.deepEqual(await evaluate('('+bits.toString()+')(HWApp.lastResult)'),expected.ticks[0].bits);record(name+' 처음으로 후 재실행 비트',true);
    await evaluate('globalThis.uiOriginal=JSON.stringify(HWApp.circuit);globalThis.uiSaved=null;globalThis.uiCreateURL ||= URL.createObjectURL.bind(URL);URL.createObjectURL=blob=>{globalThis.uiSaved=blob;return uiCreateURL(blob);}');
-   await click(name==='connect4'?'#save-blocks':'#save');const saved=await evaluate('uiSaved.text()');fs.writeFileSync(path.join(out,'ui.saved.json'),saved);
+   await click('#m-menu');await click(name==='connect4'?'[data-action="save-blocks"]':'[data-action="save"]');const saved=await evaluate('uiSaved.text()');fs.writeFileSync(path.join(out,'ui.saved.json'),saved);
    const doc=await send('DOM.getDocument');const upload=await send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#upload'});await send('DOM.setFileInputFiles',{nodeId:upload.nodeId,files:[path.join(out,'ui.saved.json')]});
    await until('document.getElementById("upload").value === ""');assert.equal(await evaluate('document.getElementById("tick").disabled'),false);if(name==='connect4')assert.deepEqual(await evaluate('HWCore.statistics(HWApp.program)'),expected.statistics);else assert.equal(await evaluate('JSON.stringify(HWApp.circuit)===uiOriginal'),true);record(name+' 저장 Blob과 파일 불러오기 왕복',true);
  }
@@ -50,9 +90,9 @@ try{
  await until('HWApp.workspace.getAllBlocks(false).length === 0 && HWApp.circuit.parts.length === 0 && !HWApp.compilePending && !document.getElementById("tick").disabled');
  await evaluate('globalThis.uiBeforeLibraryProgram=HWApp.program');
  const drag=await evaluate(`(()=>{const b=HWApp.workspace.getFlyout().getWorkspace().getTopBlocks(false)[0],r=b.getSvgRoot().getBoundingClientRect(),editor=document.getElementById('blockly').getBoundingClientRect();return {x:r.x+35,y:r.y+20,endX:editor.x+600,endY:editor.y+230};})()`);
- await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x:drag.x,y:drag.y});for(let i=1;i<=12;i++)await send('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,x:drag.x+(drag.endX-drag.x)*i/12,y:drag.y+(drag.endY-drag.y)*i/12});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',x:drag.endX,y:drag.endY});
+ await dragBlock(drag);
  await until('HWApp.workspace.getAllBlocks(false).some(b=>b.type==="hw_function") && HWApp.program !== uiBeforeLibraryProgram && !HWApp.compilePending && !document.getElementById("tick").disabled');assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).filter(b=>b.type==="hw_function").length'),1);assert.deepEqual(await evaluate('HWCore.statistics(HWApp.program)'),await evaluate('HWCore.statistics(HWCore.compile(HWBlocks.toCircuit(HWApp.workspace)))'));record('라이브러리에서 끌어다 놓기 -> 망 통계',true);
- await evaluate('document.getElementById("preset").value="board6x7"');await click('#apply-preset');await until('HWApp.program.cells.filter(c=>c.policy===1).length===42');assert.equal(await evaluate('document.querySelectorAll("#inputs input").length'),42);record('프리셋 고르기 -> 입력 칸 생성',true);
+ await evaluate('document.getElementById("preset").value="board6x7"');await evaluate('document.getElementById("apply-preset").click()');await until('HWApp.program.cells.filter(c=>c.policy===1).length===42');assert.equal(await evaluate('document.querySelectorAll("#inputs input").length'),42);record('프리셋 고르기 -> 입력 칸 생성',true);
  await evaluate(`(()=>{
  const w=HWApp.workspace;w.clear();
  const number=v=>{const b=w.newBlock('hw_number');b.setFieldValue(v,'VALUE');b.initSvg();b.render();return b;};
@@ -61,18 +101,19 @@ try{
  calc.getInput('A').connection.connect(number(-3).outputConnection);calc.getInput('B').connection.connect(number(2).outputConnection);out.getInput('VALUE').connection.connect(calc.outputConnection);
  globalThis.uiCalc=calc;
  })()`);
- await until('!document.getElementById("tick").disabled && HWApp.circuit?.outputs?.[0]?.name === "새 계산"');await click('#tick');assert.equal(await evaluate('HWApp.lastResult.outputs["새 계산"]'),2);record('코드로 만든 새 블록 연결과 망 실행',true);
+ await until('!document.getElementById("tick").disabled && HWApp.circuit?.outputs?.[0]?.name === "새 계산"');await click('#run');assert.equal(await evaluate('HWApp.lastResult.outputs["새 계산"]'),2);record('코드로 만든 새 블록 연결과 망 실행',true);
+ await click('#back');
  await evaluate('uiCalc.getInput("B").connection.disconnect()');await until('document.getElementById("tick").disabled && /비어/.test(document.getElementById("status").textContent)');assert.equal(await evaluate('uiCalc.getIcons().some(i=>i instanceof Blockly.icons.WarningIcon)'),true);record('빈 연결의 해당 블록 경고와 상태줄',true);
  await evaluate(`uiCalc.setFieldValue('divide','MODE');uiCalc.getInput('A').connection.connect((()=>{const b=HWApp.workspace.newBlock('hw_number');b.setFieldValue(8,'VALUE');b.initSvg();b.render();return b;})().outputConnection);uiCalc.setFieldValue(3,'DIVISOR')`);
  await until('document.getElementById("status").textContent.includes("거듭제곱")');assert.equal(await evaluate('uiCalc.getIcons().some(i=>i instanceof Blockly.icons.WarningIcon)'),true);record('잘못된 나눗수의 블록 경고와 이유',true);
- await click('[data-example="duel"]');assert.equal(await evaluate('!!document.querySelector("#layers svg rect")'),true);record('층 SVG 그림',true);
+ await evaluate(`document.querySelector('[data-example="duel"]').click()`);assert.equal(await evaluate('!!document.querySelector("#layers svg rect")'),true);record('층 SVG 그림',true);
  const screenshot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'ui.png'),Buffer.from(screenshot.data,'base64'));
  // 모바일에서 버튼 중심이 캔버스에 가리는 회귀도 실제 터치로 확인한다.
- await click('[data-example="toggle"]');
+ await example('toggle');
  await send('Emulation.setTouchEmulationEnabled',{enabled:true});
  const viewport=async(width,height)=>{
    await send('Emulation.setDeviceMetricsOverride',{width,height,mobile:true,deviceScaleFactor:1});
-   await until('innerWidth==='+width+' && !!document.querySelector("#m-outline .node")');
+   await until('innerWidth==='+width);
  };
  async function tap(selector) {
    const point=await evaluate(`(()=>{
@@ -87,22 +128,22 @@ try{
  }
  for(const [width,height] of [[320,568],[390,844],[915,412]]) {
    await viewport(width,height);
-   await tap('#m-board');
+   if(await evaluate('!document.querySelector("#m-board").hidden'))await tap('#m-board');
    await tap('#mobile-toolbox-btn');
    await until('document.querySelector("#m-sheet[open] input[type=search]") !== null');
    await tap('#m-close');
    await tap('#m-list');
    await tap('[data-tab="1"]');
    await tap('[data-tab="2"]');
-   await tap('#tick');
    assert.equal(await evaluate('HWApp.position'),1);
    await tap('#reset');
    await tap('[data-tab="0"]');
    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
-   record('모바일 '+width+'×'+height+' 캔버스와 블록 추가, 탭 전환과 실행',true);
+   record('모바일 '+width+'×'+height+' 캔버스와 블록 추가, 결과 화면 전환과 실행',true);
  }
  await viewport(390,844);
  const oldCount=await evaluate('HWApp.workspace.getAllBlocks(false).length');
+ await until('!!document.querySelector("#m-outline .node")');
  await tap('.node-row');
  await until('document.querySelector("#m-sheet[open] form input") !== null');
  await tap('#m-close');
