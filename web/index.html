@@ -5,8 +5,339 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hwblocks - 블록으로 만드는 규칙 망</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#17324a;background:#f0f4f8;font-size:14px}*{box-sizing:border-box}body{margin:0}header{padding:16px 22px;background:#15354e;color:white;display:flex;align-items:center;gap:20px;flex-wrap:wrap}h1{font-size:23px;margin:0}header p{margin:3px 0;color:#c5d8e8}nav{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}button,.file{border:1px solid #bdcbd7;border-radius:6px;background:white;color:#18374e;padding:8px 11px;cursor:pointer;font:inherit}button:hover,.file:hover{background:#e3f0fb}button:disabled{opacity:.5;cursor:default}.primary{background:#1c6f9e;color:white;border-color:#1c6f9e}main{display:grid;grid-template-columns:minmax(380px,1.4fr) minmax(240px,.8fr) minmax(330px,1fr);gap:12px;padding:12px;height:calc(100vh - 114px);min-height:550px}.panel{background:white;border:1px solid #d6e0e8;border-radius:9px;display:flex;flex-direction:column;min-width:0;overflow:hidden}.heading{padding:13px 15px;border-bottom:1px solid #e1e7ed}h2{font-size:17px;margin:0 0 6px}.hint{color:#516b7e;font-size:12px;line-height:1.6;margin:0}#editor{flex:1;min-height:350px;position:relative}#blockly{position:absolute;inset:0}.scroll{overflow:auto;padding:12px;flex:1}#status{padding:8px 22px;min-height:34px;background:#dfeef8;color:#174d6d}#status.error{background:#ffe7e2;color:#9c2d18}.metrics{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.metric{background:#eaf3f9;padding:10px;border-radius:6px;flex:1}.metric strong{display:block;font-size:22px}table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:12px}th,td{border-bottom:1px solid #dce5ec;padding:7px 5px;text-align:left;vertical-align:top}th{color:#476378;background:#f3f7fa}input[type=number]{font:inherit;border:1px solid #aebfcd;border-radius:4px;padding:5px;width:90px}.input-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0}#history{font:12px ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.layer{border:1px solid #d9e7f1;border-left:4px solid #3e86b0;border-radius:4px;padding:9px;margin:8px 0}.layer strong{display:block}.wire{color:#58768a;text-align:center}details{margin-top:12px}code{font-size:12px}a{color:#246d9c}@media(max-width:1050px){main{height:auto;grid-template-columns:1fr 1fr}main>.panel:first-child{grid-column:1/-1;height:560px}.panel{min-height:450px}}@media(max-width:650px){main{display:flex;flex-direction:column}header{padding:12px}nav{margin:0}main>.panel:first-child{height:500px}.panel{min-height:300px}}
-.catalog-bar{padding:10px 20px;background:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.clipped-connection{border-left:4px solid #c0392b;background:#fff1ee}.learned-connection{border:2px dashed #9b4fb0;margin:6px;padding:8px;background:#faf1ff}.auto-connection{border:2px dashed #497a96;margin:6px;padding:8px;background:#f4f9fc}.blocklyBlockCanvas .automatic-port path{stroke-dasharray:5 4}.blocklyBlockCanvas .learned-port path{stroke:#9b4fb0;stroke-dasharray:7 4}
+:root{
+  --bg:#f3f6fb;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --text:#0f172a;
+  --muted:#64748b;
+  --accent:#2563eb;
+  --accent-hover:#1d4ed8;
+  --accent-soft:#eff6ff;
+  --danger:#dc2626;
+  --danger-soft:#fef2f2;
+  --radius:14px;
+  --shadow:0 4px 16px rgba(15,23,42,.06);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* Header */
+header{
+  padding:14px 20px;
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%);
+  color:#f8fafc;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  box-shadow:0 2px 12px rgba(15,23,42,.18);
+  position:relative;
+  z-index:20;
+}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px}
+header p{margin:0;color:#94a3b8;font-size:12.5px}
+nav{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-left:auto;
+}
+nav strong{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:#94a3b8;
+  margin-right:2px;
+}
+
+/* Buttons & Inputs */
+button,.file,select{
+  border:1px solid var(--border-strong);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  padding:7px 12px;
+  cursor:pointer;
+  font:inherit;
+  font-size:13px;
+  font-weight:500;
+  transition:background .15s ease,border-color .15s ease,transform .08s ease,box-shadow .15s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+}
+header button,header .file{
+  background:rgba(255,255,255,.1);
+  color:#f1f5f9;
+  border-color:rgba(255,255,255,.18);
+  backdrop-filter:blur(6px);
+}
+header button:hover,header .file:hover{
+  background:rgba(255,255,255,.2);
+  border-color:rgba(255,255,255,.35);
+}
+button:hover,.file:hover,select:hover{
+  background:#f1f5f9;
+  border-color:#94a3b8;
+}
+button:active,.file:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+  box-shadow:0 2px 8px rgba(37,99,235,.28);
+}
+.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+
+/* Catalog Bar */
+.catalog-bar{
+  padding:10px 20px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  font-size:13px;
+}
+.catalog-bar strong{color:var(--text);font-weight:700;font-size:12.5px}
+.catalog-bar label{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#334155;
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:8px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  white-space:nowrap;
+}
+.catalog-bar select{max-width:220px}
+
+/* Status Banner */
+#status{
+  padding:8px 20px;
+  min-height:34px;
+  background:var(--accent-soft);
+  color:#1e40af;
+  border-bottom:1px solid #dbeafe;
+  font-size:12.5px;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+}
+#status.error{background:var(--danger-soft);color:var(--danger);border-bottom-color:#fecaca}
+
+/* Mobile Segmented Tab Bar (hidden on desktop) */
+.mobile-tabs{
+  display:none;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:8px 12px;
+  gap:6px;
+  position:sticky;
+  top:0;
+  z-index:15;
+}
+.mobile-tabs button{
+  flex:1;
+  padding:9px 8px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-weight:600;
+  font-size:13px;
+}
+.mobile-tabs button.active{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(37,99,235,.25);
+}
+
+/* Main 3-column Desktop Grid */
+main{
+  display:grid;
+  grid-template-columns:minmax(380px,1.45fr) minmax(260px,.85fr) minmax(330px,1fr);
+  gap:14px;
+  padding:14px;
+  height:calc(100vh - 152px);
+  min-height:540px;
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+}
+.heading{
+  padding:14px 16px 12px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface-2);
+}
+h2{font-size:15.5px;font-weight:700;margin:0 0 4px;color:var(--text);letter-spacing:-.01em}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+#editor{flex:1;min-height:360px;position:relative;background:#fbfdff}
+#blockly{position:absolute;inset:0}
+.scroll{overflow:auto;padding:14px;flex:1;-webkit-overflow-scrolling:touch}
+
+/* Metrics & Layers */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-bottom:14px}
+.metric{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.metric strong{display:block;font-size:20px;font-weight:800;color:var(--text);margin-top:2px;letter-spacing:-.02em}
+.layer{
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:10px 12px;
+  margin:8px 0;
+  background:var(--surface-2);
+  font-size:12.5px;
+}
+.layer strong{display:block;color:var(--text);margin-bottom:3px}
+.wire{color:var(--muted);text-align:center;font-size:12px;margin:2px 0}
+
+/* Tables & Runner */
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-bottom:14px;border-radius:8px;overflow:hidden}
+th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);background:var(--surface-2);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em}
+input[type=number]{
+  font:inherit;
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+  padding:6px 8px;
+  width:84px;
+  background:var(--surface);
+  color:var(--text);
+}
+input[type=number]:focus,select:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+.input-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+  padding:6px 10px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#history{
+  font:12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#0f172a;
+  color:#e2e8f0;
+  padding:12px;
+  border-radius:10px;
+  margin-top:8px;
+  max-height:260px;
+  overflow:auto;
+}
+details{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:var(--surface-2)}
+details summary{cursor:pointer;font-weight:600;font-size:12.5px;color:#334155}
+code{font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+a{color:var(--accent)}
+
+/* Connection badges */
+.clipped-connection{border-left:4px solid #dc2626;background:#fef2f2}
+.learned-connection{border:2px dashed #9333ea;border-radius:10px;margin:6px 0;padding:9px;background:#faf5ff}
+.auto-connection{border:2px dashed #0284c7;border-radius:10px;margin:6px 0;padding:9px;background:#f0f9ff}
+.blocklyBlockCanvas .automatic-port path{stroke-dasharray:5 4}
+.blocklyBlockCanvas .learned-port path{stroke:#9333ea;stroke-dasharray:7 4}
+
+/* Tablet Layout */
+@media(max-width:1120px) and (min-width:901px){
+  main{height:auto;grid-template-columns:1fr 1fr}
+  main>.panel:first-child{grid-column:1/-1;height:560px}
+  .panel{min-height:460px}
+}
+
+/* Mobile UX: Clean Horizontal Scroll Bars + Fullscreen 3-Tab Switcher */
+@media(max-width:900px){
+  header{padding:10px 12px;gap:8px}
+  h1{font-size:17px}
+  header p{display:none}
+  nav{
+    margin-left:0;
+    width:100%;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:2px;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  header button,header .file{padding:7px 11px;font-size:12.5px;min-height:36px;flex:0 0 auto}
+
+  .catalog-bar{
+    padding:8px 12px;
+    gap:7px;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .catalog-bar::-webkit-scrollbar{display:none}
+  .catalog-bar>*{flex:0 0 auto}
+  .catalog-bar strong{display:none}
+
+  #status{padding:6px 12px;font-size:12px;min-height:30px}
+
+  .mobile-tabs{display:flex}
+
+  main{
+    display:block;
+    padding:10px;
+    height:calc(100dvh - 188px);
+    min-height:420px;
+  }
+  main>.panel{
+    display:none;
+    height:100%;
+    min-height:400px;
+    border-radius:12px;
+  }
+  main>.panel.mobile-active{display:flex}
+  .heading{padding:10px 12px}
+  h2{font-size:14.5px}
+  .hint{font-size:11.5px}
+  #editor{min-height:300px}
+  .scroll{padding:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  button,.file,select{min-height:40px}
+  input[type=number]{font-size:16px;min-height:40px;width:96px}
+  .actions button{flex:1;min-width:90px}
+}
 </style>
 </head>
 <body>
@@ -14,6 +345,11 @@
 <nav aria-label="예제와 파일"><strong>예제</strong><button data-example="toggle">토글</button><button data-example="counter">카운터 + 비교 + 고르기</button><button data-example="table">표읽기</button><button data-example="duel">듀얼 규칙</button><button data-example="duel_approx">듀얼 근사</button><button data-example="connect4">사목 한 수 이기기 막기</button><button id="save-blocks">블록 작업공간 저장</button><button id="save">저장 JSON</button><label class="file">불러오기 JSON<input id="upload" type="file" accept=".json,application/json" hidden></label></nav></header>
 <div class="catalog-bar"><strong>틀과 입력 칸 묶음</strong> <select id="preset"><option value="">프리셋 고르기</option></select> <button id="apply-preset">프리셋 놓기</button> <label><input id="auto-connect" type="checkbox" checked>자동 맞춤 연결</label> <label title="라이브러리 부품을 놓을 때 몸체를 복사하지 않고 {부품 id, 내용 해시} 참조만 둡니다. 컴파일할 때 풀어서 해시를 검사하고 연결합니다. 기본 꺼짐."><input id="packed-assembly" type="checkbox">압축 조립</label> <button id="export-library">내 블록을 라이브러리 파일로 내보내기</button></div>
 <div id="status" role="status" aria-live="polite">Blockly 10.4.3을 불러오는 중입니다.</div>
+<div class="mobile-tabs" role="tablist" aria-label="화면 전환">
+  <button type="button" role="tab" class="active" data-tab="0" aria-selected="true">1. 블록 편집</button>
+  <button type="button" role="tab" data-tab="1" aria-selected="false">2. 망 보기</button>
+  <button type="button" role="tab" data-tab="2" aria-selected="false">3. 실행기</button>
+</div>
 <main>
 <section class="panel"><div class="heading"><h2>1. 블록 편집기</h2><p class="hint">블록을 연결하면 망이 갱신됩니다. 휠로 이동하고 확대 버튼으로 크기를 바꿉니다.</p></div><div id="editor"><div id="blockly"></div></div></section>
 <section class="panel"><div class="heading"><h2>2. 망 보기</h2><p class="hint">위상 순서로 층을 나누고 층마다 CSR에 항을 저장합니다.</p></div><div class="scroll"><div id="metrics" class="metrics"></div><div id="automatic-connections" aria-label="자동 맞춤 연결 블록"></div><div id="layers"></div><details><summary>회로 JSON 보기</summary><pre id="json" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></div></section>
@@ -234,6 +570,28 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
   globalThis.HWApp = {workspace, load,importLibrary,defaultCall,library:LIBRARY_DATA,presets:PRESET_DATA, get circuit(){return circuit;}, get program(){return program;}, get compilePending(){return timer !== undefined;}, get lastResult(){return lastResult;}, get position(){return position;}};
   new ResizeObserver(() => Blockly.svgResize(workspace)).observe($('editor'));
   try { load(JSON.parse(JSON.stringify(EXAMPLES.toggle))); } catch (e) { fail(e); }
+})();
+</script>
+<script>
+(() => {
+  const tabs = Array.from(document.querySelectorAll('.mobile-tabs button[data-tab]'));
+  const panels = Array.from(document.querySelectorAll('main > section.panel'));
+  if (!tabs.length || !panels.length) return;
+  const activate = (idx) => {
+    panels.forEach((p, i) => p.classList.toggle('mobile-active', i === idx));
+    tabs.forEach((t, i) => {
+      t.classList.toggle('active', i === idx);
+      t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+    if (idx === 0) {
+      requestAnimationFrame(() => {
+        try { if (globalThis.Blockly && globalThis.HWApp?.workspace) Blockly.svgResize(HWApp.workspace); } catch {}
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+  };
+  tabs.forEach((btn) => btn.addEventListener('click', () => activate(Number(btn.dataset.tab))));
+  activate(0);
 })();
 </script>
 </body>
