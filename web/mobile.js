@@ -1,0 +1,381 @@
+/* Mobile views share the editor's blocks, undo stack and execution state. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const phone = matchMedia('(max-width:900px), (max-height:510px) and (max-width:1024px)');
+  const app = window.HWApp;
+  if (!app) return; // The editor already displays the loading error.
+  const ws = app.workspace;
+  const tabs = [...document.querySelectorAll('.mobile-tabs button')];
+  const panels = [...document.querySelectorAll('main > section.panel')];
+  const sheet = $('m-sheet'), content = $('m-content'), list = $('m-outline');
+  let tab = 0, canvas = false, dirty = false, limit = 60, refreshId;
+  const paths = {
+    undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',
+    redo:'m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6v2',
+    more:'M5 12h.01M12 12h.01M19 12h.01',
+    down:'m6 9 6 6 6-6', right:'m9 6 6 6-6 6', close:'M6 6l12 12M6 18 18 6',
+    plus:'M12 5v14M5 12h14',minus:'M5 12h14',
+    fit:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+    list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',
+    board:'M4 4h6v6H4zM14 14h6v6h-6zM10 7h7v7M6 14v4h4',
+    blocks:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7',
+    graph:'M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm14-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 11l8-5M8 13l8 5',
+    play:'M6 4.9a1.5 1.5 0 0 1 2.3-1.3l12 7.1a1.5 1.5 0 0 1 0 2.6l-12 7.1A1.5 1.5 0 0 1 6 19.1Z',
+    variable:'m8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2M9 9l6 6M9 15l6-6',
+    memory:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+    output:'M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8M10 12h11l-5-5m5 5-5 5',
+    input:'M10 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8M3 12h12l-5-5m5 5-5 5',
+    math:'M4 7h7M7.5 3.5v7M14 7h6M5 15l5 5M5 20l5-5M14 16h6M14 20h6',
+    child:'M5 4v8a3 3 0 0 0 3 3h11m-5-5 5 5-5 5',
+    save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    folder:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3zM3 10h18',
+    layers:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+  };
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const path = document.createElementNS(svg.namespaceURI,'path');
+    for (const [k,v] of Object.entries({class:'ico',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+        'stroke-width':name==='more'?4:1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true})) svg.setAttribute(k,v);
+    path.setAttribute('d',paths[name]); svg.append(path); return svg;
+  }
+  const logo = icon('layers');
+  logo.setAttribute('class','brand-icon mobile-only');
+  logo.setAttribute('stroke','none');
+  logo.replaceChildren();
+  for (const [d,fill] of [['M12 1 23 7 12 13 1 7Z','#557bff'],['M1 9 11 14.5V23L1 17.5Z','#3159dd'],['M23 9 13 14.5V23L23 17.5Z','#162f96']]) {
+    const path = document.createElementNS(logo.namespaceURI,'path');
+    path.setAttribute('fill',fill); path.setAttribute('d',d); logo.append(path);
+  }
+  document.querySelector('h1').prepend(logo);
+  for (const node of document.querySelectorAll('[data-icon]')) node.prepend(icon(node.dataset.icon));
+  function el(tag, cls='', text='') {
+    const node = document.createElement(tag);
+    node.className = cls; node.textContent = text; return node;
+  }
+  function button(cls, click, text) {
+    const b = el('button',cls,text); b.type = 'button'; b.onclick = click; return b;
+  }
+  function glyph(key) {
+    const span = el('span','glyph'); span.append(icon(key)); return span;
+  }
+  function arrow() {
+    const span = el('span','end'); span.append(icon('right')); return span;
+  }
+  function choice(title, sub, action, key='blocks', kind) {
+    const b = button('choice',action), label = el('span','name');
+    if (kind) b.dataset.kind = kind;
+    label.append(el('strong','',title));
+    if (sub) label.append(el('small','',sub));
+    b.append(glyph(key),label,arrow());return b;
+  }
+  function open(title, ...nodes) {
+    $('m-sheet-title').textContent = title;
+    content.replaceChildren(...nodes);
+    if (!sheet.open) sheet.showModal();
+    content.scrollTop = 0;
+  }
+  $('m-close').onclick=()=>sheet.close();
+  sheet.onclick = event => {
+    if (event.target===sheet && event.clientY < sheet.getBoundingClientRect().top) sheet.close();
+  };
+
+  const names = {
+    port:'포트 규격',vector:'값 묶음',lane:'묶음의 칸',fold:'목록 계산',let:'이름 정의',get:'이름 참조',
+    loop:'반복',integer:'정수',group:'입력 묶음',cell:'묶음 읽기',function:'내 블록 정의',arg:'매개변수',
+    call:'내 블록 호출',many:'여러 조건',direction:'방향 입력',input:'입력',number:'숫자',
+    arithmetic:'계산',decision:'판단',table:'표 읽기',memory:'기억',output:'출력'
+  };
+  const kinds = {
+    memory:'memory',input:'input',direction:'input',cell:'input',group:'input',output:'output',
+    arithmetic:'math',decision:'math',many:'math',number:'math',integer:'math',table:'math'
+  };
+  function describe(block) {
+    const type=block.type.replace(/^hw_/,''),kind=kinds[type]||'variable';
+    const label=names[type]||type;
+    const name=String(block.getFieldValue('NAME') || block.getField('MODE')?.getText() ||
+      block.getField('VALUE')?.getText() || block.getFieldValue('VAR') || label);
+    return {name,label,kind};
+  }
+  function childRow(child) {
+    const {kind,label,name}=describe(child);
+    const b=button('child',()=>inspect(child)); b.dataset.kind=kind;
+    b.append(icon('child'),el('span','tag',label));
+    if(name!==label) b.append(el('span','cut',name));
+    b.append(arrow()); return b;
+  }
+  function card(block) {
+    const {kind,label,name}=describe(block);
+    const group=el('article','node'), key=el('span','name');
+    group.dataset.kind=kind;
+    const row=button('node-row',()=>inspect(block));
+    key.append(el('span','kind',label),el('strong','cut',name));
+    row.append(glyph(kind),key,arrow()); group.append(row);
+    const children=block.getChildren(false);
+    if (children.length) {
+      group.append(childRow(children[0]));
+      if (children.length>1) group.append(button('child',()=>inspect(block),'연결 '+(children.length-1)+'개 더 보기'));
+    }
+    return group;
+  }
+  function outline() {
+    const roots=ws.getTopBlocks(true);
+    const count=ws.getAllBlocks(false).length;
+    const head=el('div','list-head'), label=el('b','','블록');
+    label.append(el('span','',count.toLocaleString('ko')));
+    head.append(label,el('span','',app.seriesLength ? '예제 입력 '+app.seriesLength+'틱' : '직접 입력'));
+    list.replaceChildren(head,...roots.slice(0,limit).map(card));
+    if(!roots.length)list.append(el('p','empty','블록 추가를 눌러 첫 블록을 놓으세요.'));
+    if(roots.length>limit)list.append(button('',()=>{limit+=60;outline();},'더 보기'));
+  }
+  function showBlock(block) {
+    if (sheet.open) sheet.close();
+    view(true);
+    requestAnimationFrame(()=>{
+      if (block.isDisposed()) return;
+      ws.setScale(1);
+      const p=block.getRelativeToSurfaceXY();
+      ws.scroll(-p.x+24,-p.y+36);
+      block.select();
+    });
+  }
+  const fieldNames={NAME:'이름',VALUE:'값',MODE:'연산',DIM:'번호 개수',I:'첫 번호',J:'둘째 번호',
+    MIN:'최소',MAX:'최대',INITIAL:'처음값',GRID:'격자 걸음',INTEGER:'정수',INDEX:'번호',N:'칸 개수',BIAS:'편향'};
+  function inspect(block) {
+    if (block.isDisposed()) return;
+    const {label,name,kind}=describe(block);
+    const form=el('form'), fields=[];
+    function follow(action) {
+      if(!fields.some(f=>f.read()!==f.initial) || confirm('변경한 값을 적용하지 않고 이동할까요?'))action();
+    }
+    for(const input of block.inputList) {
+      let hint='';
+      for(const field of input.fieldRow) {
+        if(!field.name) {hint=field.getText();continue;}
+        if(!field.isCurrentlyEditable() || !(field instanceof Blockly.FieldTextInput || field instanceof Blockly.FieldNumber ||
+          field instanceof Blockly.FieldDropdown || field instanceof Blockly.FieldCheckbox)) continue;
+        const wrap=el('label','row-field',fieldNames[field.name] || hint || field.name);
+        const check=field instanceof Blockly.FieldCheckbox;
+        const control=el(field instanceof Blockly.FieldDropdown?'select':'input');
+        if(control.localName==='select') {
+          for(const [text,value] of field.getOptions(false)) control.add(new Option(String(text),value));
+        } else if(check) {
+          control.type='checkbox';control.checked=field.getValue()==='TRUE';
+        } else if(field instanceof Blockly.FieldNumber) {
+          control.type='number';control.step='any';control.required=true;
+        }
+        if(!check) control.value=field.getValue();
+        const read=()=>check?(control.checked?'TRUE':'FALSE'):control.value;
+        fields.push({field,read,initial:read()});
+        wrap.append(control);form.append(wrap);
+      }
+    }
+    if(fields.length) {
+      const save=el('button','primary','변경 적용');save.type='submit';form.append(save);
+      form.onsubmit=event=>{
+        event.preventDefault();
+        const edits=fields.filter(f=>f.read()!==f.initial);
+        if(edits.some(f=>f.field.name==='MODE') && block.getChildren(false).length &&
+           !confirm('연산을 바꾸면 연결된 블록이 분리될 수 있습니다. 변경할까요?'))return;
+        Blockly.Events.setGroup(true);
+        try {
+          for(const {field,read} of edits) {
+            if(block.getField(field.name)===field) field.setValue(read());
+          }
+        } finally {Blockly.Events.setGroup(false);}
+        sheet.close();
+      };
+    }
+    const focus=choice('캔버스에서 편집','연결을 바꾸거나 블록을 옮깁니다.',()=>follow(()=>showBlock(block)),'board',kind);
+    open(label===name?name:label+' · '+name,form,focus);
+    const parent=block.getParent();
+    if(parent) content.append(choice('상위 블록',describe(parent).name,()=>follow(()=>inspect(parent)),'layers'));
+    const sockets=block.inputList.filter(input=>input.connection);
+    if(sockets.length)content.append(el('h3','','연결'));
+    for (const input of sockets) {
+      const target=input.connection.targetBlock();
+      const prompt=input.fieldRow.map(f=>f.getText()).join(' ').replace(/\s*\(.*$/,'');
+      const title=(!prompt||prompt==='=')?'값':prompt;
+      if(target) {
+        const d=describe(target);
+        content.append(choice(d.name,title+' · '+d.label,()=>follow(()=>inspect(target)),d.kind,d.kind));
+      } else {
+        content.append(choice(title+' 연결','블록 선택',()=>follow(()=>picker(input.connection)),'plus'));
+      }
+    }
+    const next=block.getNextBlock();
+    if(next)content.append(choice(describe(next).name,'다음 블록',()=>follow(()=>inspect(next)),'child'));
+  }
+
+  function addBlock(state,socket) {
+    if (socket?.isConnected() || socket?.getSourceBlock().isDisposed()) return;
+    const bounds=ws.getBlocksBoundingBox();
+    let block;
+    Blockly.Events.setGroup(true);
+    try {
+      block=Blockly.serialization.blocks.append(state,ws,{recordUndo:true});
+      if(socket) {
+        const connector=block.outputConnection || block.previousConnection;
+        if(!connector || !socket.connect(connector)) {
+          block.dispose(false);return;
+        }
+      } else {
+        block.moveBy(24,(Number.isFinite(bounds?.bottom)?bounds.bottom:0)+40);
+      }
+    } finally {Blockly.Events.setGroup(false);}
+    if(socket || !canvas) {
+      inspect(block);
+      if(!socket)requestAnimationFrame(()=>{list.scrollTop=list.scrollHeight;});
+    } else showBlock(block);
+  }
+
+  $('mobile-toolbox-btn').onclick=()=>picker();
+  function picker(socket) {
+    const finder=el('div','finder'), search=el('input'), items=el('div');
+    search.type='search';search.placeholder='블록 또는 라이브러리 검색';
+    search.setAttribute('aria-label',search.placeholder); finder.append(search);
+    const stack=socket?.type===Blockly.ConnectionType.NEXT_STATEMENT;
+    const stacks=['hw_let','hw_group','hw_loop'];
+    const allowed=type=>!socket || (stack ? stacks.includes(type)
+      : !stacks.includes(type) && !['hw_output','hw_function'].includes(type));
+    const groups=[['기본 블록',HWBlocks.types.filter(allowed).map(type=>{
+      const key=type.slice(3),kind=kinds[key]||'variable';
+      return {title:names[key]||type,kind,state:()=>({type})};
+    })]];
+    if(!stack)for(const [id,title] of Object.entries(app.library.categories)){
+      groups.push([title,app.library.items.filter(i=>i.category===id).map(i=>({
+        title:i.name,sub:i.description,kind:'layers',state:()=>app.defaultCall(i)
+      }))]);
+    }
+    function render(){
+      const q=search.value.trim().toLowerCase();
+      items.replaceChildren();
+      for (const [title,entries] of groups) {
+        const matches=entries.filter(e=>(e.title+' '+title+' '+(e.sub||'')).toLowerCase().includes(q));
+        if(!matches.length) continue;
+        const section=el('details');section.open=!!q||title==='기본 블록';
+        section.append(el('summary','',title+' · '+matches.length));
+        const populate=()=>{
+          if(!section.open || section.children.length>1)return;
+          for(const e of matches)section.append(choice(e.title,e.sub,()=>addBlock(e.state(),socket),e.kind,e.kind));
+        };
+        section.ontoggle=populate;populate();items.append(section);
+      }
+      if(!items.childElementCount)items.append(el('p','empty','검색 결과가 없습니다.'));
+    }
+    search.oninput=render;render();open(socket?'연결할 블록 선택':'블록 추가',finder,items);
+  }
+  function replace(action) {
+    if(dirty && !confirm('현재 편집 내용을 새 회로로 바꿀까요? 저장하지 않은 변경 사항은 사라집니다.'))return;
+    sheet.close();action();
+  }
+  $('m-project').onclick=()=>{
+    open('예제 및 프리셋',el('h3','','예제'));
+    for(const b of document.querySelectorAll('nav [data-example]')){
+      content.append(choice(b.textContent,'',()=>replace(()=>b.click()),'blocks'));
+    }
+    for(const group of $('preset').querySelectorAll('optgroup')){
+      content.append(el('h3','',group.label));
+      for(const o of group.children){
+        content.append(choice(o.textContent,'',()=>replace(()=>{
+          $('preset').value=o.value;$('apply-preset').click();
+        }),'layers'));
+      }
+    }
+  };
+  function fileAction(id,title,sub){
+    const b=choice(title,sub,()=>{sheet.close();$(id).click();},'save');
+    b.disabled=$(id).disabled;return b;
+  }
+  function setting(id,title) {
+    const wrap=el('label','row-field',title), toggle=el('input');
+    toggle.type='checkbox';toggle.checked=$(id).checked;
+    toggle.onchange=()=>{$(id).click();toggle.checked=$(id).checked;};
+    wrap.append(toggle);return wrap;
+  }
+  $('m-menu').onclick=()=>open('파일 및 설정',
+    choice('불러오기','작업공간 또는 회로 JSON',()=>replace(()=>$('upload').click()),'folder'),
+    fileAction('save-blocks','블록 작업공간 저장','blocks.json'),
+    fileAction('save','회로 저장','circuit.json'),
+    fileAction('export-library','내 블록 내보내기','라이브러리와 시험 파일'),
+    el('h3','','연결 설정'),setting('auto-connect','자동 맞춤 연결'),setting('packed-assembly','압축 조립'),
+    el('p','notice','압축 조립을 켜면 새로 추가하는 라이브러리 부품은 참조만 저장합니다.'));
+  $('m-undo').onclick=()=>ws.undo(false);
+  $('m-redo').onclick=()=>ws.undo(true);
+  $('m-shrink').onclick=()=>ws.zoomCenter(-1);
+  $('m-grow').onclick=()=>ws.zoomCenter(1);
+  $('m-fit').onclick=()=>ws.zoomToFit();
+  $('m-list').onclick=()=>view(false);
+  $('m-board').onclick=()=>view(true);
+  let fitPending=true;
+  function view(on){
+    canvas=on;
+    $('editor').classList.toggle('canvas',on);
+    $('m-list').setAttribute('aria-pressed',String(!on));
+    $('m-board').setAttribute('aria-pressed',String(on));
+    $('m-zoom').hidden=!on; list.hidden=on;
+    if(!on) outline();
+    else resize();
+  }
+  function resize() {
+    requestAnimationFrame(()=>{
+      if(phone.matches && (tab!==0||!canvas))return;
+      Blockly.svgResize(ws);
+      if(fitPending) {ws.zoomToFit();fitPending=false;}
+    });
+  }
+  function activate(i){
+    tab=i;
+    panels.forEach((p,n)=>p.classList.toggle('mobile-active',n===i));
+    tabs.forEach((t,n)=>{
+      t.setAttribute('aria-selected',String(n===i));t.tabIndex=i===n?0:-1;
+    });
+    $('m-views').hidden=i!==0;
+    $('m-tools').hidden=i!==0;
+    if(i===0) view(canvas);
+  }
+  tabs.forEach((t,i)=>{
+    panels[i].id='hw-panel-'+i;
+    t.setAttribute('aria-controls',panels[i].id);
+    t.onclick=()=>activate(i);
+    t.onkeydown=e=>{
+      if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+      e.preventDefault();activate((i+(e.key==='ArrowRight'?1:2))%3);tabs[tab].focus();
+    };
+  });
+  function refresh() {
+    if(!phone.matches)return;
+    $('m-title').textContent=app.title;
+    document.querySelector('.example-hint').hidden=dirty || app.title==='내 회로';
+    $('m-undo').disabled=!ws.getUndoStack().length;
+    $('sequence').disabled=app.seriesLength===0;
+    if(!app.seriesLength) $('sequence').checked=false;
+    $('sequence').parentElement.hidden=!app.seriesLength;
+    $('m-redo').disabled=!ws.getRedoStack().length;
+    if(!canvas && tab===0)outline();
+  }
+  function scheduleRefresh(){
+    cancelAnimationFrame(refreshId);refreshId=requestAnimationFrame(refresh);
+  }
+  ws.addChangeListener(e=>{
+    if(e.isUiEvent || e.type===Blockly.Events.FINISHED_LOADING)return;
+    dirty=true;scheduleRefresh();
+  });
+  document.addEventListener('hwblocks:load',()=>{
+    dirty=false;limit=60;fitPending=true;list.scrollTop=0;
+    if(phone.matches) $('sequence').checked=app.seriesLength>0;
+    if(phone.matches) {
+      canvas=false;activate(0);refresh();
+      for(const scroll of document.querySelectorAll('main .scroll'))scroll.scrollTop=0;
+    }
+  });
+  new MutationObserver(scheduleRefresh).observe($('metrics'),{childList:true});
+  function adapt(){
+    if(sheet.open) sheet.close();
+    fitPending=true;
+    if(phone.matches){activate(tab);refresh();}
+    else {$('sequence').disabled=false; $('sequence').parentElement.hidden=false; resize();}
+  }
+  phone.addEventListener('change',adapt);
+  adapt();
+})();

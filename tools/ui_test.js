@@ -67,6 +67,53 @@ try{
  await until('document.getElementById("status").textContent.includes("거듭제곱")');assert.equal(await evaluate('uiCalc.getIcons().some(i=>i instanceof Blockly.icons.WarningIcon)'),true);record('잘못된 나눗수의 블록 경고와 이유',true);
  await click('[data-example="duel"]');assert.equal(await evaluate('!!document.querySelector("#layers svg rect")'),true);record('층 SVG 그림',true);
  const screenshot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'ui.png'),Buffer.from(screenshot.data,'base64'));
+ // 모바일에서 버튼 중심이 캔버스에 가리는 회귀도 실제 터치로 확인한다.
+ await click('[data-example="toggle"]');
+ await send('Emulation.setTouchEmulationEnabled',{enabled:true});
+ const viewport=async(width,height)=>{
+   await send('Emulation.setDeviceMetricsOverride',{width,height,mobile:true,deviceScaleFactor:1});
+   await until('innerWidth==='+width+' && !!document.querySelector("#m-outline .node")');
+ };
+ async function tap(selector) {
+   const point=await evaluate(`(()=>{
+     const e=document.querySelector(${JSON.stringify(selector)});
+     const r=e.getBoundingClientRect(), x=r.x+r.width/2, y=r.y+r.height/2;
+     if(!e.contains(document.elementFromPoint(x,y)))throw Error("터치가 가려졌습니다. "+e.id);
+     return {x,y};
+   })()`);
+   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+   await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   await pause(100);
+ }
+ for(const [width,height] of [[320,568],[390,844],[915,412]]) {
+   await viewport(width,height);
+   await tap('#m-board');
+   await tap('#mobile-toolbox-btn');
+   await until('document.querySelector("#m-sheet[open] input[type=search]") !== null');
+   await tap('#m-close');
+   await tap('#m-list');
+   await tap('[data-tab="1"]');
+   await tap('[data-tab="2"]');
+   await tap('#tick');
+   assert.equal(await evaluate('HWApp.position'),1);
+   await tap('#reset');
+   await tap('[data-tab="0"]');
+   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+   record('모바일 '+width+'×'+height+' 캔버스와 블록 추가, 탭 전환과 실행',true);
+ }
+ await viewport(390,844);
+ const oldCount=await evaluate('HWApp.workspace.getAllBlocks(false).length');
+ await tap('.node-row');
+ await until('document.querySelector("#m-sheet[open] form input") !== null');
+ await tap('#m-close');
+ await tap('#mobile-toolbox-btn');
+ await evaluate("const search = document.querySelector('#m-sheet input[type=search]');search.value='숫자';search.dispatchEvent(new Event('input'))");
+ await tap('#m-sheet .choice');
+ await until('document.querySelector("#m-sheet form input[type=number]") !== null');
+ await tap('#m-close');
+ await tap('#m-undo');
+ await until('!HWApp.compilePending && HWApp.workspace.getAllBlocks(false).length === '+oldCount);
+ record('모바일 속성 편집, 숫자 블록 검색과 추가 취소',true);
  assert.equal(errors.length,0);record('브라우저 미처리 예외',true);
 }catch(e){record('화면 자동 시험',/크롬 시작 실패/.test(String(e))?null:false,e.stack||String(e));
  const expected=['학습 연결 불러오기 -> 근사 통계, 보라 점선, 시험 성적 툴팁','라이브러리에서 끌어다 놓기 -> 망 통계','프리셋 고르기 -> 입력 칸 생성','크롬에서 편집기 시작','사목 블록판 열기 -> 망 통계가 node 결과와 같음',...['toggle','counter','table','duel','duel_approx','connect4'].flatMap(n=>[n+' 예제 버튼과 망 통계',n+' 한 틱 비트',n+' N틱 비트',n+' 처음으로 후 재실행 비트',n+' 저장 Blob과 파일 불러오기 왕복']), '코드로 만든 새 블록 연결과 망 실행','빈 연결의 해당 블록 경고와 상태줄','잘못된 나눗수의 블록 경고와 이유','층 SVG 그림','브라우저 미처리 예외'];

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>hwblocks - 블록으로 만드는 규칙 망</title>
 <style>
 :root{
@@ -142,32 +142,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 }
 #status.error{background:var(--danger-soft);color:var(--danger);border-bottom-color:#fecaca}
 
-/* Mobile Segmented Tab Bar (hidden on desktop) */
-.mobile-tabs{
-  display:none;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  padding:8px 12px;
-  gap:6px;
-  position:sticky;
-  top:0;
-  z-index:15;
-}
-.mobile-tabs button{
-  flex:1;
-  padding:9px 8px;
-  border-radius:10px;
-  border:1px solid transparent;
-  background:var(--surface-2);
-  color:var(--muted);
-  font-weight:600;
-  font-size:13px;
-}
-.mobile-tabs button.active{
-  background:var(--accent);
-  color:#fff;
-  box-shadow:0 2px 8px rgba(37,99,235,.25);
-}
+.mobile-only,.mobile-tabs{display:none}
 
 /* Main 3-column Desktop Grid */
 main{
@@ -277,158 +252,61 @@ a{color:var(--accent)}
 .blocklyBlockCanvas .learned-port path{stroke:#9333ea;stroke-dasharray:7 4}
 
 /* Tablet Layout */
-@media(max-width:1120px) and (min-width:901px){
+@media(max-width:1120px) and (min-width:901px) and (min-height:511px){
   main{height:auto;grid-template-columns:1fr 1fr}
   main>.panel:first-child{grid-column:1/-1;height:560px}
   .panel{min-height:460px}
 }
 
-/* Mobile UX: Clean Horizontal Scroll Bars + Fullscreen 3-Tab Switcher */
-@media(max-width:900px){
-  header{padding:10px 12px;gap:8px}
-  h1{font-size:17px}
-  header p{display:none}
-  nav{
-    margin-left:0;
-    width:100%;
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-    padding-bottom:2px;
-    scrollbar-width:none;
-  }
-  nav::-webkit-scrollbar{display:none}
-  header button,header .file{padding:7px 11px;font-size:12.5px;min-height:36px;flex:0 0 auto}
-
-  .catalog-bar{
-    padding:8px 12px;
-    gap:7px;
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-  }
-  .catalog-bar::-webkit-scrollbar{display:none}
-  .catalog-bar>*{flex:0 0 auto}
-  .catalog-bar strong{display:none}
-
-  #status{padding:6px 12px;font-size:12px;min-height:30px}
-
-  .mobile-tabs{display:flex}
-
-  main{
-    display:block;
-    padding:10px;
-    height:calc(100dvh - 188px);
-    min-height:420px;
-  }
-  main>.panel{
-    display:none;
-    height:100%;
-    min-height:400px;
-    border-radius:12px;
-  }
-  main>.panel.mobile-active{display:flex}
-  .heading{padding:10px 12px}
-  h2{font-size:14.5px}
-  .hint{font-size:11.5px}
-  #editor{min-height:300px}
-  .scroll{padding:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-  button,.file,select{min-height:40px}
-  input[type=number]{font-size:16px;min-height:40px;width:96px}
-  .actions button{flex:1;min-width:90px}
-}
-
-/* Floating toolbox toggle button (mobile only) */
-.mobile-toolbox-btn{
-  display:none;
-  position:absolute;
-  top:10px;
-  left:10px;
-  z-index:55;
-  background:#0f172a;
-  color:#fff;
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:999px;
-  padding:7px 13px;
-  font-size:12.5px;
-  font-weight:700;
-  box-shadow:0 4px 12px rgba(15,23,42,.28);
-  min-height:34px;
-}
-.mobile-toolbox-btn:hover{background:#1e293b}
-.mobile-toolbox-btn.open{background:var(--accent);border-color:var(--accent)}
-
-@media(max-width:900px){
-  header{padding:8px 10px;gap:6px}
-  h1{font-size:15.5px}
-  header button,header .file{padding:5px 9px;font-size:12px;min-height:30px}
-  .catalog-bar{padding:6px 10px;gap:6px;font-size:12px}
-  .catalog-bar button,.catalog-bar select,.catalog-bar label{padding:4px 8px;font-size:12px;min-height:30px}
-  #status{padding:5px 10px;font-size:11.5px;min-height:26px}
-  .mobile-tabs{padding:6px 10px;gap:5px}
-  .mobile-tabs button{padding:7px 6px;font-size:12.5px;min-height:34px}
-
-  /* Hide duplicate panel heading on mobile to maximize canvas space */
-  main>.panel .heading{display:none}
-
-  main{
-    padding:6px;
-    height:calc(100dvh - 156px);
-    min-height:460px;
-  }
-  main>.panel{min-height:440px}
-
-  /* Hide oversized Blockly toolbox by default on mobile; show as compact overlay when toggled */
-  .mobile-toolbox-btn{display:inline-flex}
-  #editor:not(.toolbox-open) .blocklyToolboxDiv{
-    display:none !important;
-    width:0 !important;
-  }
-  #editor.toolbox-open .blocklyToolboxDiv{
-    display:block !important;
-    position:absolute !important;
-    top:48px !important;
-    left:0 !important;
-    bottom:0 !important;
-    width:155px !important;
-    max-width:46vw !important;
-    z-index:50 !important;
-    box-shadow:4px 0 18px rgba(15,23,42,.22) !important;
-    background:#f8fafc !important;
-    overflow-y:auto !important;
-  }
-  #editor.toolbox-open .blocklyTreeLabel{
-    font-size:12px !important;
-  }
-  #editor.toolbox-open .blocklyTreeRow{
-    height:28px !important;
-    line-height:28px !important;
-    padding-left:6px !important;
-    padding-right:6px !important;
-  }
-  #editor .blocklyFlyout{
-    z-index:52 !important;
-  }
-}
-
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
-<header><div><h1>hwblocks</h1><p>블록을 끼우면 그대로 층별 희소 망이 됩니다.</p></div>
+<header><div id="brand"><h1>hwblocks</h1><p>블록을 끼우면 그대로 층별 희소 망이 됩니다.</p></div>
+<div class="mobile-only top-tools">
+  <button id="m-undo" aria-label="실행 취소" data-icon="undo"></button>
+  <button id="m-redo" aria-label="다시 실행" data-icon="redo"></button>
+  <button id="m-menu" aria-label="파일 및 설정" data-icon="more" aria-haspopup="dialog"></button>
+</div>
 <nav aria-label="예제와 파일"><strong>예제</strong><button data-example="toggle">토글</button><button data-example="counter">카운터 + 비교 + 고르기</button><button data-example="table">표읽기</button><button data-example="duel">듀얼 규칙</button><button data-example="duel_approx">듀얼 근사</button><button data-example="connect4">사목 한 수 이기기 막기</button><button id="save-blocks">블록 작업공간 저장</button><button id="save">저장 JSON</button><label class="file">불러오기 JSON<input id="upload" type="file" accept=".json,application/json" hidden></label></nav></header>
 <div class="catalog-bar"><strong>틀과 입력 칸 묶음</strong> <select id="preset"><option value="">프리셋 고르기</option></select> <button id="apply-preset">프리셋 놓기</button> <label><input id="auto-connect" type="checkbox" checked>자동 맞춤 연결</label> <label title="라이브러리 부품을 놓을 때 몸체를 복사하지 않고 {부품 id, 내용 해시} 참조만 둡니다. 컴파일할 때 풀어서 해시를 검사하고 연결합니다. 기본 꺼짐."><input id="packed-assembly" type="checkbox">압축 조립</label> <button id="export-library">내 블록을 라이브러리 파일로 내보내기</button></div>
+<div id="dock">
 <div id="status" role="status" aria-live="polite">Blockly 10.4.3을 불러오는 중입니다.</div>
-<div class="mobile-tabs" role="tablist" aria-label="화면 전환">
-  <button type="button" role="tab" class="active" data-tab="0" aria-selected="true">1. 블록 편집</button>
-  <button type="button" role="tab" data-tab="1" aria-selected="false">2. 망 보기</button>
-  <button type="button" role="tab" data-tab="2" aria-selected="false">3. 실행기</button>
+<div id="m-tools" class="mobile-only">
+  <div id="m-zoom">
+    <button id="m-shrink" data-icon="minus" aria-label="축소"></button>
+    <button id="m-fit" data-icon="fit" aria-label="전체 블록 맞추기"></button>
+    <button id="m-grow" data-icon="plus" aria-label="확대"></button>
+  </div>
+  <button id="mobile-toolbox-btn" class="primary" data-icon="plus" aria-haspopup="dialog">블록 추가</button>
+</div>
+</div>
+<div class="mobile-only project">
+  <button id="m-project" aria-label="예제 및 프리셋 고르기" aria-haspopup="dialog">
+    <span class="example-hint">예제</span><span id="m-title">회로</span><span data-icon="down"></span>
+  </button>
+  <div id="m-views" aria-label="편집 방식" role="group">
+    <button id="m-list" aria-pressed="true" data-icon="list">목록</button>
+    <button id="m-board" aria-pressed="false" data-icon="board">캔버스</button>
+  </div>
 </div>
 <main>
-<section class="panel"><div class="heading"><h2>1. 블록 편집기</h2><p class="hint">블록을 연결하면 망이 갱신됩니다. 휠로 이동하고 확대 버튼으로 크기를 바꿉니다.</p></div><div id="editor"><div id="blockly"></div><button type="button" id="mobile-toolbox-btn" class="mobile-toolbox-btn" aria-expanded="false">+ 블록 상자</button></div></section>
+<section class="panel mobile-active"><div class="heading"><h2>1. 블록 편집기</h2><p class="hint">블록을 연결하면 망이 갱신됩니다. 휠로 이동하고 확대 버튼으로 크기를 바꿉니다.</p></div><div id="editor"><div id="blockly"></div><div id="m-outline" class="mobile-only" aria-label="블록 목록"></div>
+</div></section>
 <section class="panel"><div class="heading"><h2>2. 망 보기</h2><p class="hint">위상 순서로 층을 나누고 층마다 CSR에 항을 저장합니다.</p></div><div class="scroll"><div id="metrics" class="metrics"></div><div id="automatic-connections" aria-label="자동 맞춤 연결 블록"></div><div id="layers"></div><details><summary>회로 JSON 보기</summary><pre id="json" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></div></section>
-<section class="panel"><div class="heading"><h2>3. 실행기</h2><p class="hint">현재 칸으로 출력과 다음값을 계산하고 기억 칸을 한꺼번에 갱신합니다.</p></div><div class="scroll"><div id="inputs"></div><label class="hint"><input type="checkbox" id="sequence" checked> 예제 입력열 사용 (아래 입력 칸보다 우선)</label><div class="actions"><button id="tick" class="primary">한 틱</button><input id="n" type="number" min="1" max="1000" value="10" aria-label="실행 틱 수"><button id="ticks">N틱</button><button id="reset">처음으로</button></div><p id="position" class="hint"></p><table><thead><tr><th>이름</th><th>현재 칸</th><th>다음 칸</th></tr></thead><tbody id="cells"></tbody></table><table><thead><tr><th>출력</th><th>값</th><th>f32 비트</th></tr></thead><tbody id="outputs"></tbody></table><details open><summary>최근 실행 기록 (최대 100틱)</summary><pre id="history"></pre></details></div></section>
+<section class="panel"><div class="heading"><h2>3. 실행기</h2><p class="hint">현재 칸으로 출력과 다음값을 계산하고 기억 칸을 한꺼번에 갱신합니다.</p></div><div class="scroll"><div id="inputs"></div><label class="hint"><input type="checkbox" id="sequence" checked> 예제 입력열 사용 (직접 입력보다 우선)</label><div class="actions"><button id="tick" class="primary">한 틱</button><input id="n" type="number" min="1" max="1000" value="10" aria-label="실행 틱 수"><button id="ticks">N틱</button><button id="reset">처음으로</button></div><p id="position" class="hint"></p><table><thead><tr><th>이름</th><th>현재 칸</th><th>다음 칸</th></tr></thead><tbody id="cells"></tbody></table><table><thead><tr><th>출력</th><th>값</th><th>f32 비트</th></tr></thead><tbody id="outputs"></tbody></table><details open><summary>최근 실행 기록 (최대 100틱)</summary><pre id="history"></pre></details></div></section>
 </main>
+<div class="mobile-tabs" role="tablist" aria-label="화면 전환">
+  <button type="button" role="tab" data-tab="0" data-icon="blocks" aria-selected="true">블록 편집</button>
+  <button type="button" role="tab" data-tab="1" data-icon="graph" aria-selected="false">망 보기</button>
+  <button type="button" role="tab" data-tab="2" data-icon="play" aria-selected="false">실행</button>
+</div>
+<dialog id="m-sheet" aria-labelledby="m-sheet-title">
+  <div class="sheet-top"><h2 id="m-sheet-title"></h2>
+    <button id="m-close" aria-label="닫기" data-icon="close" autofocus></button>
+  </div>
+  <div id="m-content"></div>
+</dialog>
 <script src="https://unpkg.com/blockly@10.4.3/blockly_compressed.js"></script>
 <script src="https://unpkg.com/blockly@10.4.3/blocks_compressed.js"></script>
 <script src="https://unpkg.com/blockly@10.4.3/msg/ko.js"></script>
@@ -519,6 +397,7 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
   $('auto-connect').onchange=()=>{HWBlocks.autoConnect=$('auto-connect').checked;try{circuit=HWBlocks.toCircuit(workspace,inputSeries);showProgram();status('자동 맞춤 연결 설정을 반영했습니다.');}catch(e){fail(e);}};
   function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   $('export-library').onclick=()=>{try{const state=Blockly.serialization.workspaces.save(workspace),selected=Blockly.getSelected(),defs=state.blocks.blocks.filter(b=>b.type==='hw_function');const def=defs.find(b=>b.id===selected?.id)||defs[0];if(!def)throw Error('먼저 내 블록 정의를 놓아 주세요.');const ports=def.extraState?.ports;if(!ports)throw Error('내 블록 정의의 오른쪽 메뉴에서 입력과 출력 포트 규격을 먼저 적어 주세요.');const item={id:'custom',name:def.fields.NAME,category:'custom',description:'내가 만든 부품',ports,definition:def};const test=HWBlocks.libraryWorkspace(item),program=HWCore.compile(HWBlocks.compileState(test));item.network=HWCore.statistics(program);download('custom.json',item);download('custom.test.json',{rule:'직접 작성할 기준 규칙 이름',sequential:true,pairs:[],note:'경계값을 포함해 20쌍 이상 채워 주세요. 빈 틀은 검사에 실패합니다.'});status('라이브러리 파일과 시험 파일 틀을 내려받았습니다.');}catch(e){fail(e);}};
+  let projectTitle = '회로';
   let lastResult, circuit, program, runner, inputSeries = [], position = 0, history = [], loading = false, timer;
   const inputsUI = new Map();
   function node(tag, value) { const e = document.createElement(tag); if (value !== undefined) e.textContent = value; return e; }
@@ -526,13 +405,13 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
   function clearRun() {
     runner.reset(); lastResult = undefined; position = 0; history = []; $('history').textContent = ''; $('outputs').replaceChildren(); $('cells').replaceChildren();
     for (const c of program.cells) row($('cells'), [c.name, c.initial, c.initial]);
-    $('position').textContent = '0틱 / 입력열 ' + inputSeries.length + '틱';
+    $('position').textContent = '0틱' + (inputSeries.length ? ' / 입력열 ' + inputSeries.length + '틱' : '');
   }
   function showProgram() {
     program = HWCore.compile(circuit); runner = HWCore.createRunner(program);
     for(const entry of circuit.blockPorts||[]){const b=workspace.getBlockById(entry.blockId);if(!b)continue;b.baseTooltip_??=b.tooltip;b.setTooltip(()=>{const base=typeof b.baseTooltip_==='function'?b.baseTooltip_():b.baseTooltip_;return base+' / 포트: '+JSON.stringify({입력:entry.inputs,출력:entry.output});});}
     const stats = HWCore.statistics(program); $('metrics').replaceChildren();
-    for (const [label, v] of [['학습 연결', (stats.learnedConnections||0)+'개(근사)'], ['층 수', stats.layers], ['가중치 수', stats.weights], ['근사 비교', stats.approximateComparisons + '개'], ['자동 연결',stats.automaticConnections+'개 ('+Object.entries(stats.connectionKinds).map(([k,v])=>k+' '+v).join(', ')+')']]) {
+    for (const [label, v] of [['학습 연결', (stats.learnedConnections||0)+'개'+(stats.learnedConnections?' (근사)':'')], ['층 수', stats.layers], ['가중치 수', stats.weights], ['근사 비교', stats.approximateComparisons + '개'], ['자동 연결',stats.automaticConnections+'개'+(Object.keys(stats.connectionKinds).length?' ('+Object.entries(stats.connectionKinds).map(([k,v])=>k+' '+v).join(', ')+')':'')]]) {
       const e = node('div'); e.className = 'metric'; e.append(node('strong', v), node('span', label)); $('metrics').append(e);
     }
     for(const b of workspace.getAllBlocks(false)){b.getSvgRoot()?.classList.remove('automatic-port');b.getSvgRoot()?.classList.remove('learned-port');}
@@ -580,8 +459,10 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
       else { HWBlocks.fromCircuit(workspace, data); circuit = data; }
       const names = circuit.cells.filter(c => c.policy === 1).map(c => c.name);
       inputSeries = (data.inputs || []).map(v => Array.isArray(v) ? Object.fromEntries(names.map((name, i) => [name, v[i]])) : v);
-      showProgram(); workspace.zoomToFit();
-      status((data.title || '회로') + ' 불러옴. ' + inputSeries.length + '틱 입력열이 있습니다.');
+      showProgram(); workspace.clearUndo(); workspace.zoomToFit();
+      projectTitle = data.title || data.name || '내 회로';
+      document.dispatchEvent(new Event('hwblocks:load'));
+      status(projectTitle + ' 불러옴. ' + (inputSeries.length ? inputSeries.length + '틱 입력열이 있습니다.' : '직접 입력을 사용합니다.'));
     } finally { Blockly.Events.enable(); loading = false; }
   }
   function scheduleCompile() {
@@ -617,7 +498,7 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
         $('cells').replaceChildren(); for (const name of Object.keys(r.cells)) row($('cells'), [name, r.cells[name], r.nextCells[name]]);
         $('outputs').replaceChildren(); for (const [name, v] of Object.entries(r.outputs)) row($('outputs'), [name, v, HWCore.hex(v)]);
         history.push(r.tick + '틱 ' + Object.entries(r.outputs).map(([name, v]) => name + '=' + v).join(', ')); history = history.slice(-100); $('history').textContent = history.join('\n');
-        $('position').textContent = position + '틱 / 입력열 ' + inputSeries.length + '틱'; status(position + '틱 실행했습니다.');
+        $('position').textContent = position + '틱' + (useSeries ? ' / 입력열 ' + inputSeries.length + '틱' : ''); status(position + '틱 실행했습니다.');
       }
     } catch (e) { status(e.message, true); }
   }
@@ -641,75 +522,11 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
     event.target.value = '';
   };
   // 자동 시험은 실제 버튼, Blockly 연결, 파일 입력을 조작하고 이 읽기 창으로 결과를 확인한다.
-  globalThis.HWApp = {workspace, load,importLibrary,defaultCall,library:LIBRARY_DATA,presets:PRESET_DATA, get circuit(){return circuit;}, get program(){return program;}, get compilePending(){return timer !== undefined;}, get lastResult(){return lastResult;}, get position(){return position;}};
+  globalThis.HWApp = {workspace, get title(){return projectTitle;}, get seriesLength(){return inputSeries.length;}, load,importLibrary,defaultCall,library:LIBRARY_DATA,presets:PRESET_DATA, get circuit(){return circuit;}, get program(){return program;}, get compilePending(){return timer !== undefined;}, get lastResult(){return lastResult;}, get position(){return position;}};
   new ResizeObserver(() => Blockly.svgResize(workspace)).observe($('editor'));
   try { load(JSON.parse(JSON.stringify(EXAMPLES.toggle))); } catch (e) { fail(e); }
 })();
 </script>
-<script>
-(() => {
-  const tabs = Array.from(document.querySelectorAll('.mobile-tabs button[data-tab]'));
-  const panels = Array.from(document.querySelectorAll('main > section.panel'));
-  if (!tabs.length || !panels.length) return;
-  const activate = (idx) => {
-    panels.forEach((p, i) => p.classList.toggle('mobile-active', i === idx));
-    tabs.forEach((t, i) => {
-      t.classList.toggle('active', i === idx);
-      t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-    });
-    if (idx === 0) {
-      requestAnimationFrame(() => {
-        try { if (globalThis.Blockly && globalThis.HWApp?.workspace) Blockly.svgResize(HWApp.workspace); } catch {}
-        window.dispatchEvent(new Event('resize'));
-      });
-    }
-  };
-  tabs.forEach((btn) => btn.addEventListener('click', () => activate(Number(btn.dataset.tab))));
-  activate(0);
-
-  const editor = document.getElementById('editor');
-  const tbBtn = document.getElementById('mobile-toolbox-btn');
-  const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
-  const resizeWorkspace = (recenter) => {
-    requestAnimationFrame(() => {
-      try {
-        const ws = globalThis.HWApp?.workspace;
-        if (globalThis.Blockly && ws) {
-          Blockly.svgResize(ws);
-          if (recenter && isMobile()) {
-            if (ws.scale < 0.65) ws.setScale(0.75);
-            ws.scrollCenter();
-          }
-        }
-      } catch {}
-    });
-  };
-  if (editor && tbBtn) {
-    const setToolbox = (open) => {
-      editor.classList.toggle('toolbox-open', open);
-      tbBtn.classList.toggle('open', open);
-      tbBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      tbBtn.textContent = open ? '× 상자 닫기' : '+ 블록 상자';
-      if (!open) {
-        try { globalThis.HWApp?.workspace?.getFlyout()?.hide(); } catch {}
-      }
-      resizeWorkspace(false);
-    };
-    tbBtn.addEventListener('click', () => setToolbox(!editor.classList.contains('toolbox-open')));
-    // Auto-close toolbox on mobile after dragging/creating a block
-    const attachAutoClose = () => {
-      const ws = globalThis.HWApp?.workspace;
-      if (!ws) return setTimeout(attachAutoClose, 250);
-      if (isMobile()) resizeWorkspace(true);
-      ws.addChangeListener((ev) => {
-        if (isMobile() && editor.classList.contains('toolbox-open') && ev?.type === 'create') {
-          setToolbox(false);
-        }
-      });
-    };
-    attachAutoClose();
-  }
-})();
-</script>
+<script src="mobile.js"></script>
 </body>
 </html>

@@ -13,8 +13,8 @@ function prepare(blockly, out = path.join(root, 'out/offline')) {
     throw Error('편집기와 같은 Blockly 배포본이 필요합니다. 필요한 판 ' + url?.[1]);
   const html = source.replaceAll(url[0], 'blockly/')
     .replace('인터넷 연결과 CDN 접근을 확인하고', '로컬 Blockly 파일을 확인하고');
-  const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
-  const files = scripts.map(name => [path.join(name.startsWith('blockly/') ? blockly : web,
+  const assets = [...html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g)].map(m => m[1]);
+  const files = assets.map(name => [path.join(name.startsWith('blockly/') ? blockly : web,
     name.replace(/^blockly\//, '')), path.join(out, name)]);
   for (const [src] of files) {
     if (!fs.statSync(src).isFile() || !fs.statSync(src).size) throw Error('스크립트를 읽을 수 없습니다 ' + src);
