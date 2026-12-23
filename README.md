@@ -9,6 +9,11 @@
 [![Built with AI](https://img.shields.io/badge/Built%20with-AI%20Agents-8A2BE2.svg)](#프로젝트-안내)
 [![Stack](https://img.shields.io/badge/Stack-Web%20%2F%20WASM%20%2F%20Rust%20%2F%20Python-2ea44f.svg)](#파일-구조)
 
+
+[![Live Editor](https://img.shields.io/badge/Live%20Demo-웹%20블록%20편집기-ff69b4.svg)](https://graychaos44.github.io/hwblocks/web/) [![Live Calculator](https://img.shields.io/badge/Live%20Demo-게임%20반자동%20계산기-00b894.svg)](https://graychaos44.github.io/hwblocks/experiments/game_calculator/demo.html)
+
+**설치 없이 바로 해보기**: [웹 블록 편집기 열기](https://graychaos44.github.io/hwblocks/web/) · [게임 반자동 계산기 열기](https://graychaos44.github.io/hwblocks/experiments/game_calculator/demo.html)
+
 </div>
 
 ---
