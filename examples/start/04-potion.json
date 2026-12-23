@@ -1,0 +1,126 @@
+{
+  "title": "물약 사용을 제안할 때",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_start",
+        "fields": {},
+        "next": {
+          "block": {
+            "type": "hw_ifelse",
+            "fields": {},
+            "inputs": {
+              "COND": {
+                "block": {
+                  "type": "hw_both",
+                  "fields": {},
+                  "inputs": {
+                    "A": {
+                      "block": {
+                        "type": "hw_lt",
+                        "inputs": {
+                          "A": {
+                            "shadow": {
+                              "type": "hw_number",
+                              "fields": {
+                                "VALUE": 0
+                              }
+                            },
+                            "block": {
+                              "type": "hw_sensor",
+                              "fields": {
+                                "NAME": "체력"
+                              }
+                            }
+                          },
+                          "B": {
+                            "shadow": {
+                              "type": "hw_number",
+                              "fields": {
+                                "VALUE": 30
+                              }
+                            }
+                          }
+                        },
+                        "fields": {}
+                      }
+                    },
+                    "B": {
+                      "block": {
+                        "type": "hw_gt",
+                        "inputs": {
+                          "A": {
+                            "shadow": {
+                              "type": "hw_number",
+                              "fields": {
+                                "VALUE": 0
+                              }
+                            },
+                            "block": {
+                              "type": "hw_sensor",
+                              "fields": {
+                                "NAME": "물약"
+                              }
+                            }
+                          },
+                          "B": {
+                            "shadow": {
+                              "type": "hw_number",
+                              "fields": {
+                                "VALUE": 0
+                              }
+                            }
+                          }
+                        },
+                        "fields": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "DO": {
+                "block": {
+                  "type": "hw_emit",
+                  "inputs": {
+                    "VALUE": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 1
+                        }
+                      }
+                    }
+                  },
+                  "fields": {
+                    "NAME": "물약 사용 제안"
+                  }
+                }
+              },
+              "ELSE": {
+                "block": {
+                  "type": "hw_emit",
+                  "inputs": {
+                    "VALUE": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 0
+                        }
+                      }
+                    }
+                  },
+                  "fields": {
+                    "NAME": "물약 사용 제안"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 40,
+        "y": 55
+      }
+    ]
+  }
+}

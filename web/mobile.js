@@ -282,47 +282,11 @@
     ['연산','#48b759',['plus','minus','times','divide','gt','lt','eq','both','either','invert']],
     ['변수','#fa792f',['set','change','var','number']]
   ];
-  const literal = VALUE=>({type:'hw_number',fields:{VALUE}});
-  const sockets={
-    emit:{VALUE:0},set:{VALUE:0},change:{VALUE:1},
-    plus:{A:0,B:0},minus:{A:0,B:0},times:{A:1,B:1},divide:{A:10},
-    gt:{A:0,B:50},lt:{A:0,B:50},eq:{A:0,B:0}
-  };
-  function template(key) {
-    const block={type:'hw_'+key};
-    if(sockets[key])block.inputs=Object.fromEntries(Object.entries(sockets[key]).map(([k,v])=>[k,{shadow:literal(v)}]));
-    return block;
-  }
+  const {template,items:lessons}=window.HWLessons;
   function lesson(which){
-    const wire=(key,inputs={},fields={})=>{
-      const b=template(key);
-      b.fields=fields;
-      for(const [name,v] of Object.entries(inputs)){
-        b.inputs??={};
-        b.inputs[name]=typeof v==='number'?{shadow:literal(v)}:{...b.inputs[name],block:v};
-      }
-      return b;
-    };
-    const stack=(...parts)=>{
-      parts.forEach((b,i)=>{if(i+1<parts.length)b.next={block:parts[i+1]};});
-      return parts[0];
-    };
-    const ref=()=>wire('var',{},{NAME:'점수'});
-    const send=VALUE=>wire('emit',{VALUE},{NAME:'결과'});
-    const first=wire('start');
-    if(which==='threshold'){
-      const test=wire('gt',{A:wire('sensor',{},{NAME:'신호'}),B:50});
-      stack(first,wire('ifelse',{COND:test,DO:send(1),ELSE:send(0)}));
-    }else if(which==='sum'){
-      stack(first,send(wire('plus',{A:7,B:5})));
-    }else{
-      const change=wire('change',{VALUE:2},{NAME:'점수'});
-      stack(first,wire('set',{VALUE:0},{NAME:'점수'}),wire('repeat',{DO:change},{TIMES:3}),send(ref()));
-    }
-    first.x=40;first.y=55;
-    app.load({title:{score:'반복으로 점수 더하기',threshold:'신호에 따라 선택하기',sum:'두 수 더하기'}[which],blocks:{languageVersion:0,blocks:[first]}});
-    canvas=true;view(true);
-    frameStack();
+    const item=lessons.find(x=>x.id===which);
+    if(!item)return;
+    app.load(structuredClone(item.data));
   }
 
   // Wait for Blockly to measure the full stack and its new child reporters.
@@ -496,7 +460,7 @@
   // Keep its blocks off the actual undo stack, outside the circuit.
   let samples;
   const thumbnails=new Map();
-  function preview(key){
+  function preview(key,state=template(key)){
     if(thumbnails.has(key))return thumbnails.get(key).cloneNode(true);
     if(!samples){
       const host=el('div','sample-host');host.setAttribute('aria-hidden','true');document.body.append(host);
@@ -504,7 +468,7 @@
     }
     Blockly.Events.disable();
     try{
-      const block=Blockly.serialization.blocks.append(template(key),samples);
+      const block=Blockly.serialization.blocks.append(state,samples);
       for(const b of block.getDescendants(false).reverse())b.render();
       const root=block.getSvgRoot(),box=root.getBBox(),svg=document.createElementNS(root.namespaceURI,'svg');
       const g=root.cloneNode(true);
@@ -610,13 +574,96 @@
     if(dirty && !confirm('현재 편집 내용을 새 회로로 바꿀까요? 저장하지 않은 변경 사항은 사라집니다.'))return;
     sheet.close();activate(0);action();
   }
+  function downloadLesson(item){
+    const url=URL.createObjectURL(new Blob([JSON.stringify(item.data,null,2)+'\n'],{type:'application/json'}));
+    const link=el('a');link.href=url;link.download=item.file;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function guideQuestion(question,text){
+    const box=el('details','guide-faq');
+    box.append(el('summary','',question),el('p','',text));
+    return box;
+  }
+  function showGuide(){
+    const section=el('div','guide');
+    section.append(el('p','guide-lead','예제를 고르면 완성된 블록과 만드는 순서를 볼 수 있습니다. 직접 열기 전까지 작업판은 그대로입니다.'));
+    for(const [index,item] of lessons.entries()){
+      const entry=button('guide-card',()=>showLesson(item));
+      entry.dataset.guide=item.id;
+      const labels=el('span');
+      labels.append(el('strong','',item.title),el('small','',item.intro));
+      entry.append(el('span','guide-num','0'+(index+1)),labels,icon('right'));
+      section.append(entry);
+    }
+    section.append(el('h3','','막히는 곳부터 찾아보기'));
+    for(const pair of [
+      ['칸 모양마다 무엇을 넣나요?', '둥근 칸에는 숫자나 식을 넣습니다. 여섯 모서리의 조건 칸에는 연산의 >, <, = 같은 비교를 넣으세요. 위아래 홈으로 명령을 잇고, 반복할 명령은 C자 안에 넣습니다.'],
+      ['블록을 잘못 붙였어요.', '아래의 왼쪽으로 굽은 화살표로 되돌리세요. 계산식을 끌어 빼면 원래 숫자 칸이 돌아옵니다. 휴대폰에서 편집 창을 다시 열려면 아래 블록 목록을 누르고 상위 블록부터 찾아가세요.'],
+      ['실행과 컴파일은 어떻게 다른가요?', '실행은 한 번 계산해서 출력 표에 값을 보여줍니다. 한 틱은 한 번 더 계산합니다. 컴파일은 블록을 신경망으로 바꾼 뒤 층과 가중치 수를 보여줍니다. 계산 결과는 실행 화면의 값 열에서 읽으세요.'],
+      ['변수와 기억 칸은 언제 쓰나요?', '한 번 계산하는 동안 필요한 수는 변수에 넣으세요. 다음 실행에도 남겨야 하면 회로 부품의 기억 칸을 쓰세요. 현재 칸은 지금 읽는 값이고 다음 칸은 다음 틱에 읽을 값입니다. 03과 05를 비교해 보세요.'],
+      ['범위, 정수와 격자는 무엇인가요?', '범위는 허용하는 최솟값과 최댓값입니다. 처음값은 그 안에 있어야 합니다. 정수를 켜면 0, 1, 2처럼 셉니다. 소수 간격을 따로 정하지 않을 때는 격자를 비워 두세요.'],
+      ['파일을 어떻게 저장하고 다시 여나요?', '⋯ → 블록 작업공간 저장을 누르면 조립 모양이 담긴 blocks.json이 생깁니다. ⋯ → 불러오기에서 이 파일이나 예제 JSON 한 개를 선택하세요. 회로 저장은 컴파일한 회로를 담으므로 편집할 때의 배치가 달라질 수 있습니다.']
+    ])section.append(guideQuestion(...pair));
+    open('처음 사용하는 분께',section);
+  }
+  function showLesson(item){
+    const index=lessons.indexOf(item);
+    const section=el('article','guide lesson'),bar=el('div','guide-top');
+    const home=button('guide-home',showGuide,'사용법 목록');home.prepend(icon('back'));
+    bar.append(home,el('span','','0'+(index+1)+' / '+String(lessons.length).padStart(2,'0')+' · '+item.kind));
+    const board=el('div','guide-demo circuit-renderer classic-theme');
+    const image=preview('guide-'+item.id,structuredClone(item.data.blocks.blocks[0]));
+    board.append(image);
+    const enlarge=button('guide-enlarge',()=>{
+      const large=board.classList.toggle('large');
+      enlarge.textContent=large?'전체 보기':'블록 확대';
+      enlarge.setAttribute('aria-expanded',String(large));
+      board.scrollLeft=0;
+    },'블록 확대');
+    enlarge.setAttribute('aria-expanded','false');
+    const actions=el('div','guide-actions');
+    const load=button('primary',()=>replace(()=>lesson(item.id)),'예제 열기');
+    load.dataset.openLesson=item.id;load.prepend(icon('flag'));
+    const save=button('guide-save',()=>downloadLesson(item),'JSON 받기');
+    save.dataset.downloadLesson=item.id;save.prepend(icon('save'));
+    actions.append(load,save);
+    const steps=el('ol','guide-steps');
+    for(const step of item.steps)steps.append(el('li','',step));
+    const tip=el('aside','guide-try');
+    tip.append(el('strong','','직접 바꿔 보기'),el('p','',item.test),el('b','',item.answer));
+    const phoneHelp=guideQuestion('휴대폰에서 조립하는 순서',item.touch);
+    phoneHelp.open=phone.matches;
+    section.append(bar,el('h4','',item.intro),board,enlarge,actions,steps,phoneHelp,tip,el('p','guide-note',item.tip));
+    if(index+1<lessons.length){
+      const next=button('guide-next',()=>showLesson(lessons[index+1]),'다음 · '+lessons[index+1].title);
+      next.append(icon('right'));section.append(next);
+    }
+    open(item.title,section);
+    enlarge.hidden=Number(image.getAttribute('width'))<=board.clientWidth-16;
+    if(!enlarge.hidden){
+      board.tabIndex=0;
+      board.setAttribute('aria-label','블록을 확대한 뒤 좌우로 움직여 보세요.');
+    }
+  }
+  $('guide').onclick=showGuide;
+  function conditionHelp(){
+    const bar=$('status');
+    if(!bar.classList.contains('error')||!bar.dataset.condition)return;
+    const b=ws.getBlockById(bar.dataset.condition);
+    const slot=b?.inputList.find(i=>i.connection?.getCheck()?.includes('Boolean')&&!i.connection.isConnected());
+    if(!slot)return;
+    const fix=button('fix-condition',()=>{if(!b.isDisposed()&&!slot.connection.isConnected())picker(slot.connection,false);},'조건 고르기');
+    const help=button('show-condition',()=>showLesson(lessons.find(x=>x.id==='threshold')),'조립 방법');
+    bar.append(el('br'),fix,help);
+  }
   $('m-project').onclick=()=>{
     const fresh=choice('새 회로','빈 작업공간에서 시작',()=>replace(app.blank),'plus');
     fresh.id='new-circuit';
-    open('회로 선택',fresh,el('h3','','조립 예제'));
-    for(const [id,title,sub] of [['score','반복으로 점수 더하기','0부터 시작해 2씩 세 번 더합니다.'],['threshold','신호에 따라 선택하기','입력이 50보다 크면 1, 아니면 0을 보냅니다.'],['sum','두 수 더하기','7 + 5를 출력합니다.']]){
-      const b=choice(title,sub,()=>replace(()=>lesson(id)),'play');
-      b.dataset.lesson=id;content.append(b);
+    open('회로 선택',fresh,choice('처음 사용하기','그림 설명과 예제 파일 받기',showGuide,'list'),el('h3','','조립 예제'));
+    for(const item of lessons){
+      const b=choice(item.title,item.intro,()=>replace(()=>lesson(item.id)),'play');
+      b.dataset.lesson=item.id;content.append(b);
     }
     content.append(el('h3','','회로 예제'));
     for(const b of document.querySelectorAll('nav [data-example]')){
@@ -646,6 +693,7 @@
     wrap.append(toggle);return wrap;
   }
   $('m-menu').onclick=()=>open('파일 및 설정',
+    choice('사용법과 예제','블록별 설명과 파일 받기',showGuide,'list'),
     choice('불러오기','작업공간 또는 회로 JSON',()=>replace(()=>$('upload').click()),'folder'),
     fileAction('save-blocks','블록 작업공간 저장','blocks.json'),
     fileAction('save','회로 저장','circuit.json'),
@@ -698,6 +746,7 @@
   function result(i){
     if(app.compilePending || $('tick').disabled || !ws.getTopBlocks(false).length) {
       $('status').hidden=false;
+      if(!$('status').querySelector('.fix-condition'))conditionHelp();
       return;
     }
     if(i===2) $('tick').click();
@@ -739,7 +788,9 @@
   document.addEventListener('hwblocks:load',()=>{
     boardPosition=undefined;dirty=false;limit=60;fitPending=true;list.scrollTop=0;
     $('sequence').checked=app.seriesLength>0;
-    canvas=!phone.matches || !ws.getTopBlocks(false).length;
+    const roots=ws.getTopBlocks(false),script=roots.length===1 && roots[0].type==='hw_start';
+    canvas=script || !phone.matches || !roots.length;
+    if(script)frameStack();
     activate(0);refresh();
     for(const scroll of document.querySelectorAll('main .scroll'))scroll.scrollTop=0;
   });
@@ -747,4 +798,10 @@
   new MutationObserver(scheduleRefresh).observe($('tick'),{attributes:true,attributeFilter:['disabled']});
   phone.addEventListener('change',()=>{fitPending=true;if(tab===0){syncPalette();resize();}});
   activate(0);refresh();
+  // Only the built-in examples can be opened from a link, on a fresh workspace.
+  const params=new URLSearchParams(location.search);
+  if(params.has('guide')){
+    const item=lessons.find(x=>x.id===params.get('guide'));
+    if(item)showLesson(item);else showGuide();
+  }else if(params.has('lesson'))lesson(params.get('lesson'));
 })();

@@ -67,6 +67,8 @@
 
 인터넷 없이 편집하려면 미리 받은 Blockly 10.4.3 배포 폴더(`package.json`, 스크립트, `msg/ko.js`, `media/` 포함)를 준비합니다. 저장소 맨 위에서 `node tools/prepare_offline.js /경로/blockly`를 실행한 뒤 `out/offline/index.html`을 여세요. 편집기나 부품을 갱신하면 사본을 다시 만드세요. 글 회로는 Blockly 없이 `node tools/hw.js run examples/hwt/toggle.hwt`로 실행할 수 있습니다.
 
+**처음이신가요?** [블록 조립 입문서](docs/FIRST_STEPS.md)에서 숫자 칸과 조건 칸의 차이를 살펴보세요. [그림으로 배우는 예제 5개](https://graychaos44.github.io/hwblocks/web/?v=learn1&guide=1)는 편집기에서 직접 열거나 JSON으로 받을 수 있습니다.
+
 처음에는 빈 작업판이 열립니다. **예제 → 반복으로 점수 더하기**를 열고 초록 깃발을 누르면 2를 세 번 더한 결과 6을 볼 수 있습니다. **편집으로** 돌아가서 반복 횟수를 5로 바꾸면 다음 실행 결과는 10입니다. **회로 부품**에서 기존 편집기의 입출력·계산·기억 블록을 사용할 수 있습니다. [조립과 실행 방법](docs/MANUAL.md)을 참고하세요.
 
 입력 칸과 기억 칸의 "정수" 체크칸을 켜면 정수만 허용하고 JSON에 `"grid": 1`을 저장합니다. 최소와 최대도 함께 선언하면 범위와 격자를 증명한 비교를 짧은 망으로 만듭니다. 소수를 쓰려면 체크를 끄세요.

@@ -262,7 +262,7 @@
       if(op!=='not')operand(this,'A','왼쪽 값',logical);
       operand(this,op==='not'?'A':'B',op==='not'?'조건':'오른쪽 값',logical).appendField(symbol);
       resultShape(this,logical||['>','<','=='].includes(op));
-      this.setTooltip(logical?'육각형 칸에 조건을 끼우세요.':'숫자를 누르거나 다른 식을 끼우세요.');
+      this.setTooltip(logical?'연산에서 초록색 비교 블록(0 > 50)을 골라 조건 칸에 넣으세요.':'숫자를 누르거나 다른 식을 끼우세요.');
     }};
   }
   B.Blocks.hw_divide={init(){
@@ -367,6 +367,11 @@
       const keyName=b.type?.startsWith('hw_')?b.type.slice(3):'';
       if(Object.hasOwn(operators,keyName)){
         const op=operators[keyName][1];
+        if(['and','or','not'].includes(op)){
+          for(const n of (op==='not'?['A']:['A','B'])){
+            if(!b.inputs?.[n]?.block)error(b,'연산에서 비교 블록을 골라 빈 조건 칸에 넣으세요.');
+          }
+        }
         const args={A:child('A')};
         if(op!=='not')args.B=child('B');
         const type=['add','subtract','multiply'].includes(op)?'hw_arithmetic':'hw_decision';
@@ -456,7 +461,7 @@
     function scriptStep(b,env,args,stack){
       const get=name=>{
         const entry=b.inputs?.[name],v=entry?.block||entry?.shadow;
-        if(!v)error(b,name==='COND'?'육각형 칸에 조건을 끼우세요.':'값을 연결하세요.');
+        if(!v)error(b,name==='COND'?'연산에서 초록색 비교 블록(0 > 50)을 골라 조건 칸에 넣으세요.':'값을 연결하세요.');
         return expression(v,env,args,stack);
       };
       if(b.type==='hw_start')return;

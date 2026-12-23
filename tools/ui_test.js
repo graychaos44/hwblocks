@@ -68,6 +68,25 @@ try{
    await evaluate('HWApp.blank()');
    await afterPaint();
  }
+ await click('#guide');
+ await click('[data-guide="threshold"]');
+ assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).length===0 && document.querySelector(".guide-demo svg").getBBox().width>0'),true);
+ await click('[data-open-lesson="threshold"]');
+ await afterPaint();
+ await evaluate("HWApp.workspace.getAllBlocks(false).find(b=>b.type==='hw_gt').dispose(false)");
+ await until('!HWApp.compilePending && document.getElementById("tick").disabled && !document.getElementById("run").disabled');
+ await click('#run');
+ await click('.fix-condition');
+ assert.equal(await evaluate('!!document.querySelector("[data-block=gt]") && !document.querySelector("[data-block=plus]")'),true);
+ await click('[data-block=gt]');
+ await click('#m-close');
+ await until('!HWApp.compilePending && !document.getElementById("tick").disabled');
+ await click('#run');
+ assert.equal(await evaluate("HWApp.lastResult.outputs['결과']"),0);
+ await click('#back');
+ await evaluate('HWApp.blank()');
+ await afterPaint();
+ record('사용법 미리보기와 비어 있는 조건 칸에 비교 연결',true);
  await click('#categories .switch-set');
  await afterPaint();
  await click('[data-first="hw_memory"]');

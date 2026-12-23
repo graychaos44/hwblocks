@@ -1,0 +1,84 @@
+{
+  "title": "반복으로 점수 더하기",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_start",
+        "fields": {},
+        "next": {
+          "block": {
+            "type": "hw_set",
+            "inputs": {
+              "VALUE": {
+                "shadow": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": 0
+                  }
+                }
+              }
+            },
+            "fields": {
+              "NAME": "점수"
+            },
+            "next": {
+              "block": {
+                "type": "hw_repeat",
+                "fields": {
+                  "TIMES": 3
+                },
+                "inputs": {
+                  "DO": {
+                    "block": {
+                      "type": "hw_change",
+                      "inputs": {
+                        "VALUE": {
+                          "shadow": {
+                            "type": "hw_number",
+                            "fields": {
+                              "VALUE": 2
+                            }
+                          }
+                        }
+                      },
+                      "fields": {
+                        "NAME": "점수"
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "hw_emit",
+                    "inputs": {
+                      "VALUE": {
+                        "shadow": {
+                          "type": "hw_number",
+                          "fields": {
+                            "VALUE": 0
+                          }
+                        },
+                        "block": {
+                          "type": "hw_var",
+                          "fields": {
+                            "NAME": "점수"
+                          }
+                        }
+                      }
+                    },
+                    "fields": {
+                      "NAME": "결과"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 40,
+        "y": 55
+      }
+    ]
+  }
+}

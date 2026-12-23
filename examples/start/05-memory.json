@@ -1,0 +1,80 @@
+{
+  "title": "점수를 다음 틱까지 기억하기",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_start",
+        "fields": {},
+        "next": {
+          "block": {
+            "type": "hw_emit",
+            "inputs": {
+              "VALUE": {
+                "shadow": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": 0
+                  }
+                },
+                "block": {
+                  "type": "hw_memory",
+                  "fields": {
+                    "NAME": "누적",
+                    "INITIAL": 0,
+                    "MIN": 0,
+                    "MAX": 99999,
+                    "INTEGER": true,
+                    "GRID": ""
+                  },
+                  "inputs": {
+                    "NEXT": {
+                      "block": {
+                        "type": "hw_plus",
+                        "inputs": {
+                          "A": {
+                            "shadow": {
+                              "type": "hw_number",
+                              "fields": {
+                                "VALUE": 0
+                              }
+                            },
+                            "block": {
+                              "type": "hw_memory",
+                              "fields": {
+                                "NAME": "누적",
+                                "INITIAL": 0,
+                                "MIN": 0,
+                                "MAX": 99999,
+                                "INTEGER": true,
+                                "GRID": ""
+                              }
+                            }
+                          },
+                          "B": {
+                            "shadow": {
+                              "type": "hw_number",
+                              "fields": {
+                                "VALUE": 1
+                              }
+                            }
+                          }
+                        },
+                        "fields": {}
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fields": {
+              "NAME": "결과"
+            }
+          }
+        },
+        "x": 40,
+        "y": 55
+      }
+    ]
+  }
+}

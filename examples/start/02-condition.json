@@ -1,0 +1,88 @@
+{
+  "title": "신호에 따라 선택하기",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_start",
+        "fields": {},
+        "next": {
+          "block": {
+            "type": "hw_ifelse",
+            "fields": {},
+            "inputs": {
+              "COND": {
+                "block": {
+                  "type": "hw_gt",
+                  "inputs": {
+                    "A": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 0
+                        }
+                      },
+                      "block": {
+                        "type": "hw_sensor",
+                        "fields": {
+                          "NAME": "신호"
+                        }
+                      }
+                    },
+                    "B": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 50
+                        }
+                      }
+                    }
+                  },
+                  "fields": {}
+                }
+              },
+              "DO": {
+                "block": {
+                  "type": "hw_emit",
+                  "inputs": {
+                    "VALUE": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 1
+                        }
+                      }
+                    }
+                  },
+                  "fields": {
+                    "NAME": "결과"
+                  }
+                }
+              },
+              "ELSE": {
+                "block": {
+                  "type": "hw_emit",
+                  "inputs": {
+                    "VALUE": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 0
+                        }
+                      }
+                    }
+                  },
+                  "fields": {
+                    "NAME": "결과"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x": 40,
+        "y": 55
+      }
+    ]
+  }
+}

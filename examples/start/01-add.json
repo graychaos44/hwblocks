@@ -1,0 +1,54 @@
+{
+  "title": "두 수 더하기",
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hw_start",
+        "fields": {},
+        "next": {
+          "block": {
+            "type": "hw_emit",
+            "inputs": {
+              "VALUE": {
+                "shadow": {
+                  "type": "hw_number",
+                  "fields": {
+                    "VALUE": 0
+                  }
+                },
+                "block": {
+                  "type": "hw_plus",
+                  "inputs": {
+                    "A": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 7
+                        }
+                      }
+                    },
+                    "B": {
+                      "shadow": {
+                        "type": "hw_number",
+                        "fields": {
+                          "VALUE": 5
+                        }
+                      }
+                    }
+                  },
+                  "fields": {}
+                }
+              }
+            },
+            "fields": {
+              "NAME": "결과"
+            }
+          }
+        },
+        "x": 40,
+        "y": 55
+      }
+    ]
+  }
+}

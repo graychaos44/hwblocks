@@ -307,3 +307,54 @@ main {display:flex;flex:1;min-height:0}
   #examples {min-width:34px}
   .run-tools {gap:3px}
 }
+
+/* The guide uses the same blocks as the live workspace. */
+#guide {display:flex;align-items:center;gap:6px;min-width:40px;padding:0 5px;color:#3659bb}
+#guide span:first-child {display:grid;place-items:center;width:20px;height:20px;border:1.6px solid;border-radius:50%;font-size:14px;font-weight:750}
+@media(max-width:900px){#guide span+span{display:none} #guide{padding:0;min-width:32px}}
+@media(max-width:369px){body>header h1{display:none}}
+#status:has(.fix-condition) {max-height:min(40dvh,185px);line-height:1.5}
+#status button {min-height:38px;padding:0 11px;color:#893228;border:1px solid #e9bfb9;background:white;margin:7px 5px 0 0}
+#status .fix-condition {color:white;background:#a13125;border-color:#a13125}
+.guide {line-height:1.6;font-size:15px;padding-bottom:5px}
+.guide-lead,.guide-note,.guide-faq p {margin:0 3px 14px;color:#4c617e;font-size:14px}
+.guide-card,.guide-home,.guide-next {color:var(--text);padding:0;background:transparent}
+.guide-card {display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:13px 2px;border-radius:0;border-bottom:var(--line);white-space:normal}
+.guide-card .ico {color:#8e9db6;margin-left:auto}
+.guide-card strong,.guide-card small {display:block;line-height:1.4}
+.guide-card strong {font-size:16px}
+.guide-card small {font-size:13px;color:var(--muted);font-weight:500;margin-top:3px}
+.guide-num {display:grid;place-items:center;border-radius:12px;width:40px;height:40px;flex:none;background:#edf3ff;color:#365ad1;font-weight:750}
+.guide-card:nth-of-type(2) .guide-num {background:#e2f7e9;color:#1f7039}
+.guide-card:nth-of-type(3) .guide-num {background:#fff1da;color:#964b08}
+.guide-card:nth-of-type(4) .guide-num {background:#f1eafa;color:#6d42ac}
+.guide-card:nth-of-type(5) .guide-num {background:#feebdf;color:#994518}
+#m-content .guide h3 {margin:25px 3px 7px;font-size:14px}
+.guide-faq {border-top:var(--line);margin:0;padding:0}
+.guide-faq summary {cursor:pointer;font-size:14px;font-weight:650;padding:12px 2px;color:#324363}
+.guide-top,.guide-home,.guide-actions,.guide-next {display:flex;align-items:center;gap:7px}
+.guide-top {justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-7px}
+.guide-home,.guide-next {color:#3659bb}
+.guide h4 {font-size:17px;line-height:1.5;margin:3px 0 12px}
+.guide-demo {display:grid;place-items:center;padding:18px 8px;border:var(--line);border-radius:14px;background:radial-gradient(#cfdbf0 1px,transparent 1.3px) 0 0/17px 17px,#f7faff}
+.guide-demo svg {pointer-events:none;max-width:100%;height:auto;min-width:0}
+.guide-demo .blocklyText {font-weight:600}
+.guide-actions {margin:10px 0 16px}
+.guide-actions button,#m-sheet .guide-actions .primary {flex:1;margin:0;width:auto;min-height:46px;font-size:14px;gap:5px;padding:0 6px}
+.guide-save {border:1px solid #d1dced;color:#264999}
+.guide-steps {list-style:none;padding:0;margin:12px 0;counter-reset:guideStep}
+.guide-steps li {counter-increment:guideStep;position:relative;padding:0 0 12px 34px}
+.guide-steps li:before {content:counter(guideStep);position:absolute;left:0;top:1px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;color:#254dc8;background:#eaf0ff;font-size:13px;font-weight:700}
+.guide-try {padding:14px 16px;border-radius:12px;background:#eef4ff;color:#203966;margin:8px 0 12px}
+.guide-try p {margin:4px 0}
+.guide-try b {color:#2348b4}
+.guide-next {justify-content:flex-end;width:100%;border-top:var(--line);white-space:normal}
+
+.guide-demo.large {display:block;overflow:auto;overscroll-behavior-inline:contain}
+.guide-demo.large svg {max-width:none}
+.guide-enlarge {display:block;min-height:37px;margin:2px 0 0 auto;padding:0 6px;color:#3153ba;font-size:13px}
+.guide .guide-faq {border:0;border-top:var(--line);border-radius:0;margin:0}
+@media(min-width:370px) and (max-width:413px) {
+  #compile .ico {display:none}
+  #m-project {gap:0;font-size:14px}
+}
