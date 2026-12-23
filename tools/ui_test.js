@@ -26,7 +26,13 @@ try{
  let log='';const browserURL=await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('크롬 시작 실패 '+log)),15000);chrome.on('error',reject);chrome.once('exit',(code,signal)=>{clearTimeout(t);reject(Error('크롬 시작 실패 code='+code+' signal='+signal+' '+log));});chrome.stderr.on('data',b=>{log+=b;const m=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m){clearTimeout(t);resolve(m[1]);}});});
  const origin=new URL(browserURL).origin.replace('ws:','http:');const targets=await(await fetch(origin+'/json/list')).json();
  ws=new WebSocket(targets[0].webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
- ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);
+   if(m.method==='Page.javascriptDialogOpening'){
+     const ok=m.params.type==='confirm' && m.params.message.startsWith('현재 편집 내용을 새 회로로 바꿀까요?');
+     if(!ok)errors.push(m.params.message);
+     send('Page.handleJavaScriptDialog',{accept:ok}).catch(e=>errors.push(e.message));
+   }
+ };
  await send('Runtime.enable');await send('Page.enable');await send('Page.navigate',{url:require('node:url').pathToFileURL(page).href});
  await until('!!globalThis.HWApp');record('크롬에서 편집기 시작',true);
  assert.equal(await evaluate('HWApp.workspace.getAllBlocks(false).length===0 && !HWApp.program && document.querySelectorAll(".result:not([hidden])").length===0 && document.getElementById("run").disabled'),true);
@@ -38,6 +44,32 @@ try{
    });
    await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',x:endX,y:endY});
  }
+ const basics=await evaluate(`(()=>{
+   const all=HWApp.workspace.getFlyout().getWorkspace().getTopBlocks(false);
+   const get=t=>all.find(b=>b.type==='hw_'+t);
+   return [!!get('start').nextConnection,!get('start').previousConnection,
+     get('plus').getInputTargetBlock('A').isShadow(),get('minus').getInputTargetBlock('B').isShadow(),
+     get('ifelse').getInput('COND').connection.getCheck(),!!get('ifelse').getInput('ELSE'),
+     get('gt').getOutputShape()===HWApp.workspace.getRenderer().getConstants().SHAPES.HEXAGONAL];
+ })()`);
+ assert.deepEqual(basics,[true,true,true,true,['Boolean'],true,true]);
+ record('깃발과 값 교체, 조건 모양과 두 갈래 명령',true);
+ for(const [lesson,value] of [['score',6],['threshold',0],['sum',12]]){
+   await click('#examples');
+   await click('[data-lesson="'+lesson+'"]');
+   await afterPaint();
+   await evaluate('HWApp.load(Blockly.serialization.workspaces.save(HWApp.workspace))');
+   await afterPaint();
+   await until('!document.getElementById("run").disabled');
+   await click('#run');
+   assert.equal(await evaluate("HWApp.lastResult.outputs['결과']"),value);
+   record('조립 예제 '+lesson+' 저장, 복원과 실행',true);
+   await click('#back');
+   await evaluate('HWApp.blank()');
+   await afterPaint();
+ }
+ await click('#categories .switch-set');
+ await afterPaint();
  await click('[data-first="hw_memory"]');
  assert.equal(await evaluate('HWApp.workspace.getFlyout().getWorkspace().getMetrics().viewTop>0 && HWApp.workspace.getAllBlocks(false).length===0'),true);
  await click('#categories .collapse');
@@ -169,7 +201,7 @@ try{
    if(await evaluate('!document.querySelector("#m-board").hidden'))await tap('#m-board');
    await tap('#mobile-toolbox-btn');
    await until('document.querySelector("#m-sheet[open] input[type=search]") !== null');
-   assert.equal(await evaluate('document.querySelectorAll(".quick-blocks .mini").length===6 && [...document.querySelectorAll(".quick-blocks .mini")].every(e=>e.scrollWidth<=e.clientWidth+1)'),true);
+   assert.equal(await evaluate('document.querySelectorAll(".quick-blocks .block-sample").length===6 && [...document.querySelectorAll(".quick-blocks .block-sample")].every(e=>e.getBBox().width>0 && e.getBoundingClientRect().width<=e.parentElement.clientWidth+1)'),true);
    await tap('#m-close');
    await tap('#m-list');
    await tap('[data-tab="1"]');

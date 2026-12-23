@@ -23,6 +23,7 @@
     board:'M4 4h6v6H4zM14 14h6v6h-6zM10 7h7v7M6 14v4h4',
     blocks:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7',
     graph:'M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm14-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 11l8-5M8 13l8 5',
+    flag:'M4 22V3 M5 3C11 -1 14 8 21 3V15C14 20 11 11 5 15Z',
     play:'M6 4.9a1.5 1.5 0 0 1 2.3-1.3l12 7.1a1.5 1.5 0 0 1 0 2.6l-12 7.1A1.5 1.5 0 0 1 6 19.1Z',
     variable:'m8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2M9 9l6 6M9 15l6-6',
     memory:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
@@ -83,6 +84,10 @@
   };
 
   const names = {
+    start:'깃발을 클릭했을 때',emit:'출력 보내기',sensor:'입력 신호',repeat:'반복하기',if:'만약',ifelse:'만약 아니면',
+    set:'변수 정하기',change:'변수 바꾸기',var:'변수 값',
+    plus:'더하기',minus:'빼기',times:'곱하기',divide:'나누기',
+    gt:'크다',lt:'작다',eq:'같다',both:'그리고',either:'또는',invert:'아니다',
     port:'포트 규격',vector:'값 묶음',lane:'묶음의 칸',fold:'목록 계산',let:'이름 정의',get:'이름 참조',
     loop:'반복',integer:'정수',group:'입력 묶음',cell:'묶음 읽기',function:'내 블록 정의',arg:'매개변수',
     call:'내 블록 호출',many:'여러 조건',direction:'방향 입력',input:'입력',number:'숫자',
@@ -142,7 +147,7 @@
       block.select();
     });
   }
-  const fieldNames={NAME:'이름',VALUE:'값',MODE:'연산',DIM:'번호 개수',I:'첫 번호',J:'둘째 번호',
+  const fieldNames={TIMES:'반복 횟수',NAME:'이름',VALUE:'값',MODE:'연산',DIM:'번호 개수',I:'첫 번호',J:'둘째 번호',
     MIN:'최소',MAX:'최대',INITIAL:'처음값',GRID:'격자 걸음 (선택)',INTEGER:'정수',INDEX:'번호',N:'칸 개수',BIAS:'편향',
     EPSILON:'허용 폭 e (선택, 비우면 정확)',SCALE:'곱할 수',DIVISOR:'나눌 수',LOW:'아래',HIGH:'위',GATE_BIAS:'문 편향',
     VAR:'번호 이름',A:'시작',B:'끝',ROWS:'행',COLS:'열',PARAMS:'매개 (쉼표로)',SPEC:'포트 규격',MANUAL:'직접 넣은 변환',EXPR:'컴파일 정수 식'};
@@ -210,7 +215,12 @@
     for (const input of sockets) {
       const target=input.connection.targetBlock();
       const title=socketTitle(input);
-      if(target) {
+      if(target?.isShadow() && target.type==='hw_number'){
+        const line=el('label','row-field',title),value=el('input');
+        value.type='number';value.step='any';value.value=target.getFieldValue('VALUE');
+        value.onchange=()=>{if(!target.isDisposed()&&value.value!=='')target.setFieldValue(value.value,'VALUE');};
+        line.append(value);content.append(line,choice(title+'에 식 넣기','',()=>follow(()=>picker(input.connection,false)),'plus'));
+      }else if(target) {
         const d=describe(target);
         content.append(choice(d.name,title+' · '+d.label,()=>follow(()=>inspect(target)),d.kind,d.kind));
       } else {
@@ -219,10 +229,11 @@
     }
     const next=block.getNextBlock();
     if(next)content.append(choice(describe(next).name,'다음 블록',()=>follow(()=>inspect(next)),'child'));
+    else if(block.nextConnection)content.append(choice('다음 블록 붙이기','',()=>follow(()=>picker(block.nextConnection,!block.nextConnection.getCheck()?.includes('Script'))),'plus'));
   }
 
-  function addBlock(state,socket) {
-    if (socket?.isConnected() || socket?.getSourceBlock().isDisposed()) return;
+  function addBlock(state,socket,drop) {
+    if (socket?.getSourceBlock().isDisposed() || (socket?.isConnected()&&!socket.targetBlock().isShadow())) return;
     const bounds=ws.getBlocksBoundingBox();
     let block;
     Blockly.Events.setGroup(true);
@@ -233,10 +244,15 @@
         if(!connector || !socket.connect(connector)) {
           block.dispose(false);return;
         }
+      } else if(drop){
+        const p=block.getRelativeToSurfaceXY();
+        block.moveBy(drop.x-p.x-12/ws.scale,drop.y-p.y-20/ws.scale);
       } else {
         block.moveBy(24,(Number.isFinite(bounds?.bottom)?bounds.bottom:0)+40);
       }
     } finally {Blockly.Events.setGroup(false);}
+    if(drop)return;
+    if(socket && canvas && phone.matches)frameStack();
     if(socket || !canvas) {
       inspect(block);
       if(!socket)requestAnimationFrame(()=>{list.scrollTop=list.scrollHeight;});
@@ -259,22 +275,102 @@
     ['묶음','#00826e',['vector','lane','group','cell']],
     ['내 블록','#5362a1',['function','arg','call','port']]
   ];
-  const templates=[];
-  const groups=categories.map(([title,color,types])=>{
-    const item=button('category',()=>selectGroup(group),title);
-    const group={item,first:'hw_'+types[0]};
-    item.style.setProperty('--dot',color);
-    item.dataset.first=group.first;
-    rail.append(item);
-    templates.push({kind:'label',text:title,gap:16});
-    for(const type of types)templates.push({kind:'block',type:'hw_'+type,gap:24});
-    return group;
-  });
+  const basic=[
+    ['이벤트','#e9a600',['start']],
+    ['입출력','#428bf1',['emit','sensor']],
+    ['제어','#f59b16',['repeat','if','ifelse']],
+    ['연산','#48b759',['plus','minus','times','divide','gt','lt','eq','both','either','invert']],
+    ['변수','#fa792f',['set','change','var','number']]
+  ];
+  const literal = VALUE=>({type:'hw_number',fields:{VALUE}});
+  const sockets={
+    emit:{VALUE:0},set:{VALUE:0},change:{VALUE:1},
+    plus:{A:0,B:0},minus:{A:0,B:0},times:{A:1,B:1},divide:{A:10},
+    gt:{A:0,B:50},lt:{A:0,B:50},eq:{A:0,B:0}
+  };
+  function template(key) {
+    const block={type:'hw_'+key};
+    if(sockets[key])block.inputs=Object.fromEntries(Object.entries(sockets[key]).map(([k,v])=>[k,{shadow:literal(v)}]));
+    return block;
+  }
+  function lesson(which){
+    const wire=(key,inputs={},fields={})=>{
+      const b=template(key);
+      b.fields=fields;
+      for(const [name,v] of Object.entries(inputs)){
+        b.inputs??={};
+        b.inputs[name]=typeof v==='number'?{shadow:literal(v)}:{...b.inputs[name],block:v};
+      }
+      return b;
+    };
+    const stack=(...parts)=>{
+      parts.forEach((b,i)=>{if(i+1<parts.length)b.next={block:parts[i+1]};});
+      return parts[0];
+    };
+    const ref=()=>wire('var',{},{NAME:'점수'});
+    const send=VALUE=>wire('emit',{VALUE},{NAME:'결과'});
+    const first=wire('start');
+    if(which==='threshold'){
+      const test=wire('gt',{A:wire('sensor',{},{NAME:'신호'}),B:50});
+      stack(first,wire('ifelse',{COND:test,DO:send(1),ELSE:send(0)}));
+    }else if(which==='sum'){
+      stack(first,send(wire('plus',{A:7,B:5})));
+    }else{
+      const change=wire('change',{VALUE:2},{NAME:'점수'});
+      stack(first,wire('set',{VALUE:0},{NAME:'점수'}),wire('repeat',{DO:change},{TIMES:3}),send(ref()));
+    }
+    first.x=40;first.y=55;
+    app.load({title:{score:'반복으로 점수 더하기',threshold:'신호에 따라 선택하기',sum:'두 수 더하기'}[which],blocks:{languageVersion:0,blocks:[first]}});
+    canvas=true;view(true);
+    frameStack();
+  }
+
+  // Wait for Blockly to measure the full stack and its new child reporters.
+  function frameStack(){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(tab!==0 || !canvas || ws.isDragging() || ws.getTopBlocks(false).length!==1)return;
+      const rect=ws.getBlocksBoundingBox(),m=ws.getMetrics();
+      const bottom=phone.matches && m.viewHeight<490 ? 62:0;
+      const h=Math.max(1,m.viewHeight-bottom);
+      const scale=Math.min(1,(m.viewWidth-40)/Math.max(1,rect.right-rect.left),
+                         (h-38)/Math.max(1,rect.bottom-rect.top));
+      ws.setScale(Math.max(.3,scale));
+      ws.scroll((m.viewWidth-(rect.right+rect.left)*ws.scale)/2,
+                (h-(rect.bottom+rect.top)*ws.scale)/2);
+    }));
+  }
+
+  let templates=[],groups=[],advanced=false;
   const library=button('library',()=>picker(),'전체 검색');
-  library.prepend(icon('blocks'));rail.append(library);
+  library.prepend(icon('blocks'));
+  const toggle=button('switch-set',()=>{
+    advanced=!advanced;
+    buildRail();
+    syncPalette();
+    resize();
+  });
   const collapse=button('collapse',()=>{folded=!folded;syncPalette();resize();});
-  rail.append(collapse);
-  let folded=false, showing=false, current=groups[0];
+  let folded=false,showing=false,current;
+  function buildRail(){
+    rail.replaceChildren();templates=[];folded=false;
+    groups=(advanced?categories:basic).map(([title,color,types])=>{
+      const item=button('category',()=>selectGroup(group),title);
+      const group={item,first:'hw_'+types[0]};
+      item.style.setProperty('--dot',color);
+      item.dataset.first=group.first;
+      rail.append(item);
+      templates.push({kind:'label',text:title,gap:12});
+      for(const type of types)templates.push({kind:'block',...template(type),gap:advanced?24:13});
+      return group;
+    });
+    current=groups[0];
+    toggle.textContent=advanced?'기본 블록':'회로 부품';
+    toggle.prepend(icon(advanced?'back':'layers'));
+    toggle.setAttribute('aria-pressed',String(advanced));
+    rail.append(toggle,library,collapse);
+    if(showing){flyout.hide();showing=false;}
+  }
+  buildRail();
   function mark(group) {
     current=group;
     for(const g of groups)g.item.setAttribute('aria-pressed',String(g===group && showing));
@@ -304,7 +400,7 @@
     if(open!==showing) {
       showing=open;
       flyout.autoClose=!open;
-      flyout.getFlyoutScale=open?()=>.8:naturalScale;
+      flyout.getFlyoutScale=open?()=>(advanced ? .76 : .83):naturalScale;
       if(open) {
         flyout.show(templates);
         selectGroup(current);
@@ -319,88 +415,186 @@
     $('editor').style.setProperty('--shelf',(showing?flyout.getWidth():0)+'px');
   }
 
-  $('mobile-toolbox-btn').onclick=()=>picker();
-  // Small samples drawn like the real blocks: oval values, hexagonal 0/1,
-  // notched stack, C-shaped loop and flat end blocks. "()" is a round empty
-  // slot, "<>" a hexagonal one, "[x]" a field and "{x}" a dropdown.
-  const minis={
-    input:['round','입력','[입력]','[0]','~','[1]'], number:['round','[0]'],
-    output:['end','출력','[결과]','=','()'], direction:['round','방향','[방향]','[4]','칸'],
-    arithmetic:['round','()','{+}','()'], integer:['round','정수 식','[i]'], table:['round','목록에서','()','번째'],
-    decision:['hex','()','{>}','()'], many:['hex','{모두}','<>','그리고','<>'],
-    memory:['round','기억','[기억]','다음','()'], let:['stack','이름','[값]','=','()'], get:['round','꺼내기','[값]'],
-    loop:['c','반복','[i]','[0]','~','[3]'], fold:['hex','번호','[i]','{모두 참}','<>'],
-    vector:['round','값 묶음','()','()','()'], lane:['round','묶음의 칸','[0]','()'],
-    group:['stack','입력 묶음','[판]','[6]','[7]'], cell:['round','묶음','[판]','[r]','[c]'],
-    function:['end','내 블록','[계산]','=','()'], arg:['round','매개','[a]'],
-    call:['round','부르기','[계산]','()','()'], port:['round','포트','[bool]','=','()']
-  };
-  function mini(key) {
-    const [shape,...parts]=minis[key]||['round',names[key]||key];
-    const block=el('span','mini');
-    block.dataset.shape=shape; block.setAttribute('aria-hidden','true');
-    for(const part of parts) {
-      if(part==='()'||part==='<>') block.append(el('span',part==='<>'?'slot hex':'slot'));
-      else if(/^\[.*\]$/.test(part)) block.append(el('span','field',part.slice(1,-1)));
-      else if(/^\{.*\}$/.test(part)) block.append(el('span','menu',part.slice(1,-1)));
-      else block.append(el('span','word',part));
+  // After a drag, a browser may deliver a tap without its synthetic click.
+  const add=$('mobile-toolbox-btn');
+  const openPicker=()=>{if(!sheet.open)picker();};
+  add.onclick=openPicker;
+  let tapOrigin;
+  add.addEventListener('touchstart',e=>{
+    tapOrigin=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  add.addEventListener('touchend',e=>{
+    const start=tapOrigin,end=e.changedTouches[0];
+    tapOrigin=null;
+    if(!start||!end||e.touches.length||start.identifier!==end.identifier||
+       Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>10)return;
+    if(e.cancelable)e.preventDefault();
+    openPicker();
+  },{passive:false});
+  function enableDrag(button,image,key){
+    let down,ghost,closest;
+    function clear(){
+      if(closest)closest.unhighlight?.();
+      closest=null;
+      ghost?.remove();ghost=null;down=null;
+      sheet.classList.remove('dropping');
     }
-    return block;
+    image.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      down={x:e.clientX,y:e.clientY,id:e.pointerId};
+      image.setPointerCapture(e.pointerId);
+    });
+    function target(x,y){
+      const point=Blockly.utils.svgMath.screenToWsCoordinates(ws,new Blockly.utils.Coordinate(x,y));
+      const script=scriptCommands.includes(key);
+      const stack=script||legacyCommands.includes(key);
+      let match=null,dist=48/ws.scale;
+      if(['start','output','function'].includes(key))return {point,match};
+      for(const b of ws.getAllBlocks(false)){
+        if(b.isShadow()||b.isCollapsed())continue;
+        const connections=b.inputList.map(i=>i.connection);
+        if(stack)connections.push(b.nextConnection);
+        for(const c of connections){
+          if(!c||(c.isConnected()&&!c.targetBlock().isShadow()))continue;
+          if(stack?c.type!==Blockly.ConnectionType.NEXT_STATEMENT:c.type!==Blockly.ConnectionType.INPUT_VALUE)continue;
+          const check=c.getCheck();
+          if(stack && script!==Boolean(check?.includes('Script')))continue;
+          if(check?.includes('Boolean')&&!predicates.includes(key))continue;
+          const d=Math.hypot(c.x-point.x,c.y-point.y);
+          if(d<dist){dist=d;match=c;}
+        }
+      }
+      return {point,match};
+    }
+    image.addEventListener('pointermove',e=>{
+      if(!down||e.pointerId!==down.id)return;
+      if(!ghost){
+        if(Math.hypot(e.clientX-down.x,e.clientY-down.y)<9)return;
+        ghost=image.cloneNode(true);
+        ghost.classList.add('carried');sheet.append(ghost);sheet.classList.add('dropping');
+      }
+      ghost.style.left=(e.clientX-12)+'px';ghost.style.top=(e.clientY-21)+'px';
+      const {match}=target(e.clientX,e.clientY);
+      if(closest!==match){closest?.unhighlight?.();closest=match;closest?.highlight?.();}
+    });
+    image.addEventListener('pointerup',e=>{
+      if(!down||e.pointerId!==down.id)return;
+      if(!ghost){clear();return;}
+      const {point,match}=target(e.clientX,e.clientY);
+      const r=$('blockly').getBoundingClientRect();
+      clear();
+      const preventTap=ev=>{ev.preventDefault();ev.stopImmediatePropagation();};
+      button.addEventListener('click',preventTap,{once:true,capture:true});
+      setTimeout(()=>button.removeEventListener('click',preventTap,true),400);
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+      sheet.close();addBlock(template(key),match,point);
+    });
+    image.addEventListener('pointercancel',clear);
+    image.addEventListener('lostpointercapture',()=>{if(down)clear();});
   }
-  function picker(socket) {
-    const finder=el('div','finder'), search=el('input'), items=el('div');
+  // Render each thumbnail with the same renderer and template as the canvas.
+  // Keep its blocks off the actual undo stack, outside the circuit.
+  let samples;
+  const thumbnails=new Map();
+  function preview(key){
+    if(thumbnails.has(key))return thumbnails.get(key).cloneNode(true);
+    if(!samples){
+      const host=el('div','sample-host');host.setAttribute('aria-hidden','true');document.body.append(host);
+      samples=Blockly.inject(host,{renderer:'circuit',readOnly:true,sounds:false,scrollbars:false,media:ws.options.pathToMedia});
+    }
+    Blockly.Events.disable();
+    try{
+      const block=Blockly.serialization.blocks.append(template(key),samples);
+      for(const b of block.getDescendants(false).reverse())b.render();
+      const root=block.getSvgRoot(),box=root.getBBox(),svg=document.createElementNS(root.namespaceURI,'svg');
+      const g=root.cloneNode(true);
+      g.removeAttribute('transform');
+      for(const node of [g,...g.querySelectorAll('[id],[data-id]')]){
+        node.removeAttribute('id');node.removeAttribute('data-id');node.removeAttribute('tabindex');
+      }
+      svg.append(g);
+      svg.setAttribute('class','block-sample');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('viewBox',[box.x-2,box.y-2,box.width+4,box.height+4].join(' '));
+      svg.setAttribute('width',Math.ceil((box.width+4)*.79));
+      svg.setAttribute('height',Math.ceil((box.height+4)*.79));
+      thumbnails.set(key,svg);
+      block.dispose(false);
+      return svg.cloneNode(true);
+    }finally{Blockly.Events.enable();}
+  }
+
+  const scriptCommands=['set','change','repeat','if','ifelse','emit'];
+  const legacyCommands=['let','group','loop'];
+  const predicates=['gt','lt','eq','both','either','invert'];
+  const keywords={plus:'+ 더하기 덧셈',minus:'- 빼기 뺄셈',times:'× * 곱하기 곱셈',divide:'÷ / 나누기 나눗셈',
+    start:'시작 깃발',gt:'>',lt:'<',eq:'=',number:'상수 숫자',arithmetic:'계산 더하기',decision:'판단 조건',emit:'결과 출력'};
+  function picker(socket,more){
+    if(more===undefined){
+      const owner=socket?.getSourceBlock().type.slice(3);
+      more=socket?categories.some(([, ,keys])=>keys.includes(owner)):advanced;
+    }
+    if(socket?.type===Blockly.ConnectionType.NEXT_STATEMENT)more=!socket.getCheck()?.includes('Script');
+    if(socket?.getCheck()?.includes('Boolean'))more=false;
+    const finder=el('div','finder'), search=el('input'),items=el('div','options');
     search.type='search';search.placeholder='블록 또는 라이브러리 검색';
-    search.setAttribute('aria-label',search.placeholder); finder.append(search);
-    const stack=socket?.type===Blockly.ConnectionType.NEXT_STATEMENT;
-    const stacks=['hw_let','hw_group','hw_loop'];
-    const allowed=type=>!socket || (stack ? stacks.includes(type)
-      : !stacks.includes(type) && !['hw_output','hw_function'].includes(type));
-    const pane=el('div','chooser'), nav=el('div','picker-rail');
-    const frequent=['input','number','arithmetic','decision','memory','output'];
-    const examples={number:'0',input:'0 ~ 1',output:'결과',arithmetic:'더하기',decision:'크다 >',memory:'처음값 0',
-      many:'그리고 또는',fold:'모두 참',table:'후보 고르기',loop:'i 0 ~ 3',let:'이름 정의',get:'이름 꺼내기'};
-    const blocks=categories.flatMap(([group,color,types])=>types.filter(t=>allowed('hw_'+t)).map(key=>({
-      key,group,title:names[key],color:app.palette[key]||color
-    })));
+    search.setAttribute('aria-label',search.placeholder);finder.append(search);
+    const pane=el('div','chooser'),nav=el('div','picker-rail');
+    const statement=socket?.type===Blockly.ConnectionType.NEXT_STATEMENT;
+    const condition=socket?.getCheck()?.includes('Boolean');
+    if(condition)more=false;
+    if(statement)more=!socket.getCheck()?.includes('Script');
+    function allowed(key){
+      if(!socket)return true;
+      if(statement)return (socket.getCheck()?.includes('Script')?scriptCommands:legacyCommands).includes(key);
+      if(condition)return predicates.includes(key);
+      return ![...scriptCommands,...legacyCommands,'output','function','start'].includes(key);
+    }
+    const byGroup=groups=>groups.map(([title,color,types])=>[title,color,types.filter(allowed)]);
+    const basics=byGroup(basic), extras=byGroup(categories);
+    const standard=['start','emit','sensor','repeat','if','ifelse','plus','gt','set','change','var','number'].filter(allowed);
+    const quick=['input','number','arithmetic','decision','memory','output'].filter(allowed);
     const sections=[
-      ['기본','#3159d5',frequent.map(key=>blocks.find(b=>b.key===key)).filter(Boolean)],
-      ...categories.map(([title,color])=>[title,color,blocks.filter(b=>b.group===title)]),
-      ['라이브러리','#535f7c',stack?[]:app.library.items]
-    ].filter(([, ,entries])=>entries.length);
+      ['기본','#3159d5',more?quick:standard],
+      ...(more?extras:basics),
+      ...(!statement&&!condition?[['라이브러리','#5362a1',['library']]]:[])
+    ].filter(([, ,keys])=>keys.length);
+    const all=[...basics,...extras].flatMap(([group,,keys])=>keys.map(key=>({group,key})));
     let selected=0;
     sections.forEach(([title,color],index)=>{
       const b=button('category',()=>{selected=index;render();},title);
       b.style.setProperty('--dot',color);
       nav.append(b);
     });
+    if(!condition && !statement){
+      const sw=button('switch-set',()=>picker(socket,!more),more?'기본 블록':'회로 부품');
+      sw.prepend(icon(more?'back':'layers'));nav.append(sw);
+    }
     function render(){
-      const q=search.value.trim().toLowerCase();
-      nav.hidden=!!q;
+      const q=search.value.trim().toLowerCase();nav.hidden=!!q;
       [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
-      items.replaceChildren();
-      items.scrollTop=0;
-      const [title,,entries]=sections[selected];
-      const matches=(q?blocks:entries).filter(b=>b.key && (b.title+' '+b.group+' '+(examples[b.key]||'')).toLowerCase().includes(q));
-      if(matches.length) {
-        const grid=el('div','quick-blocks');
-        for(const {key,title,color} of matches) {
-          const b=button('choice',()=>addBlock({type:'hw_'+key},socket));
-          b.dataset.kind=kinds[key]||'variable'; b.dataset.block=key;
-          b.style.setProperty('--color',color);
-          b.setAttribute('aria-label',title+' 블록 추가'+(examples[key]?' · '+examples[key]:''));
-          b.append(mini(key),el('strong','',title));
+      items.replaceChildren();items.scrollTop=0;
+      const keys=q?[...new Set(all.filter(({key,group})=>(names[key]+' '+group+' '+(keywords[key]||'')).toLowerCase().includes(q)).map(b=>b.key))]:sections[selected][2];
+      if(keys.length&&!keys.includes('library')){
+        const grid=el('div','quick-blocks circuit-renderer classic-theme');
+        for(const key of keys){
+          const b=button('choice',()=>addBlock(template(key),socket));
+          b.dataset.kind=kinds[key]||'variable';b.dataset.block=key;b.title=names[key];
+          b.setAttribute('aria-label',names[key]+' 블록 추가');
+          const image=preview(key);b.append(image);
+          if(canvas&&!socket)enableDrag(b,image,key);
           grid.append(b);
         }
         items.append(grid);
       }
-      if(!stack && (q || title==='라이브러리')) {
-        for(const [id,label] of Object.entries(app.library.categories)) {
-          const found=app.library.items.filter(i=>i.category===id && (i.name+' '+label+' '+i.description).toLowerCase().includes(q));
+      if(!statement&&!condition&&(q||keys.includes('library'))){
+        for(const [id,label] of Object.entries(app.library.categories)){
+          const found=app.library.items.filter(i=>i.category===id&&(i.name+' '+label+' '+i.description).toLowerCase().includes(q));
           if(!found.length)continue;
           const section=el('details');section.open=!!q;
           section.append(el('summary','',label+' · '+found.length));
           const populate=()=>{
-            if(!section.open || section.children.length>1)return;
+            if(!section.open||section.children.length>1)return;
             for(const i of found)section.append(choice(i.name,i.description,()=>addBlock(app.defaultCall(i),socket),'layers'));
           };
           section.ontoggle=populate;populate();items.append(section);
@@ -408,9 +602,9 @@
       }
       if(!items.childElementCount)items.append(el('p','empty','검색 결과가 없습니다.'));
     }
-    items.className='options';
     pane.append(nav,items);
-    search.oninput=render;render();open(socket?'연결할 블록 선택':'블록 추가',finder,pane);
+    search.oninput=render;open(socket?'연결할 블록 선택':'블록 추가',finder,pane);render();
+    if(!socket&&canvas)finder.append(el('span','drag-hint','블록을 누르거나 작업판으로 끌어 놓으세요.'));
   }
   function replace(action) {
     if(dirty && !confirm('현재 편집 내용을 새 회로로 바꿀까요? 저장하지 않은 변경 사항은 사라집니다.'))return;
@@ -419,7 +613,12 @@
   $('m-project').onclick=()=>{
     const fresh=choice('새 회로','빈 작업공간에서 시작',()=>replace(app.blank),'plus');
     fresh.id='new-circuit';
-    open('회로 선택',fresh,el('h3','','예제'));
+    open('회로 선택',fresh,el('h3','','조립 예제'));
+    for(const [id,title,sub] of [['score','반복으로 점수 더하기','0부터 시작해 2씩 세 번 더합니다.'],['threshold','신호에 따라 선택하기','입력이 50보다 크면 1, 아니면 0을 보냅니다.'],['sum','두 수 더하기','7 + 5를 출력합니다.']]){
+      const b=choice(title,sub,()=>replace(()=>lesson(id)),'play');
+      b.dataset.lesson=id;content.append(b);
+    }
+    content.append(el('h3','','회로 예제'));
     for(const b of document.querySelectorAll('nav [data-example]')){
       const example=choice(b.textContent,'',()=>replace(()=>b.click()),'blocks');
       example.dataset.load=b.dataset.example;
@@ -435,6 +634,7 @@
       }
     }
   };
+  $('examples').onclick=()=>$('m-project').click();
   function fileAction(id,title,sub){
     const b=choice(title,sub,()=>{sheet.close();$(id).click();},'save');
     b.dataset.action=id;b.disabled=$(id).disabled || !ws.getTopBlocks(false).length;return b;
@@ -479,14 +679,20 @@
       fitPending=false;
     });
   }
+  let boardPosition;
   function activate(i){
+    if(!tab && i && canvas)boardPosition=[ws.scrollX,ws.scrollY];
+    const restore=!i && tab && canvas && boardPosition;
     tab=i;
     panels.forEach((p,n)=>{p.hidden=n!==i;});
     $('result-bar').hidden=i===0;
     $('result-title').textContent=i===1?'컴파일 결과':'실행 결과';
     $('compile').setAttribute('aria-pressed',String(i===1));
     $('run').setAttribute('aria-pressed',String(i===2));
-    if(i===0) view(canvas);
+    if(i===0) {
+      view(canvas);
+      if(restore)requestAnimationFrame(()=>{if(!tab && canvas)ws.scroll(...restore);});
+    }
     else $('result-title').focus({preventScroll:true});
   }
   function result(i){
@@ -500,6 +706,7 @@
   }
   $('compile').onclick=()=>result(1);
   $('run').onclick=()=>result(2);
+  $('blockly').addEventListener('hwblocks:run',()=>{if(!tab && !sheet.open)$('run').click();});
   $('back').onclick=()=>activate(0);
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && !sheet.open && tab)activate(0);
@@ -530,7 +737,7 @@
     dirty=true;scheduleRefresh();
   });
   document.addEventListener('hwblocks:load',()=>{
-    dirty=false;limit=60;fitPending=true;list.scrollTop=0;
+    boardPosition=undefined;dirty=false;limit=60;fitPending=true;list.scrollTop=0;
     $('sequence').checked=app.seriesLength>0;
     canvas=!phone.matches || !ws.getTopBlocks(false).length;
     activate(0);refresh();

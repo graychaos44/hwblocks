@@ -237,6 +237,88 @@
   B.Blocks.hw_port={init(){this.setInputsInline(true);this.appendDummyInput().appendField('포트').appendField(text('{"kind":"bool"}'),'SPEC').appendField(soft('직접 변환')).appendField(new B.FieldCheckbox('FALSE'),'MANUAL');slot(this,'VALUE','값','=');outline(this,false);finish(this,190,'규격이 다르면 증명 가능한 정확 변환만 자동으로 넣습니다.');}};
   B.Blocks.hw_vector={init(){this.setInputsInline(true);this.appendDummyInput().appendField('값 묶음');this.count_=4;this.shape();outline(this,false);finish(this,190,'여러 선을 하나의 포트 묶음으로 전달합니다.');},slotText_:i=>String(i),shape:B.Blocks.hw_call.shape,saveExtraState:B.Blocks.hw_call.saveExtraState,loadExtraState:B.Blocks.hw_call.loadExtraState,customContextMenu:B.Blocks.hw_call.customContextMenu};
   B.Blocks.hw_lane={init(){this.setInputsInline(true);this.appendDummyInput().appendField('묶음의 칸').appendField(num(0),'INDEX');slot(this,'VALUE','묶음','←');outline(this,false);finish(this,190,'포트 묶음에서 0부터 시작하는 칸을 읽습니다.');}};
+  // Script blocks are a visual front end to the same numeric circuit IR.
+  // The palette gives numeric sockets editable, replaceable shadow values.
+  const operators = {
+    plus:['+', 'add'], minus:['−','subtract'], times:['×','multiply'],
+    gt:['>', '>'], lt:['<','<'], eq:['=', '=='], both:['그리고','and'],
+    either:['또는','or'], invert:['아니다','not']
+  };
+  const commands=['start','set','change','emit','repeat','if','ifelse'];
+  const scriptTypes=[...commands,'var','sensor','divide',...Object.keys(operators)];
+  function operand(b,name,label,condition=false) {
+    const input=slot(b,name,label);
+    if(condition) input.setCheck('Boolean');
+    return input;
+  }
+  function resultShape(b,condition=false) {
+    b.setInputsInline(true);
+    b.setOutput(true,condition?['Boolean','Number']:'Number');
+    outline(b,condition);
+  }
+  for(const [key,[symbol,op]] of Object.entries(operators)){
+    B.Blocks['hw_'+key]={init(){
+      const logical=['and','or','not'].includes(op);
+      if(op!=='not')operand(this,'A','왼쪽 값',logical);
+      operand(this,op==='not'?'A':'B',op==='not'?'조건':'오른쪽 값',logical).appendField(symbol);
+      resultShape(this,logical||['>','<','=='].includes(op));
+      this.setTooltip(logical?'육각형 칸에 조건을 끼우세요.':'숫자를 누르거나 다른 식을 끼우세요.');
+    }};
+  }
+  B.Blocks.hw_divide={init(){
+    operand(this,'A','나눌 값');
+    this.appendDummyInput().appendField('÷').appendField(num(2),'DIVISOR');
+    resultShape(this);
+    this.setTooltip('오른쪽에는 0이 아닌 상수를 넣으세요.');
+  }};
+  B.Blocks.hw_start={init(){
+    const flag='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 22V3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 3C11-1 14 8 21 3V15C14 20 11 11 5 15Z" fill="#3ccd65" stroke="#218d48" stroke-width="1.3"/></svg>';
+    this.appendDummyInput().appendField(new B.FieldImage('data:image/svg+xml,'+encodeURIComponent(flag),24,24,'실행',()=>{
+      if(!this.isInFlyout && this.workspace.rendered)
+        this.getSvgRoot().dispatchEvent(new CustomEvent('hwblocks:run',{bubbles:true}));
+    })).appendField('클릭했을 때');
+    this.setNextStatement(true,'Script');
+    this.hat='cap';
+    this.setTooltip('실행할 때마다 아래에 연결한 명령을 위에서부터 한 번 처리합니다.');
+  }};
+  function command(b){
+    b.setPreviousStatement(true,'Script');b.setNextStatement(true,'Script');b.setInputsInline(true);
+  }
+  B.Blocks.hw_emit={init(){
+    operand(this,'VALUE','출력할 값').appendField('출력').appendField(text('결과'),'NAME').appendField('에');
+    this.appendDummyInput().appendField('보내기');
+    command(this);this.setTooltip('이 줄에서 계산한 값을 출력합니다. 같은 출력은 마지막 값을 사용합니다.');
+  }};
+  for(const [key,label] of [['set','으로 정하기'],['change','만큼 바꾸기']]){
+    B.Blocks['hw_'+key]={init(){
+      operand(this,'VALUE','값').appendField(text('점수'),'NAME').appendField('를');
+      this.appendDummyInput().appendField(label);command(this);
+      this.setTooltip('같은 이름의 변수를 사용합니다. 한 틱을 시작할 때의 기본값은 0입니다.');
+    }};
+  }
+  B.Blocks.hw_var={init(){
+    this.appendDummyInput().appendField(text('점수'),'NAME');resultShape(this);
+    this.setTooltip('위에서 정한 변수의 값을 읽습니다.');
+  }};
+  B.Blocks.hw_sensor={init(){
+    this.appendDummyInput().appendField('입력').appendField(text('신호'),'NAME');resultShape(this);
+    this.setTooltip('0~100 사이의 정수입니다. 실행 화면에서 값을 바꿀 수 있습니다.');
+  }};
+  B.Blocks.hw_repeat={init(){
+    this.appendDummyInput().appendField(new B.FieldNumber(10,0,1000,1),'TIMES').appendField('번 반복하기');
+    this.appendStatementInput('DO').setCheck('Script').hwLabel_='반복할 명령';
+    command(this);this.setTooltip('컴파일할 때 지정한 횟수만큼 펼칩니다. 한 틱 안에서 실행합니다.');
+  }};
+  for(const key of ['if','ifelse']){
+    B.Blocks['hw_'+key]={init(){
+      operand(this,'COND','조건',true).appendField('만약');
+      this.appendDummyInput().appendField('이라면');
+      this.appendStatementInput('DO').setCheck('Script').hwLabel_='참일 때';
+      if(key==='ifelse')this.appendStatementInput('ELSE').setCheck('Script').appendField('아니면').hwLabel_='거짓일 때';
+      command(this);this.setTooltip('조건에 맞는 쪽의 변수와 출력 값을 고릅니다.');
+    }};
+  }
+
   // 편집기 저장 형식에서 매크로를 펼친다. 가상 블록 객체 공유가 wire 공유를 보존한다.
   // opts.sourceMap 을 넣으면 각 가상 블록에 원래 블록판 위치(sourcePath)를 적고 펼친 목록 전체(sourceNodes)를 함께 돌려준다.
   function expand(state,opts={}) {
@@ -282,6 +364,21 @@
     function expression0(b,env={},args={},stack=[]){
       if(!b||b.disabled||b.enabled===false)error(b,'비어 있는 값 연결이 있습니다.');
       const f=b.fields||{},child=n=>{try{return expression(b.inputs?.[n]?.block||b.inputs?.[n]?.shadow,env,args,stack);}catch(e){e.blockId ||= (b.id??genId(b));throw e;}};
+      const keyName=b.type?.startsWith('hw_')?b.type.slice(3):'';
+      if(Object.hasOwn(operators,keyName)){
+        const op=operators[keyName][1];
+        const args={A:child('A')};
+        if(op!=='not')args.B=child('B');
+        const type=['add','subtract','multiply'].includes(op)?'hw_arithmetic':'hw_decision';
+        return node({...b,type},args,{MODE:op},{},pth(b));
+      }
+      if(b.type==='hw_divide'){
+        const d=Number(f.DIVISOR);
+        if(!Number.isFinite(d)||d===0||!Number.isFinite(Math.fround(1/d)))error(b,'나눌 수는 0이 아닌 유한한 상수여야 합니다.');
+        return node({...b,type:'hw_arithmetic'},{A:child('A')},{MODE:'scale',SCALE:1/d},{},pth(b));
+      }
+      if(b.type==='hw_sensor')return node({...b,type:'hw_input'},{},{NAME:f.NAME,MIN:0,MAX:100,INITIAL:0,INTEGER:true,GRID:''},{},pth(b));
+      if(b.type==='hw_var')return script.get(variableKey(b))||zero(b);
       if(b.type==='hw_get'){const k=key(b,env);if(!names.has(k))error(b,'먼저 이름을 정해 주세요: '+f.NAME+(Object.hasOwn(env,f.NAME)?' (반복 번호 '+f.NAME+' 는 값이 아니라 번호입니다. 비교·계산에 쓰려면 정수식('+f.NAME+') 으로 감싸세요)':''));return names.get(k);}
       if(b.type==='hw_arg'){if(!Object.hasOwn(args,f.NAME))error(b,'없는 매개 이름입니다: '+f.NAME);return args[f.NAME];}
       if(b.type==='hw_cell'){
@@ -347,8 +444,49 @@
       if(b.type==='hw_memory'&&stack.length)b={...b,fields:{...f,NAME:env.__instance+'/'+f.NAME}};
       return node(b,Object.fromEntries(Object.keys(b.inputs||{}).map(n=>[n,child(n)])),b.fields||{},b.extraState||{},ownPath);
     }
+    // Assignment updates a binding, not the expression that previously supplied
+    // it. At the end of a branch, merge only the changed wires with a select.
+    let script=new Map();
+    const variableKey=b=>{
+      const name=String(b.fields?.NAME||'').trim();
+      if(!name)error(b,'변수 또는 출력 이름을 넣어 주세요.');
+      return (b.type==='hw_emit'?'out:':'var:')+name;
+    };
+    const zero=b=>node({...b,type:'hw_number'},{},{VALUE:0},{},pth(b));
+    function scriptStep(b,env,args,stack){
+      const get=name=>{
+        const entry=b.inputs?.[name],v=entry?.block||entry?.shadow;
+        if(!v)error(b,name==='COND'?'육각형 칸에 조건을 끼우세요.':'값을 연결하세요.');
+        return expression(v,env,args,stack);
+      };
+      if(b.type==='hw_start')return;
+      if(b.type==='hw_repeat'){
+        const n=Number(b.fields?.TIMES);
+        if(!Number.isInteger(n)||n<0||n>1000)error(b,'반복 횟수는 0~1000 사이 정수로 넣으세요.');
+        for(let i=0;i<n;i++){
+          if(++steps>100000)error(b,'반복 횟수를 줄여 주세요.');
+          statements(b.inputs?.DO?.block,env,args,stack);
+        }
+      }else if(b.type==='hw_if'||b.type==='hw_ifelse'){
+        const c=get('COND'),prior=script;
+        script=new Map(prior);statements(b.inputs?.DO?.block,env,args,stack);
+        const yes=script;
+        script=new Map(prior);
+        if(b.type==='hw_ifelse')statements(b.inputs?.ELSE?.block,env,args,stack);
+        const no=script;
+        script=prior;
+        for(const k of new Set([...yes.keys(),...no.keys()])){
+          const a=yes.get(k),d=no.get(k);
+          if(a!==d)script.set(k,node({...b,type:'hw_decision'},{C:c,A:a||zero(b),B:d||zero(b)},{MODE:'select'},{},pth(b)));
+        }
+      }else{
+        const k=variableKey(b),v=get('VALUE');
+        script.set(k,b.type==='hw_change'?node({...b,type:'hw_arithmetic'},{A:script.get(k)||zero(b),B:v},{MODE:'add'},{},pth(b)):v);
+      }
+    }
     function statements(b,env={},args={},stack=[]){for(;b;b=b.next?.block){if(b.disabled||b.enabled===false)continue;const f=b.fields||{};
-      if(b.type==='hw_function'){ /* 정의는 실행 전에 수집한다. */ }
+      if(isCommand(b)){scriptStep(b,env,args,stack);}
+      else if(b.type==='hw_function'){ /* 정의는 실행 전에 수집한다. */ }
       else if(b.type==='hw_let'){const k=key(b,env);if(!String(f.NAME||'').trim())error(b,'이름을 넣어 주세요.');if(names.has(k))error(b,'같은 이름을 두 번 정했습니다: '+f.NAME);if(!b.inputs?.VALUE?.block)error(b,'이름에 붙일 값 연결이 비어 있습니다.');const v=expression(b.inputs.VALUE.block,env,args,stack);names.set(k,v);roots.push(v);}
       else if(b.type==='hw_loop'){
         const a=Number(f.A),z=Number(f.B);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(z)||Math.abs(z-a)>10000)error(b,'반복 양 끝은 정수 상수로 넣고 범위를 10000 이하로 줄여 주세요.');
@@ -369,7 +507,22 @@
     function collect(b){if(!b||b.disabled||b.enabled===false)return;if(b.type==='hw_function'){const name=b.fields?.NAME;if(!String(name||'').trim())error(b,'내 블록 이름을 넣어 주세요.');if(functions.has(name)){const previous=functions.get(name),clean=v=>JSON.stringify(v,(k,x)=>['id','x','y'].includes(k)?undefined:x);if(!b.extraState?.libraryId||previous.extraState?.libraryId!==b.extraState.libraryId||clean(previous)!==clean(b))error(b,'같은 내 블록 이름을 두 번 정했습니다.');}else functions.set(name,b);}for(const i of Object.values(b.inputs||{}))collect(i.block);for(const d of b.extraState?.definitions||[])collect(d);collect(b.next?.block);}
     (state.blocks?.blocks||[]).forEach(collect);
     // 위에서 아래, 왼쪽에서 오른쪽 순서. 연결된 문장은 next 순서.
-    for(const b of [...(state.blocks?.blocks||[])].sort((a,b)=>(a.y||0)-(b.y||0)||(a.x||0)-(b.x||0)))statements(b);
+    const ordered=[...(state.blocks?.blocks||[])].sort((a,b)=>(a.y||0)-(b.y||0)||(a.x||0)-(b.x||0));
+    const isCommand=b=>b.type?.startsWith('hw_')&&commands.includes(b.type.slice(3));
+    const hasStart=ordered.some(b=>b.type==='hw_start');
+    for(const b of ordered){
+      if(hasStart && isCommand(b) && b.type!=='hw_start' && !b.disabled && b.enabled!==false)
+        error(b,'떨어진 명령을 깃발 아래에 붙여 주세요.');
+      if(b.type==='hw_start'&&(b.disabled||b.enabled===false))continue;
+      if(ordered.length===1 && !isCommand(b) && b.type?.startsWith('hw_') &&
+        scriptTypes.includes(b.type.slice(3)) && !b.disabled && b.enabled!==false){
+        // A single expression is also a useful runnable circuit.
+        script.set('out:결과',expression(b));
+      }else statements(b);
+    }
+    for(const [key,value] of script){
+      if(key.startsWith('out:'))roots.push(node({type:'hw_output',id:value.id},{VALUE:value},{NAME:key.slice(4)},{},value.sourcePath));
+    }
     // 기억 칸 갈래별 갱신(기본 꺼짐: 조건 입력 WHEN 을 쓴 기억 줄이 있을 때만 일한다). 같은 이름의 기억 줄(맨 바깥 문장)을 쓴 순서대로 모아
     // 고르기(조건0, 다음값0, 고르기(조건1, 다음값1, ... 기본)) 하나로 합친다. 기본 = 조건 없는 줄의 다음값(맨 끝에만), 없으면 그 칸의 지금 값(유지).
     (function mergeMemoryUpdates(){
@@ -424,7 +577,7 @@
     for(const p of circuit.parts){if(!p.blockId||!byId.has(p.blockId))continue;const n=byId.get(p.blockId);out[p.id]={blockId:n.originId,blockType:n.type,path:n.sourcePath||[]};}
     return out;
   }
-  const types = ['hw_port','hw_vector','hw_lane','hw_fold','hw_let','hw_get','hw_loop','hw_integer','hw_group','hw_cell','hw_function','hw_arg','hw_call','hw_many','hw_direction','hw_input', 'hw_number', 'hw_arithmetic', 'hw_decision', 'hw_table', 'hw_memory', 'hw_output'];
+  const types = [...scriptTypes.map(t=>'hw_'+t),'hw_port','hw_vector','hw_lane','hw_fold','hw_let','hw_get','hw_loop','hw_integer','hw_group','hw_cell','hw_function','hw_arg','hw_call','hw_many','hw_direction','hw_input', 'hw_number', 'hw_arithmetic', 'hw_decision', 'hw_table', 'hw_memory', 'hw_output'];
   function compileFlat(workspace, inputs = [], opts = {}) {
     const P=root.HWPorts,H=root.HWCore,adapters=[],known=new Map(),bundles=new Map();
     // fastAdapters(기본 꺼짐): 맞춤 연결을 얕은 망으로 낸다(web/ports.js). 켠 쪽에서만 같은 값 상수를 맞춤 연결끼리 나눠 쓴다.
