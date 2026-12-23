@@ -338,6 +338,80 @@ a{color:var(--accent)}
   input[type=number]{font-size:16px;min-height:40px;width:96px}
   .actions button{flex:1;min-width:90px}
 }
+
+/* Floating toolbox toggle button (mobile only) */
+.mobile-toolbox-btn{
+  display:none;
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:55;
+  background:#0f172a;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  padding:7px 13px;
+  font-size:12.5px;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(15,23,42,.28);
+  min-height:34px;
+}
+.mobile-toolbox-btn:hover{background:#1e293b}
+.mobile-toolbox-btn.open{background:var(--accent);border-color:var(--accent)}
+
+@media(max-width:900px){
+  header{padding:8px 10px;gap:6px}
+  h1{font-size:15.5px}
+  header button,header .file{padding:5px 9px;font-size:12px;min-height:30px}
+  .catalog-bar{padding:6px 10px;gap:6px;font-size:12px}
+  .catalog-bar button,.catalog-bar select,.catalog-bar label{padding:4px 8px;font-size:12px;min-height:30px}
+  #status{padding:5px 10px;font-size:11.5px;min-height:26px}
+  .mobile-tabs{padding:6px 10px;gap:5px}
+  .mobile-tabs button{padding:7px 6px;font-size:12.5px;min-height:34px}
+
+  /* Hide duplicate panel heading on mobile to maximize canvas space */
+  main>.panel .heading{display:none}
+
+  main{
+    padding:6px;
+    height:calc(100dvh - 156px);
+    min-height:460px;
+  }
+  main>.panel{min-height:440px}
+
+  /* Hide oversized Blockly toolbox by default on mobile; show as compact overlay when toggled */
+  .mobile-toolbox-btn{display:inline-flex}
+  #editor:not(.toolbox-open) .blocklyToolboxDiv{
+    display:none !important;
+    width:0 !important;
+  }
+  #editor.toolbox-open .blocklyToolboxDiv{
+    display:block !important;
+    position:absolute !important;
+    top:48px !important;
+    left:0 !important;
+    bottom:0 !important;
+    width:155px !important;
+    max-width:46vw !important;
+    z-index:50 !important;
+    box-shadow:4px 0 18px rgba(15,23,42,.22) !important;
+    background:#f8fafc !important;
+    overflow-y:auto !important;
+  }
+  #editor.toolbox-open .blocklyTreeLabel{
+    font-size:12px !important;
+  }
+  #editor.toolbox-open .blocklyTreeRow{
+    height:28px !important;
+    line-height:28px !important;
+    padding-left:6px !important;
+    padding-right:6px !important;
+  }
+  #editor .blocklyFlyout{
+    z-index:52 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -351,7 +425,7 @@ a{color:var(--accent)}
   <button type="button" role="tab" data-tab="2" aria-selected="false">3. 실행기</button>
 </div>
 <main>
-<section class="panel"><div class="heading"><h2>1. 블록 편집기</h2><p class="hint">블록을 연결하면 망이 갱신됩니다. 휠로 이동하고 확대 버튼으로 크기를 바꿉니다.</p></div><div id="editor"><div id="blockly"></div></div></section>
+<section class="panel"><div class="heading"><h2>1. 블록 편집기</h2><p class="hint">블록을 연결하면 망이 갱신됩니다. 휠로 이동하고 확대 버튼으로 크기를 바꿉니다.</p></div><div id="editor"><div id="blockly"></div><button type="button" id="mobile-toolbox-btn" class="mobile-toolbox-btn" aria-expanded="false">+ 블록 상자</button></div></section>
 <section class="panel"><div class="heading"><h2>2. 망 보기</h2><p class="hint">위상 순서로 층을 나누고 층마다 CSR에 항을 저장합니다.</p></div><div class="scroll"><div id="metrics" class="metrics"></div><div id="automatic-connections" aria-label="자동 맞춤 연결 블록"></div><div id="layers"></div><details><summary>회로 JSON 보기</summary><pre id="json" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></div></section>
 <section class="panel"><div class="heading"><h2>3. 실행기</h2><p class="hint">현재 칸으로 출력과 다음값을 계산하고 기억 칸을 한꺼번에 갱신합니다.</p></div><div class="scroll"><div id="inputs"></div><label class="hint"><input type="checkbox" id="sequence" checked> 예제 입력열 사용 (아래 입력 칸보다 우선)</label><div class="actions"><button id="tick" class="primary">한 틱</button><input id="n" type="number" min="1" max="1000" value="10" aria-label="실행 틱 수"><button id="ticks">N틱</button><button id="reset">처음으로</button></div><p id="position" class="hint"></p><table><thead><tr><th>이름</th><th>현재 칸</th><th>다음 칸</th></tr></thead><tbody id="cells"></tbody></table><table><thead><tr><th>출력</th><th>값</th><th>f32 비트</th></tr></thead><tbody id="outputs"></tbody></table><details open><summary>최근 실행 기록 (최대 100틱)</summary><pre id="history"></pre></details></div></section>
 </main>
@@ -592,6 +666,49 @@ const EXAMPLES = {"toggle":{"version":1,"title":"토글","parts":[{"id":"press",
   };
   tabs.forEach((btn) => btn.addEventListener('click', () => activate(Number(btn.dataset.tab))));
   activate(0);
+
+  const editor = document.getElementById('editor');
+  const tbBtn = document.getElementById('mobile-toolbox-btn');
+  const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+  const resizeWorkspace = (recenter) => {
+    requestAnimationFrame(() => {
+      try {
+        const ws = globalThis.HWApp?.workspace;
+        if (globalThis.Blockly && ws) {
+          Blockly.svgResize(ws);
+          if (recenter && isMobile()) {
+            if (ws.scale < 0.65) ws.setScale(0.75);
+            ws.scrollCenter();
+          }
+        }
+      } catch {}
+    });
+  };
+  if (editor && tbBtn) {
+    const setToolbox = (open) => {
+      editor.classList.toggle('toolbox-open', open);
+      tbBtn.classList.toggle('open', open);
+      tbBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tbBtn.textContent = open ? '× 상자 닫기' : '+ 블록 상자';
+      if (!open) {
+        try { globalThis.HWApp?.workspace?.getFlyout()?.hide(); } catch {}
+      }
+      resizeWorkspace(false);
+    };
+    tbBtn.addEventListener('click', () => setToolbox(!editor.classList.contains('toolbox-open')));
+    // Auto-close toolbox on mobile after dragging/creating a block
+    const attachAutoClose = () => {
+      const ws = globalThis.HWApp?.workspace;
+      if (!ws) return setTimeout(attachAutoClose, 250);
+      if (isMobile()) resizeWorkspace(true);
+      ws.addChangeListener((ev) => {
+        if (isMobile() && editor.classList.contains('toolbox-open') && ev?.type === 'create') {
+          setToolbox(false);
+        }
+      });
+    };
+    attachAutoClose();
+  }
 })();
 </script>
 </body>
